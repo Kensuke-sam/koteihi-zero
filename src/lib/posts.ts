@@ -145,52 +145,52 @@ export const posts: Post[] = [
     excerpt:
       "毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？口座から何となく消えていく支払い、いくら払っているか即答できますか？クレカ1枚にまとめるだけで年間数万円のポイントが貯まる仕組みを解説。",
     content: `
-<div style="background:#0a0e1a;border:1px solid rgba(99,102,241,0.4);border-left:3px solid #6366f1;padding:24px 26px;border-radius:10px;margin-bottom:32px;">
-<p style="color:#cbd5e1;">毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？<br>
-口座から何となく消えていく支払い、いくら払っているか即答できますか？正直に言う。<strong style="color:#a5b4fc;">口座振替のまま放置しているのは、損している。</strong><br>
+<div style="background:#f7f0e4;border:1px solid rgba(165,75,42,0.24);border-left:3px solid #a54b2a;padding:24px 26px;border-radius:10px;margin-bottom:32px;">
+<p style="color:#445147;">毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？<br>
+口座から何となく消えていく支払い、いくら払っているか即答できますか？正直に言う。<strong style="color:#a54b2a;">口座振替のまま放置しているのは、損している。</strong><br>
 クレカ1枚にまとめるだけで、何もしなくても毎年ポイントがザクザク貯まり、家計管理まで楽になる。今すぐやるべき「仕組みの話」をします。</p>
 </div>
 
 <h2>口座振替で払い続けるのは正直ナシ</h2>
 <p>スマホ代、サブスク、光回線、ジム、電気代。毎月かかる「固定費」って、気づいたら何となく引き落とされてますよね。でも、<strong>口座振替って実は超デメリットだらけ</strong>なんです。</p>
-<div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:20px 22px;margin:22px 0;">
-<div style="font-weight:800;color:#f87171;font-size:0.92em;margin-bottom:14px;">DEMERIT / 口座振替のデメリット</div>
+<div style="background:rgba(165,75,42,0.06);border:1px solid rgba(165,75,42,0.24);border-radius:10px;padding:20px 22px;margin:22px 0;">
+<div style="font-weight:800;color:#a54b2a;font-size:0.92em;margin-bottom:14px;">DEMERIT / 口座振替のデメリット</div>
 <ul class="list-none pl-0 space-y-2">
-<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,0.06);"><strong>ポイントが1円も貯まらない</strong>。支払うだけで何も返ってこない完全な"タダ払い"</li>
-<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,0.06);"><strong>いくら払っているか把握しにくい</strong>。銀行明細を見ても何の引き落としか分かりにくい</li>
+<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(24,35,25,0.08);"><strong>ポイントが1円も貯まらない</strong>。支払うだけで何も返ってこない完全な"タダ払い"</li>
+<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(24,35,25,0.08);"><strong>いくら払っているか把握しにくい</strong>。銀行明細を見ても何の引き落としか分かりにくい</li>
 <li style="padding:8px 0 8px 20px;position:relative;"><strong>家計簿アプリとの連携が弱い</strong>。カテゴリ分類や自動集計の精度が落ちる</li>
 </ul>
 </div>
 <p>つまり、<strong>「払っているのに何も得していない」状態</strong>が毎月続いているわけです。これ、地味にデカい損失。</p>
 
 <h2>クレカ払いに変えるだけで3つ得する</h2>
-<div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:20px 22px;margin:22px 0;">
-<div style="font-weight:800;color:#34d399;font-size:0.92em;margin-bottom:14px;">MERIT / クレジットカード払いのメリット</div>
+<div style="background:rgba(39,70,58,0.06);border:1px solid rgba(39,70,58,0.22);border-radius:10px;padding:20px 22px;margin:22px 0;">
+<div style="font-weight:800;color:#27463a;font-size:0.92em;margin-bottom:14px;">MERIT / クレジットカード払いのメリット</div>
 <ul class="list-none pl-0 space-y-2">
-<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,0.06);"><strong>ポイント還元がもらえる</strong>。支払い額に応じてポイントが自動で貯まる。何もしなくていい</li>
-<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,0.06);"><strong>支払いが一元管理できる</strong>。カード明細1本で「今月いくら固定費に使ったか」が一目瞭然</li>
+<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(24,35,25,0.08);"><strong>ポイント還元がもらえる</strong>。支払い額に応じてポイントが自動で貯まる。何もしなくていい</li>
+<li style="padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(24,35,25,0.08);"><strong>支払いが一元管理できる</strong>。カード明細1本で「今月いくら固定費に使ったか」が一目瞭然</li>
 <li style="padding:8px 0 8px 20px;position:relative;"><strong>家計簿アプリと自動連携</strong>。マネーフォワードやZaimと連携すれば支出の自動カテゴリ分類が完璧になる</li>
 </ul>
 </div>
 <p>特に家計簿アプリとの相性は最高で、クレカ払いにまとめるだけで<strong>「お金の見える化」が自動で完成</strong>します。手入力ゼロ、管理ゼロ。</p>
 
-<div style="background:#080c18;border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:32px 24px;margin:32px 0;text-align:center;">
-<div style="display:inline-block;font-size:0.72em;font-weight:700;color:#818cf8;border:1px solid rgba(99,102,241,0.4);padding:3px 12px;border-radius:100px;margin-bottom:18px;">POINT SIMULATION</div>
-<div style="font-size:0.95em;color:#94a3b8;margin-bottom:20px;">月5万円の固定費 × 還元率1% × 12ヶ月</div>
-<div><span style="font-size:2.6em;font-weight:900;color:#a5b4fc;">6,000</span><span style="font-size:1em;color:#a5b4fc;font-weight:700;"> 円 / 年</span></div>
-<div style="font-size:0.8em;color:#64748b;margin-top:12px;">還元率1.5%なら年9,000円 ／ 2%なら12,000円以上</div>
+<div style="background:#fffaf2;border:1px solid rgba(24,35,25,0.12);border-radius:12px;padding:32px 24px;margin:32px 0;text-align:center;">
+<div style="display:inline-block;font-size:0.72em;font-weight:700;color:#27463a;border:1px solid rgba(39,70,58,0.24);padding:3px 12px;border-radius:100px;margin-bottom:18px;">POINT SIMULATION</div>
+<div style="font-size:0.95em;color:#526056;margin-bottom:20px;">月5万円の固定費 × 還元率1% × 12ヶ月</div>
+<div><span style="font-size:2.6em;font-weight:900;color:#182319;">6,000</span><span style="font-size:1em;color:#182319;font-weight:700;"> 円 / 年</span></div>
+<div style="font-size:0.8em;color:#7b6b5a;margin-top:12px;">還元率1.5%なら年9,000円 ／ 2%なら12,000円以上</div>
 </div>
 <p>「たった6,000円でしょ」と思ったあなた、甘い。<strong>5年間で3万円、10年間で6万円</strong>の差が生まれます。完全に勝ち確な話です。</p>
 
 <h2>クレカ払いにすべき固定費リスト</h2>
 <p>以下の固定費は、ほぼすべてクレジットカード払いに変更できます。</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0;">
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">📱</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">スマホ料金</div></div>
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🎬</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">サブスク</div></div>
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🌐</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">光回線</div></div>
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">💪</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">ジム会費</div></div>
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">⚡</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">電気代</div></div>
-<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🎵</div><div style="font-size:0.82em;font-weight:700;color:#94a3b8;">音楽サービス</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">📱</div><div style="font-size:0.82em;font-weight:700;color:#445147;">スマホ料金</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🎬</div><div style="font-size:0.82em;font-weight:700;color:#445147;">サブスク</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🌐</div><div style="font-size:0.82em;font-weight:700;color:#445147;">光回線</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">💪</div><div style="font-size:0.82em;font-weight:700;color:#445147;">ジム会費</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">⚡</div><div style="font-size:0.82em;font-weight:700;color:#445147;">電気代</div></div>
+<div style="background:rgba(255,250,242,0.88);border:1px solid rgba(24,35,25,0.12);border-radius:10px;padding:16px 10px;text-align:center;"><div style="font-size:1.7em;margin-bottom:6px;">🎵</div><div style="font-size:0.82em;font-weight:700;color:#445147;">音楽サービス</div></div>
 </div>
 <p>これらを全部クレカ払いに変えると、<strong>毎月の支払いがカード明細1本に集約</strong>されます。電力会社やジムはクレカ払い不可な場合もあるので、マイページから「支払い方法」を確認してみてください。変更自体は5分もあれば終わります。</p>
 
@@ -198,8 +198,8 @@ export const posts: Post[] = [
 <p>節約って聞くと「好きなものを諦める」みたいなイメージありませんか？でも、<strong>固定費の節約で一番コスパが良いのは「仕組みを変えること」</strong>です。</p>
 <p>口座振替をクレカ払いに変えても、払う金額は同じ。生活レベルは何も落とさなくていい。それでも<strong>年間数千円から数万円分のポイントが勝手に貯まる</strong>。こういう「やるだけでずっと得する仕組み」を先に整えるのが、20代の固定費戦略の正解です。</p>
 
-<div style="background:#080c18;border:1px solid rgba(99,102,241,0.25);border-radius:12px;padding:26px 24px;margin:36px 0 20px;">
-<div style="font-size:0.82em;font-weight:700;color:#6366f1;margin-bottom:16px;">SUMMARY / まとめ</div>
+<div style="background:#f8f1e7;border:1px solid rgba(24,35,25,0.12);border-radius:12px;padding:26px 24px;margin:36px 0 20px;">
+<div style="font-size:0.82em;font-weight:700;color:#a54b2a;margin-bottom:16px;">SUMMARY / まとめ</div>
 <ul class="list-none pl-0 space-y-2">
 <li>口座振替はポイントゼロ＋管理しにくい。今すぐやめる理由がある</li>
 <li>クレカ払いにまとめるだけでポイント還元・支払い管理・家計簿連携の3得</li>
@@ -208,10 +208,10 @@ export const posts: Post[] = [
 </ul>
 </div>
 
-<div style="background:linear-gradient(135deg,rgba(99,102,241,0.15) 0%,rgba(139,92,246,0.15) 100%);border:1px solid rgba(99,102,241,0.4);border-radius:12px;padding:30px 24px;text-align:center;margin:32px 0;">
-<div style="font-size:0.72em;color:#818cf8;margin-bottom:10px;">NEXT ARTICLE</div>
-<div style="font-size:1.1em;font-weight:800;color:#f1f5f9;margin-bottom:20px;">で、どのクレカが一番おトクなの？<br>大学生向けに3枚を本気で比較しました。</div>
-<a href="/posts/daigakusei-credit-card-3sen" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#ffffff;font-weight:700;padding:13px 34px;border-radius:100px;text-decoration:none;">大学生におすすめのクレジットカード3選を見る</a>
+<div style="background:linear-gradient(135deg,rgba(39,70,58,0.12) 0%,rgba(165,75,42,0.14) 100%);border:1px solid rgba(39,70,58,0.22);border-radius:12px;padding:30px 24px;text-align:center;margin:32px 0;">
+<div style="font-size:0.72em;color:#27463a;margin-bottom:10px;">NEXT ARTICLE</div>
+<div style="font-size:1.1em;font-weight:800;color:#182319;margin-bottom:20px;">で、どのクレカが一番おトクなの？<br>大学生向けに3枚を本気で比較しました。</div>
+<a href="/posts/daigakusei-credit-card-3sen" style="display:inline-block;background:#182319;color:#fffaf2;font-weight:700;padding:13px 34px;border-radius:100px;text-decoration:none;">大学生におすすめのクレジットカード3選を見る</a>
 </div>
 `,
   },
