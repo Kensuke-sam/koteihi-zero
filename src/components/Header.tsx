@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--line-strong)] bg-[rgba(239,228,209,0.82)] backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-30 border-b border-[var(--line-strong)] bg-[rgba(255,250,242,0.94)] shadow-[0_12px_34px_-28px_rgba(24,35,25,0.45)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
         <div className="min-w-0">
           <p className="section-kicker">Fixed Cost Editorial</p>
           <Link
@@ -14,7 +14,7 @@ export default function Header() {
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-3 sm:flex">
+        <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Link href="/#archive" className="nav-pill">
             記事一覧
           </Link>
