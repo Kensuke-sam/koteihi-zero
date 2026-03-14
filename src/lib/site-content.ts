@@ -69,6 +69,11 @@ export const homePageContent = {
     title: "新着の実践ログ",
     body: "固定費を削るより前に、どこに何を払っているかを把握できる状態に戻す。そのための記事だけを残しています。",
   },
+  policy: {
+    kicker: "Operating Model",
+    title: "記事は、入口・比較・申込前で積む。",
+    body: "通信費や光熱費の悩みを拾う入口記事を先に作り、比較記事で候補を絞り、申込前記事で行動を後押しする。単発投稿ではなく、記事群として積む方針です。",
+  },
   related: {
     kicker: "Related Notes",
     title: "関連記事",
@@ -180,16 +185,20 @@ export function getQuickReadItems(post: Post): ContentPair[] {
       body: "支出額より先に、支払いの仕組みを整理して固定費の取りこぼしを減らす。",
     },
     {
+      title: "記事タイプ",
+      body: post.articleType,
+    },
+    {
       title: "読了時間の目安",
       body: `約 ${minutes} 分`,
     },
     {
       title: "テーマ",
-      body: post.category,
+      body: `${post.category} / ${post.moneyTopic}`,
     },
     {
-      title: "公開日",
-      body: formatDate(post.date),
+      title: "更新目安",
+      body: `${post.refreshCycleDays}日ごと`,
     },
   ];
 }

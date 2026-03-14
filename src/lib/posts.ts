@@ -5,6 +5,9 @@ export type Post = {
   category: string;
   excerpt: string;
   content: string;
+  articleType: "入口記事" | "比較記事" | "申込前記事";
+  moneyTopic: "支払い導線" | "通信費" | "電力・ガス" | "クレジットカード";
+  refreshCycleDays: number;
 };
 
 const studentCreditCardContent = `
@@ -143,7 +146,11 @@ const studentCreditCardContent = `
 </ol>
 <p>3枚とも年会費永年無料なので、大学生でもリスクゼロで持てる。「とりあえず1枚」なら三井住友カード（NL）を選んでおけば間違いない。</p>
 <p>大学生のうちから固定費をクレカ払いにまとめて、ポイントを貯める習慣をつけよう。社会人になったとき、この習慣が確実に活きてくる。</p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener noreferrer nofollow sponsored">エポスカードを今すぐ申し込む（年会費無料）</a></p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">カードを1枚に決める前に、申し込み時の失敗パターンだけ先に潰しておく。</p>
+  <a href="/posts/credit-card-check-before-apply" class="copy-link-button">クレカ申込前チェックを見る</a>
+</div>
 `;
 
 const fixedCostCardContent = `
@@ -232,6 +239,104 @@ const fixedCostCardContent = `
   <p class="copy-cta-kicker">Next Article</p>
   <p class="copy-cta-title">で、どのクレカが一番おトクなの？<br>大学生向けに3枚を本気で比較しました。</p>
   <a href="/posts/daigakusei-credit-card-3sen" class="copy-link-button">大学生におすすめのクレジットカード3選を見る</a>
+</div>
+`;
+
+const communicationEntryContent = `
+<div class="copy-callout">
+  <p>通信費って、気づいたら毎月かなり持っていかれます。<br>
+  スマホ代、自宅ネット代、通話オプション。どれも「そのままでいいか」と放置しやすい。でも、<strong>通信費は固定費の中でも一番見直しやすく、生活レベルを落とさずに軽くしやすい</strong>。まずはここから手をつけるのが正解です。</p>
+</div>
+
+<h2>結論：通信費は「スマホ」から見直して、そのあと自宅ネットを見る</h2>
+<p>順番が重要だ。いきなり全部見直そうとすると面倒になる。まずは毎月の請求が分かりやすいスマホ代から着手し、そのあと必要なら自宅ネット代に進む。これが一番失敗しにくい。</p>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">First Order</p>
+  <ul class="copy-feature-list">
+    <li><strong>1番目はスマホ代</strong>。格安SIMに変えるだけで月額差が出やすい</li>
+    <li><strong>2番目は自宅ネット代</strong>。一人暮らしなら工事あり・なしの判断でかなり変わる</li>
+    <li><strong>通話オプションや無駄な容量を最後に削る</strong>。細部はそのあとでいい</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Communication Cost</div>
+  <p class="copy-stat-copy">スマホ代 + 自宅ネット代は家計の固定費でかなり重い</p>
+  <p class="copy-stat-value">月 5,000〜10,000 <span>円差もある</span></p>
+  <p class="copy-stat-note">一度見直せば、その差は毎月自動で続く</p>
+</div>
+
+<h2>通信費が重い人のよくある状態</h2>
+<p>20代や一人暮らしで通信費が高止まりしている人は、だいたい次のどれかに当てはまる。</p>
+<ul>
+  <li>大手キャリアを何年もそのまま使っている</li>
+  <li>自宅Wi-Fiがあるのに大容量プランを契約している</li>
+  <li>逆に家のネットが高いのに、工事なし回線を比較していない</li>
+  <li>通話オプションや保証オプションを惰性で付けている</li>
+</ul>
+<p>要するに、<strong>いまの生活に対して通信プランが過剰</strong>になっている。固定費はこのズレを直すだけで下がる。</p>
+
+<h2>最初に見るべきは格安SIM</h2>
+<p>スマホ代は、見直しのハードルが低いわりに効果が出やすい。特に自宅Wi-Fi中心の人は、毎月の通信量を見直すだけでかなり軽くなる。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Why SIM First</p>
+  <ul class="copy-feature-list">
+    <li><strong>月額差が分かりやすい</strong>。請求がそのまま下がる</li>
+    <li><strong>比較対象が絞りやすい</strong>。大容量か小容量かで候補が大きく変わる</li>
+    <li><strong>通信費全体の基準になる</strong>。スマホ代が下がると、次に家のネットを見るべきか判断しやすい</li>
+  </ul>
+</div>
+<p>まずは「安いかどうか」ではなく、<strong>自分の使い方に合うか</strong>で格安SIMを選ぶべきだ。</p>
+
+<h2>その次に、自宅ネット代を見る</h2>
+<p>一人暮らしなら、自宅ネット代も意外と重い。しかも「工事ありの光回線」と「工事なしのホームルーターやWiMAX」で正解が分かれる。だからスマホ代の次にここを見ると効率がいい。</p>
+<p>引っ越し予定があるか、在宅時間が長いか、動画視聴や仕事で安定回線が要るか。この条件で判断すれば迷いにくい。</p>
+
+<h2>通信費見直しの進め方はこの順番でいい</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>順番</th>
+        <th>やること</th>
+        <th>目的</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>直近3ヶ月の通信量を確認する</td>
+        <td>過剰プランを見抜く</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>格安SIMを2択くらいに絞る</td>
+        <td>スマホ代を先に下げる</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>自宅ネットが必要かを判断する</td>
+        <td>通信費全体を最適化する</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>通信費は固定費の中でも最初に見直す価値が高い</li>
+    <li>順番は「スマホ代」→「自宅ネット代」で進めるのがシンプル</li>
+    <li>まずは使い方に合う格安SIMを選ぶところから始めればいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">スマホ代を下げるなら、次はDTI SIMとBB.exciteモバイルの違いを見て候補を絞る。</p>
+  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの比較記事を見る</a>
 </div>
 `;
 
@@ -449,8 +554,72 @@ const homeInternetContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">通信費の次は、電気代とガス代を見直すと固定費がさらに軽くなる。</p>
-  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの見直しガイドを見る</a>
+  <p class="copy-cta-title">候補が見えたら、最後は切り替え前チェックだけ済ませて動く。</p>
+  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の申込前チェックを見る</a>
+</div>
+`;
+
+const utilityEntryContent = `
+<div class="copy-callout">
+  <p>電気代とガス代は、スマホ代の次に見直す価値が高い固定費です。<br>
+  なのに多くの人は後回しにする。理由は単純で、地域や契約が絡んで面倒そうに見えるから。でも実際は、<strong>比較の入口を間違えなければ、通信費の次に効きやすい領域</strong>です。</p>
+</div>
+
+<h2>結論：電気・ガスは「後回し」ではなく、通信費の次に見る</h2>
+<p>家賃はすぐ動かしにくい。保険は判断が重い。だから、固定費の中で次に見るべきなのは電気・ガスだ。一度切り替えれば毎月効き続ける。</p>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Why Utilities Matter</p>
+  <ul class="copy-feature-list">
+    <li><strong>毎月必ず払う</strong>。だから差額がそのまま積み上がる</li>
+    <li><strong>生活水準を落としにくい</strong>。契約先を変えても生活はほぼ変わらない</li>
+    <li><strong>通信費の次に着手しやすい</strong>。スマホと違って使用量の調整ではなく、導線の見直しで済む</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Utility Cost</div>
+  <p class="copy-stat-copy">電気代 + ガス代は見えにくいが、毎月確実に出ていく</p>
+  <p class="copy-stat-value">放置しやすい <span>固定費</span></p>
+  <p class="copy-stat-note">だからこそ、導線整理の効果が出やすい</p>
+</div>
+
+<h2>なぜ見直しが進まないのか</h2>
+<ul>
+  <li>地域条件がありそうで触りづらい</li>
+  <li>今の契約内容を見ていない</li>
+  <li>どこから比較すればいいか分からない</li>
+</ul>
+<p>要するに、<strong>高いかどうか以前に、判断の入口がない</strong>。だからまずは入口記事で「どの比較導線に進むか」だけ決めればいい。</p>
+
+<h2>どんな人が今すぐ見るべきか</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Timing</p>
+  <ul class="copy-feature-list">
+    <li><strong>引っ越しして契約が変わったばかり</strong></li>
+    <li><strong>請求額を見ても高いか分からないまま払っている</strong></li>
+    <li><strong>スマホ代やネット代を見直した直後</strong></li>
+  </ul>
+</div>
+<p>このタイミングなら、そのまま電気・ガスも一緒に整えた方が速い。</p>
+
+<h2>電気・ガスの見直しは、最初に比較導線を作るだけでいい</h2>
+<p>いきなり契約先を決めなくていい。まずは「ドコモ導線に寄せるのか」「電気の比較をするのか」「ガスは窓口から入るのか」を整理する。ここが決まれば、次の比較記事で十分進められる。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>電気・ガスは通信費の次に見直す価値が高い</li>
+    <li>高いか安いかより、まず比較導線を決めることが先</li>
+    <li>次は候補を整理する比較記事に進めばいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">電気・ガスは、どの導線から入るかを先に絞ると迷いにくい。</p>
+  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの比較記事を見る</a>
 </div>
 `;
 
@@ -559,13 +728,374 @@ const utilitySwitchGuideContent = `
 </div>
 
 <div class="copy-cta">
-  <p class="copy-cta-kicker">Start Here</p>
-  <p class="copy-cta-title">固定費全体の見直し順まで整理したいなら、まずは支払い方法の一本化から。</p>
-  <a href="/posts/kozafurikae-yamero-koteihi-cleca" class="copy-link-button">固定費をクレカにまとめる記事へ戻る</a>
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">比較して候補が見えたら、次は申し込み前の確認事項をつぶしてから動く。</p>
+  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの申込前チェックを見る</a>
+</div>
+`;
+
+const utilityPreApplyContent = `
+<div class="copy-callout">
+  <p>電気やガスの見直しで止まりやすいのは、比較のあとです。<br>
+  「本当に切り替えて大丈夫か」「解約金はあるのか」「賃貸でも問題ないのか」。ここで迷って手が止まる人が多い。だから最後は、<strong>申し込み前に確認する項目を先に潰してしまう</strong>のが正解です。</p>
+</div>
+
+<h2>結論：申込前は3つだけ確認すればいい</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Before You Apply</p>
+  <ul class="copy-feature-list">
+    <li><strong>いまの契約内容</strong>。契約先、更新月、違約金の有無を確認する</li>
+    <li><strong>住んでいるエリアと建物条件</strong>。対応エリア外だと比較しても意味がない</li>
+    <li><strong>自分に合う導線</strong>。ドコモ経済圏か、電気比較か、ガス比較かを先に決める</li>
+  </ul>
+</div>
+<p>この3つを確認してから進めれば、申し込み直前で止まりにくい。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Final Check</div>
+  <p class="copy-stat-copy">比較のあとに必要なのは、情報を増やすことではない</p>
+  <p class="copy-stat-value">3 <span>項目で十分</span></p>
+  <p class="copy-stat-note">確認不足による先延ばしを防ぐためのチェック</p>
+</div>
+
+<h2>まず確認するのは「いまの契約」</h2>
+<p>電気・ガスの切り替えで最初に見るべきなのは、今の契約だ。料金の細かい比較より先に、切り替えて問題ない状態かどうかを確認する。</p>
+<ul>
+  <li>契約名義が自分かどうか</li>
+  <li>更新月や解約金の有無</li>
+  <li>紙の請求書ではなくWeb明細に入れるか</li>
+</ul>
+<p>ここが曖昧だと、申し込み手前で止まる。</p>
+
+<h2>ドコモでんきが向いている人は、そのまま進めていい</h2>
+<p>スマホがドコモ系で、dポイント導線に寄せたいなら、<strong>ドコモでんき</strong> はかなり自然だ。比較で迷うより、いまの生活導線に寄せる方が管理しやすい。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Fit</p>
+  <ul class="copy-feature-list">
+    <li><strong>dポイントを使っている</strong></li>
+    <li><strong>スマホとまとめて把握したい</strong></li>
+    <li><strong>電気だけ先に見直したい</strong></li>
+  </ul>
+</div>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7RTR3M+50+83SRAP" target="_blank" rel="noopener noreferrer nofollow sponsored">ドコモでんきの詳細を見る</a></p>
+
+<h2>電気の比較を続けるなら、アルカナエナジーとエルピオでんき</h2>
+<p>まだ「どっちが自分向きか」を見たいなら、<strong>アルカナエナジー</strong> と <strong>エルピオでんき</strong> を候補として見れば十分だ。候補を増やしすぎると、逆に動けなくなる。</p>
+<h3>アルカナエナジーが向く人</h3>
+<ul>
+  <li>電気代をまず別の会社で見直したい</li>
+  <li>固定費を一つずつ軽くしたい</li>
+  <li>比較対象を2つ程度に絞りたい</li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75" target="_blank" rel="noopener noreferrer nofollow sponsored">アルカナエナジーの詳細を見る</a></p>
+
+<h3>エルピオでんきが向く人</h3>
+<ul>
+  <li>電気契約を再比較したい</li>
+  <li>通信費の次に光熱費を本気で見直したい</li>
+  <li>別の候補も押さえておきたい</li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+8BH22A+4AXS+60OXD" target="_blank" rel="noopener noreferrer nofollow sponsored">エルピオでんきの詳細を見る</a></p>
+
+<h2>ガスは比較窓口から入る方が速い</h2>
+<p>ガス会社は地域条件が絡むので、自分で1社ずつ追うより、比較窓口に寄せた方が早い。特にまだ「どこから始めればいいか分からない」なら、<strong>ガス屋の窓口</strong> のような入口が使いやすい。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored">ガス屋の窓口の詳細を見る</a></p>
+
+<h2>最後に迷ったら、この基準で決める</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>状況</th>
+        <th>最初に開く先</th>
+        <th>理由</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>dポイント導線に寄せたい</td>
+        <td><strong>ドコモでんき</strong></td>
+        <td>生活導線と一緒に管理しやすい</td>
+      </tr>
+      <tr>
+        <td>電気を比較して選びたい</td>
+        <td><strong>アルカナエナジー / エルピオでんき</strong></td>
+        <td>候補を絞って動きやすい</td>
+      </tr>
+      <tr>
+        <td>ガス会社の入口が分からない</td>
+        <td><strong>ガス屋の窓口</strong></td>
+        <td>比較の入口として使いやすい</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>申し込み前は、今の契約・エリア条件・自分に合う導線の3つだけ見ればいい</li>
+    <li>ドコモ経済圏ならドコモでんき、電気比較ならアルカナエナジーかエルピオでんき</li>
+    <li>ガスで止まるなら、ガス屋の窓口を入口にすると進めやすい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">まだ迷うなら、まずはガスや電気の入口を1つ開いて、条件確認だけ先に進める。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">ガス屋の窓口を開く</a>
+</div>
+`;
+
+const communicationPreApplyContent = `
+<div class="copy-callout">
+  <p>通信費の見直しで止まりやすいのは、比較のあとです。<br>
+  「MNPって面倒そう」「工事が必要か分からない」「解約金ってあるのか」。ここで不安が増えて止まる。だから最後は、<strong>切り替え前に確認する項目を絞って、動ける状態にする</strong>のが正解です。</p>
+</div>
+
+<h2>結論：通信費の切り替え前は3つだけ確認すればいい</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Switch Check</p>
+  <ul class="copy-feature-list">
+    <li><strong>今の契約</strong>。更新月、違約金、MNP予約の要否を見る</li>
+    <li><strong>使い方</strong>。外でどれだけ使うか、家でWi-Fiがあるかを確認する</li>
+    <li><strong>住む期間</strong>。短期か長期かで、WiMAXか光回線かが変わる</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Before Switching</div>
+  <p class="copy-stat-copy">比較のあとに必要なのは追加情報ではなく、最終判断の軸</p>
+  <p class="copy-stat-value">3 <span>項目で十分</span></p>
+  <p class="copy-stat-note">確認不足で先延ばししないための最低限</p>
+</div>
+
+<h2>スマホ代だけ下げるなら、格安SIMで進めていい</h2>
+<p>家にWi-Fiがあり、外ではそこまで大量に使わないなら、まず格安SIMで進めればいい。特に毎月のデータ量が一定なら、候補を2つまで絞れば十分だ。</p>
+<ul>
+  <li>シンプルに月額を下げたい → <strong>DTI SIM</strong></li>
+  <li>使う月と使わない月の差がある → <strong>BB.exciteモバイル</strong></li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3KLNG2+1QFI+2Z68LU" target="_blank" rel="noopener noreferrer nofollow sponsored">DTI SIMの詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ" target="_blank" rel="noopener noreferrer nofollow sponsored">BB.exciteモバイルの詳細を見る</a></p>
+
+<h2>自宅ネットまで見直すなら、住む期間で決める</h2>
+<p>一人暮らしで自宅ネットも見直すなら、速度より先に「どれくらいこの部屋に住むか」を見る。ここを外すと、月額だけで選んで後悔しやすい。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Home Network</p>
+  <ul class="copy-feature-list">
+    <li><strong>短期・引っ越し予定あり</strong> → BIGLOBE WiMAX +5G</li>
+    <li><strong>首都圏で長く住む</strong> → Fon光</li>
+    <li><strong>関西で長く住む</strong> → eo光</li>
+  </ul>
+</div>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I" target="_blank" rel="noopener noreferrer nofollow sponsored">BIGLOBE WiMAX +5Gの詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7T0MB6+548I+609HT" target="_blank" rel="noopener noreferrer nofollow sponsored">Fon光の詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7SF6PE+3IIQ+5ZMCH" target="_blank" rel="noopener noreferrer nofollow sponsored">eo光の詳細を見る</a></p>
+
+<h2>最後に迷ったら、この基準で決める</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>状況</th>
+        <th>最初に見る先</th>
+        <th>理由</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>家にWi-Fiがあり、スマホ代だけ下げたい</td>
+        <td><strong>DTI SIM / BB.exciteモバイル</strong></td>
+        <td>月額差が出やすい</td>
+      </tr>
+      <tr>
+        <td>引っ越し予定がある</td>
+        <td><strong>BIGLOBE WiMAX +5G</strong></td>
+        <td>工事なしで動きやすい</td>
+      </tr>
+      <tr>
+        <td>同じ部屋に長く住む</td>
+        <td><strong>Fon光 / eo光</strong></td>
+        <td>光回線の安定性が効きやすい</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>通信費の切り替え前は、今の契約・使い方・住む期間の3つだけ見ればいい</li>
+    <li>スマホ代だけなら格安SIM、自宅ネットまで含むなら住む期間で判断する</li>
+    <li>迷ったら候補を1つだけ開いて、条件確認から先に進めれば止まりにくい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">引っ越し予定があるなら、まずは工事なし回線から見て判断を早める。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">BIGLOBE WiMAX +5Gを見る</a>
+</div>
+`;
+
+const creditCardEntryContent = `
+<div class="copy-callout">
+  <p>固定費をクレカ払いにまとめたいけど、どのカードを軸に選べばいいのか分からない。<br>
+  それ、かなり普通です。還元率だけ見ても決まらないし、キャンペーンだけ追うと失敗しやすい。<strong>最初の1枚は、固定費と相性がいいかどうかで選ぶ</strong>のが正解です。</p>
+</div>
+
+<h2>結論：最初の1枚は「年会費無料」と「管理のしやすさ」で決める</h2>
+<p>固定費用のクレカは、メイン決済用だ。だから見栄や特典より、毎月持ち続けやすいかどうかを先に見る。最初の軸はシンプルでいい。</p>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Card Basics</p>
+  <ul class="copy-feature-list">
+    <li><strong>年会費無料</strong>。維持コストのあるカードを固定費用の1枚目にしない</li>
+    <li><strong>明細が見やすい</strong>。固定費の管理がしやすい方が強い</li>
+    <li><strong>普段使いしやすい</strong>。コンビニやサブスクでも違和感なく使える</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Card Role</div>
+  <p class="copy-stat-copy">固定費カードに必要なのは、派手さより運用のしやすさ</p>
+  <p class="copy-stat-value">無料 + 管理 <span>が最優先</span></p>
+  <p class="copy-stat-note">還元率はそのあとで見る</p>
+</div>
+
+<h2>固定費用クレカで避けたい失敗</h2>
+<ul>
+  <li>年会費がかかるカードを勢いで作る</li>
+  <li>特典目当てで何枚も作る</li>
+  <li>リボ払い設定や分割前提にしてしまう</li>
+</ul>
+<p>固定費用の1枚目は、<strong>増やす前に「これでまとめられるか」を見る</strong>方が強い。</p>
+
+<h2>どんな人が今すぐカード比較に進むべきか</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Timing</p>
+  <ul class="copy-feature-list">
+    <li><strong>口座振替の固定費をクレカに変えたい</strong></li>
+    <li><strong>大学生・若手社会人で最初の1枚を選びたい</strong></li>
+    <li><strong>カードを増やしすぎずに済ませたい</strong></li>
+  </ul>
+</div>
+<p>この状態なら、次は3枚程度の比較記事で十分だ。候補を絞ってから申し込んだ方が失敗しにくい。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>固定費用の1枚目は、年会費無料と管理のしやすさで選ぶ</li>
+    <li>還元率だけで決めると、運用で失敗しやすい</li>
+    <li>次は候補を3枚くらいに絞る比較記事へ進めばいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">固定費用のカード候補を3枚に絞って、向いている人ごとに見る。</p>
+  <a href="/posts/daigakusei-credit-card-3sen" class="copy-link-button">クレジットカード比較を見る</a>
+</div>
+`;
+
+const creditCardPreApplyContent = `
+<div class="copy-callout">
+  <p>クレジットカードは、比較より申し込み前で失敗しやすい。<br>
+  年会費、支払い設定、作りすぎ、リボ払い。ここを雑にすると、節約のつもりが逆に面倒になる。だから最後は、<strong>申し込み前に見る項目を絞っておく</strong>のが大事です。</p>
+</div>
+
+<h2>結論：申し込み前は4つだけ確認する</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Apply Checklist</p>
+  <ul class="copy-feature-list">
+    <li><strong>年会費</strong>。固定費用の1枚目は無料を優先する</li>
+    <li><strong>支払い方法</strong>。初期設定が1回払いかを確認する</li>
+    <li><strong>作る枚数</strong>。最初は1〜2枚で止める</li>
+    <li><strong>固定費の切替先</strong>。何をそのカードに集めるかを決める</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Last Check</div>
+  <p class="copy-stat-copy">カード選びで大事なのは、申し込み後に困らないこと</p>
+  <p class="copy-stat-value">4 <span>項目だけ</span></p>
+  <p class="copy-stat-note">比較で迷うより、申込後の運用ミスを防ぐ</p>
+</div>
+
+<h2>リボ払いだけは避ける</h2>
+<p>一番危ないのはこれだ。ポイントや入会特典より前に、<strong>リボ払い設定になっていないか</strong>を確認する。固定費用のカードは毎月確実に請求が乗るので、ここがズレると後で重くなる。</p>
+
+<h2>固定費に集める支払いを先に決める</h2>
+<p>カードを作ってから何に使うか考えると、結局バラける。だから先に切替対象を決める。</p>
+<ul>
+  <li>スマホ代</li>
+  <li>サブスク</li>
+  <li>光熱費</li>
+  <li>ネット回線</li>
+</ul>
+<p>これを決めてから申し込むと、カードを作る意味がはっきりする。</p>
+
+<h2>迷ったら、年会費無料で管理しやすいカードを選ぶ</h2>
+<p>比較記事を読んでも決めきれないなら、無料で持てて管理しやすいカードを優先すればいい。固定費用の1枚目で完璧を狙う必要はない。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Default</p>
+  <ul class="copy-feature-list">
+    <li><strong>年会費がかからない</strong></li>
+    <li><strong>優待や保険も最低限ある</strong></li>
+    <li><strong>若手でも持ちやすい</strong></li>
+  </ul>
+</div>
+<p>その意味で、<strong>エポスカード</strong> はかなり扱いやすい候補だ。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener noreferrer nofollow sponsored">エポスカードの詳細を見る</a></p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>申し込み前は、年会費・支払い方法・枚数・切替対象の4つだけ確認すればいい</li>
+    <li>一番避けるべきなのは、リボ払い設定の見落とし</li>
+    <li>迷ったら年会費無料で管理しやすいカードを選べば大きく外しにくい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">固定費用の1枚目を作るなら、まずは無料で持ちやすい候補から進める。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">エポスカードを見る</a>
 </div>
 `;
 
 export const posts: Post[] = [
+  {
+    slug: "denki-gas-start-guide",
+    title:
+      "電気代・ガス代の見直しはいつやる？通信費の次に着手すべき理由を整理",
+    date: "2026-03-15",
+    category: "電力・ガス",
+    excerpt:
+      "電気代とガス代は、通信費の次に見直す価値が高い固定費。比較の入口を作るだけで、毎月の導線整理が進めやすくなる。",
+    content: utilityEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "tsushinhi-minaoshi-start-guide",
+    title:
+      "通信費の見直しは何から始める？スマホ代と自宅ネット代を削る順番を整理",
+    date: "2026-03-15",
+    category: "固定費削減",
+    excerpt:
+      "通信費は固定費の中でも最初に手をつけやすい領域。スマホ代から見直して、そのあと自宅ネット代を見る順番にすると失敗しにくい。",
+    content: communicationEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 45,
+  },
   {
     slug: "kakuyasu-sim-dti-bbexcite-guide",
     title:
@@ -575,6 +1105,9 @@ export const posts: Post[] = [
     excerpt:
       "大手キャリアのまま毎月7,000円前後を払い続けるのは重い。DTI SIMとBB.exciteモバイルを中心に、使い方別に失敗しにくい格安SIMの選び方を整理。",
     content: budgetSimComparisonContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
   },
   {
     slug: "hitori-gurashi-net-hikaku",
@@ -585,6 +1118,22 @@ export const posts: Post[] = [
     excerpt:
       "工事不要で始めたいのか、長く住む前提で安定回線を選びたいのかで正解は変わる。BIGLOBE WiMAX +5G、Fon光、eo光の使い分けを整理。",
     content: homeInternetContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "tsushinhi-check-before-switch",
+    title:
+      "通信費の切り替え前に確認すること。格安SIM・WiMAX・光回線で迷う前の最終チェック",
+    date: "2026-03-15",
+    category: "固定費削減",
+    excerpt:
+      "通信費の見直しで止まりやすいのは比較のあと。今の契約、使い方、住む期間の3点だけ確認すれば、格安SIMやWiMAX、光回線の切り替え判断がしやすい。",
+    content: communicationPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
   },
   {
     slug: "denki-gas-minaoshi-guide",
@@ -595,6 +1144,35 @@ export const posts: Post[] = [
     excerpt:
       "後回しにされがちな電気代とガス代は、固定費見直しで効きやすい領域。ドコモでんき、アルカナエナジー、エルピオでんき、ガス屋の窓口の使い分けをまとめた。",
     content: utilitySwitchGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "denki-gas-check-before-switch",
+    title:
+      "電気・ガスの切り替え前に確認すること。申し込み前の不安を3つに絞って潰す",
+    date: "2026-03-15",
+    category: "電力・ガス",
+    excerpt:
+      "比較記事を読んだあとに止まりやすい「本当に切り替えて大丈夫か」を整理。今の契約、エリア条件、選ぶ導線の3点だけ確認すれば進めやすい。",
+    content: utilityPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "credit-card-start-guide",
+    title:
+      "固定費をクレカ払いにするなら何を基準に選ぶ？最初の1枚の決め方を整理",
+    date: "2026-03-15",
+    category: "クレジットカード",
+    excerpt:
+      "固定費用のクレジットカードは、還元率だけでなく年会費無料と管理のしやすさで選ぶのが正解。最初の1枚を決める軸を整理。",
+    content: creditCardEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "クレジットカード",
+    refreshCycleDays: 45,
   },
   {
     slug: "daigakusei-credit-card-3sen",
@@ -604,6 +1182,22 @@ export const posts: Post[] = [
     excerpt:
       "大学生が最初に持つべきクレジットカードを3枚に厳選して紹介。三井住友カード（NL）・エポスカード・三井ショッピングパークカードの3枚は年会費無料で、固定費の支払いでポイントが貯まる。",
     content: studentCreditCardContent,
+    articleType: "比較記事",
+    moneyTopic: "クレジットカード",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "credit-card-check-before-apply",
+    title:
+      "クレジットカード申込前に確認すること。固定費用の1枚目で失敗しないためのチェック",
+    date: "2026-03-15",
+    category: "クレジットカード",
+    excerpt:
+      "クレジットカードは比較のあとで失敗しやすい。年会費、支払い方法、枚数、切替対象の4つだけ確認してから申し込むと運用で失敗しにくい。",
+    content: creditCardPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "クレジットカード",
+    refreshCycleDays: 30,
   },
   {
     slug: "kozafurikae-yamero-koteihi-cleca",
@@ -613,9 +1207,54 @@ export const posts: Post[] = [
     excerpt:
       "毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？口座から何となく消えていく支払い、いくら払っているか即答できますか？クレカ1枚にまとめるだけで年間数万円のポイントが貯まる仕組みを解説。",
     content: fixedCostCardContent,
+    articleType: "入口記事",
+    moneyTopic: "支払い導線",
+    refreshCycleDays: 45,
   },
 ];
 
 export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
+}
+
+const articleTypePriority: Record<Post["articleType"], number> = {
+  入口記事: 0,
+  比較記事: 1,
+  申込前記事: 2,
+};
+
+export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
+  return posts
+    .filter((post) => post.slug !== currentPost.slug)
+    .map((post) => {
+      let score = 0;
+      const recencyBonus = Math.max(
+        1,
+        posts.length - posts.findIndex((item) => item.slug === post.slug),
+      );
+
+      if (post.moneyTopic === currentPost.moneyTopic) {
+        score += 100;
+      }
+
+      if (post.category === currentPost.category) {
+        score += 20;
+      }
+
+      const currentTypeRank = articleTypePriority[currentPost.articleType];
+      const candidateTypeRank = articleTypePriority[post.articleType];
+      const distance = Math.abs(currentTypeRank - candidateTypeRank);
+      score += Math.max(0, 12 - distance * 4);
+
+      if (candidateTypeRank > currentTypeRank) {
+        score += 6;
+      }
+
+      score += recencyBonus;
+
+      return { post, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.post);
 }

@@ -37,6 +37,12 @@ export default function Footer() {
                 ★ おすすめランキング
               </Link>
               <Link
+                href="/policy"
+                className="text-sm font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
+              >
+                運用方針
+              </Link>
+              <Link
                 href="/#archive"
                 className="text-sm font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
               >

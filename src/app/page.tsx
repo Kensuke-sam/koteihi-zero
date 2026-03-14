@@ -3,6 +3,10 @@ import Link from "next/link";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
 import RankingSection from "@/components/RankingSection";
+import {
+  editorialPolicy,
+  getPolicySnapshot,
+} from "@/lib/editorial-policy";
 import { posts } from "@/lib/posts";
 import { formatDate, getOverview, homePageContent } from "@/lib/site-content";
 
@@ -15,6 +19,7 @@ export const metadata: Metadata = {
 export default function Home() {
   const [featuredPost] = posts;
   const overview = getOverview(posts);
+  const policySnapshot = getPolicySnapshot();
 
   return (
     <div className="space-y-8 sm:space-y-12">
@@ -109,6 +114,57 @@ export default function Home() {
             </p>
           </div>
         ))}
+      </section>
+
+      <section className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] lg:items-start">
+        <div className="paper-panel reveal rounded-[2rem] px-6 py-8 sm:px-10 sm:py-10">
+          <p className="section-kicker">{homePageContent.policy.kicker}</p>
+          <h2 className="display-face mt-4 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+            {homePageContent.policy.title}
+          </h2>
+          <p className="mt-5 max-w-3xl text-sm leading-8 text-[var(--ink-muted)] sm:text-base">
+            {homePageContent.policy.body}
+          </p>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {editorialPolicy.blueprints.map((item, index) => (
+              <div
+                key={item.title}
+                className={`rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,250,242,0.72)] px-5 py-5 ${
+                  index === 1 ? "md:translate-y-4" : ""
+                }`}
+              >
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent)]">
+                  {item.title}
+                </p>
+                <p className="mt-3 text-sm leading-7 text-[var(--ink-muted)]">
+                  {item.purpose}
+                </p>
+                <p className="mt-3 text-xs font-bold leading-6 text-[var(--ink)]">
+                  CTA: {item.cta}
+                </p>
+                <p className="mt-2 text-xs leading-6 text-[var(--ink-subtle)]">
+                  {item.cadence}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/policy" className="action-button">
+              運用方針を見る
+            </Link>
+            <Link href="/#archive" className="secondary-button">
+              記事群を見る
+            </Link>
+          </div>
+        </div>
+
+        <KeyPointPanel
+          kicker="Ops Snapshot"
+          items={policySnapshot}
+          className="reveal reveal-delay"
+        />
       </section>
 
       {featuredPost ? (

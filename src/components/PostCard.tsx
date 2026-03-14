@@ -39,17 +39,21 @@ export default function PostCard({
       ? "rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--forest)]"
       : "rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]";
 
+  const typeBadgeClassName =
+    "rounded-full border border-[var(--line)] bg-[rgba(255,250,242,0.78)] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.08em] text-[var(--ink-subtle)]";
+
   const linkClassName =
     tone === "forest" ? "text-[var(--forest)]" : "text-[var(--accent)]";
 
   return (
     <Link href={`/posts/${post.slug}`} className={rootClassName}>
       <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-block h-2 w-2 flex-shrink-0 rounded-full ${dotColor}`}
           />
           <div className={badgeClassName}>{post.category}</div>
+          <div className={typeBadgeClassName}>{post.articleType}</div>
         </div>
 
         <div className="flex flex-shrink-0 items-center gap-2 text-xs font-bold text-[var(--ink-subtle)]">

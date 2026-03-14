@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ArticleCTABanner from "@/components/ArticleCTABanner";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
-import { getPostBySlug, posts } from "@/lib/posts";
+import { getPostBySlug, getRelatedPosts, posts } from "@/lib/posts";
 import {
   formatDate,
   getQuickReadItems,
@@ -67,9 +67,7 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
-  const relatedPosts = posts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 2);
+  const relatedPosts = getRelatedPosts(post, 2);
 
   const jsonLd = {
     "@context": "https://schema.org",
