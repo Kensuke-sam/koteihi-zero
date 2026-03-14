@@ -235,7 +235,367 @@ const fixedCostCardContent = `
 </div>
 `;
 
+const budgetSimComparisonContent = `
+<div class="copy-callout">
+  <p>スマホ代、まだ大手キャリアのままですか？<br>
+  毎月7,000円前後を何となく払い続けているなら、かなり重い。<strong>固定費は一度見直せば、来月以降ずっと効く</strong>。このページでは、月額を下げやすい <strong>DTI SIM</strong> と <strong>BB.exciteモバイル</strong> を中心に、20代でも失敗しにくい切り替え方を整理します。</p>
+</div>
+
+<h2>結論：まずは「使い方」で選べばいい</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>サービス名</th>
+        <th>向いている人</th>
+        <th>強み</th>
+        <th>弱み</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>DTI SIM</strong></td>
+        <td>料金をシンプルに下げたい人</td>
+        <td>月額を抑えやすく、固定費削減の効果が見えやすい</td>
+        <td>大容量を毎月使う人には物足りない場合がある</td>
+      </tr>
+      <tr>
+        <td><strong>BB.exciteモバイル</strong></td>
+        <td>使う月と使わない月の差が大きい人</td>
+        <td>従量制や段階制と相性がよく、ムダ払いを減らしやすい</td>
+        <td>料金体系を雑に選ぶと安さを活かしづらい</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>スマホ代の節約で大事なのは、最安値を当てることではない。<strong>「毎月どのくらい使うか」に対して、払いすぎない料金体系を選ぶこと</strong>だ。これが一番ブレにくい。</p>
+
+<h2>スマホ代は、削りやすい固定費の代表</h2>
+<p>家賃や税金と違って、スマホ代は手続きひとつで下げやすい。しかも生活水準を落としにくい。だから固定費見直しの最初の一手として優秀だ。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Why It Works</p>
+  <ul class="copy-feature-list">
+    <li><strong>一度切り替えると毎月自動で安くなる</strong>。努力や根性が不要</li>
+    <li><strong>通信品質は使い方次第で十分</strong>。SNS・動画・地図中心なら過剰スペックを持たなくていい</li>
+    <li><strong>節約額がそのまま可視化される</strong>。請求額の差がはっきり出る</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Cost Down</div>
+  <p class="copy-stat-copy">大手キャリア月7,000円 → 格安SIM月2,000円台</p>
+  <p class="copy-stat-value">約 48,000 <span>円 / 年</span></p>
+  <p class="copy-stat-note">月4,000円下がれば、1年でかなり大きい</p>
+</div>
+
+<h2>DTI SIMが向いている人</h2>
+<p><strong>DTI SIM</strong> は、とにかく「固定費を素直に下げたい」人向けだ。複雑な条件で悩むより、通信費をまず軽くしたいなら選びやすい。</p>
+<h3>メリット</h3>
+<ul>
+  <li>月額の見通しが立てやすい</li>
+  <li>スマホ代を下げる目的に直結しやすい</li>
+  <li>サブ回線ではなくメイン回線として検討しやすい</li>
+</ul>
+<p>「動画を延々見るわけではない」「外ではSNSや検索が中心」なら、まず候補に入れていい。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3KLNG2+1QFI+2Z68LU" target="_blank" rel="noopener noreferrer nofollow sponsored">DTI SIMの詳細を見る</a></p>
+
+<h2>BB.exciteモバイルが向いている人</h2>
+<p><strong>BB.exciteモバイル</strong> は、月によってデータ使用量がブレやすい人と相性がいい。自宅Wi-Fi中心で、外ではそこまで使わないならハマりやすい。</p>
+<h3>メリット</h3>
+<ul>
+  <li>使い方に合わせてムダの少ない料金設計を選びやすい</li>
+  <li>「今月あまり使わなかったのに高い」を避けやすい</li>
+  <li>自宅回線と組み合わせて通信費を圧縮しやすい</li>
+</ul>
+<p>毎月の利用量が一定でない人ほど、こういう柔軟な料金設計が効く。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ" target="_blank" rel="noopener noreferrer nofollow sponsored">BB.exciteモバイルの詳細を見る</a></p>
+
+<h2>切り替え前に確認しておくこと</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Check List</p>
+  <ul class="copy-feature-list">
+    <li><strong>毎月のデータ使用量</strong>。キャリアアプリで直近3ヶ月を見る</li>
+    <li><strong>通話頻度</strong>。電話が多いなら通話オプションも含めて考える</li>
+    <li><strong>自宅Wi-Fiの有無</strong>。家で使える回線があるならスマホは小容量で足りる</li>
+  </ul>
+</div>
+<p>この3点だけ確認すれば、格安SIM選びで大きく外すことは少ない。逆にここを見ずに契約すると、「思ったより遅い」「容量が足りない」と感じやすい。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>スマホ代は、生活レベルを落とさずに削りやすい固定費</li>
+    <li>料金の安さだけでなく、自分の使い方に合うかで選ぶのが正解</li>
+    <li>シンプルに下げたいならDTI SIM、使用量がブレるならBB.exciteモバイルが候補</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">スマホ代だけでなく、自宅ネット代も見直すと固定費はさらに軽くなる。</p>
+  <a href="/posts/hitori-gurashi-net-hikaku" class="copy-link-button">一人暮らしのネット回線比較を見る</a>
+</div>
+`;
+
+const homeInternetContent = `
+<div class="copy-callout">
+  <p>一人暮らしのネット代、何となく契約していませんか？<br>
+  速さだけで選ぶと、月額が重くなりやすい。逆に安さだけで選ぶと、在宅や動画視聴でストレスが出る。<strong>重要なのは、自分の部屋と使い方に対して過不足のない回線を選ぶこと</strong>です。ここでは <strong>BIGLOBE WiMAX +5G</strong>、<strong>Fon光</strong>、<strong>eo光</strong> をどう使い分けるかを整理します。</p>
+</div>
+
+<h2>結論：工事したくないならWiMAX、長く住むなら光回線</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>サービス</th>
+        <th>向いている人</th>
+        <th>特徴</th>
+        <th>おすすめ度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BIGLOBE WiMAX +5G</strong></td>
+        <td>すぐ使いたい / 工事が面倒</td>
+        <td>工事なしで始めやすく、引っ越しにも比較的対応しやすい</td>
+        <td>短中期の一人暮らし向け</td>
+      </tr>
+      <tr>
+        <td><strong>Fon光</strong></td>
+        <td>光回線を手頃に使いたい</td>
+        <td>自宅回線を安定させつつ、月額とのバランスを取りやすい</td>
+        <td>首都圏での選択肢</td>
+      </tr>
+      <tr>
+        <td><strong>eo光</strong></td>
+        <td>関西で長く住む予定</td>
+        <td>高額案件でもあり、通信費見直しのインパクトが大きい</td>
+        <td>関西圏なら優先候補</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
+
+<h2>ネット代は「月額」だけでなく手間も見る</h2>
+<p>固定費の見直しでよくある失敗が、月額だけで判断すること。実際は以下の3点で使い勝手が大きく変わる。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Three Angles</p>
+  <ul class="copy-feature-list">
+    <li><strong>開始までの速さ</strong>。引っ越し直後にネットがないのはかなり不便</li>
+    <li><strong>住む期間</strong>。短期なら工事なしの回線が有利</li>
+    <li><strong>利用シーン</strong>。オンライン授業、在宅勤務、動画視聴の比率で必要性能が変わる</li>
+  </ul>
+</div>
+
+<h2>BIGLOBE WiMAX +5Gが強い場面</h2>
+<p><strong>BIGLOBE WiMAX +5G</strong> は、すぐネット環境を作りたい人に強い。工事不要で始めやすく、引っ越しが多い人でも動きやすい。</p>
+<ul>
+  <li>賃貸で工事確認が面倒な人</li>
+  <li>春の引っ越し直後で早くネットを整えたい人</li>
+  <li>1〜2年で住み替える可能性がある人</li>
+</ul>
+<p>とくに大学生や若手社会人の一人暮らしでは、この「工事がいらない」はかなり大きい。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I" target="_blank" rel="noopener noreferrer nofollow sponsored">BIGLOBE WiMAX +5Gの詳細を見る</a></p>
+
+<h2>Fon光とeo光を選ぶべき場面</h2>
+<p>長く住むなら、結局は光回線の安定感が効いてくる。動画、ゲーム、在宅ワークの比率が高いなら、無線回線より快適になりやすい。</p>
+<h3>Fon光が向いている人</h3>
+<ul>
+  <li>光回線にしたいが月額バランスも重視したい</li>
+  <li>首都圏で安定回線を探している</li>
+  <li>自宅作業が増えてきた</li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7T0MB6+548I+609HT" target="_blank" rel="noopener noreferrer nofollow sponsored">Fon光の詳細を見る</a></p>
+
+<h3>eo光が向いている人</h3>
+<ul>
+  <li>関西圏に住んでいる</li>
+  <li>引っ越し予定が少なく、長く使う前提で選びたい</li>
+  <li>通信の安定性を優先したい</li>
+</ul>
+<p>エリアが合うなら、まず検討して損はない回線だ。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7SF6PE+3IIQ+5ZMCH" target="_blank" rel="noopener noreferrer nofollow sponsored">eo光の詳細を見る</a></p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Network Fit</div>
+  <p class="copy-stat-copy">工事の手間・月額・安定性を全部見る</p>
+  <p class="copy-stat-value">3 <span>軸で判断</span></p>
+  <p class="copy-stat-note">最安だけで決めると、使い勝手で後悔しやすい</p>
+</div>
+
+<h2>迷ったときの決め方</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Quick Decision</p>
+  <ul class="copy-feature-list">
+    <li><strong>半年〜1年で引っ越すかも</strong> → BIGLOBE WiMAX +5G</li>
+    <li><strong>今の部屋でしばらく住む</strong> → 光回線を優先</li>
+    <li><strong>関西在住</strong> → eo光を先に確認</li>
+    <li><strong>首都圏で光回線を検討</strong> → Fon光を候補に入れる</li>
+  </ul>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>一人暮らしのネット代は、月額だけでなく工事の有無と住む期間で選ぶ</li>
+    <li>すぐ使いたいならBIGLOBE WiMAX +5G、長く住むなら光回線が有力</li>
+    <li>関西ならeo光、首都圏の光回線候補としてはFon光が見やすい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">通信費の次は、電気代とガス代を見直すと固定費がさらに軽くなる。</p>
+  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの見直しガイドを見る</a>
+</div>
+`;
+
+const utilitySwitchGuideContent = `
+<div class="copy-callout">
+  <p>電気代とガス代は、毎月払うのに後回しにされやすい固定費です。<br>
+  でも実際は、<strong>切り替えのインパクトが読みやすく、家計に効きやすい</strong>。このページでは <strong>ドコモでんき</strong>、<strong>アルカナエナジー</strong>、<strong>エルピオでんき</strong>、そして比較窓口としての <strong>ガス屋の窓口</strong> をどう使い分けるかを整理します。</p>
+</div>
+
+<h2>結論：電気は生活導線、ガスは比較窓口を使うと速い</h2>
+<p>固定費の見直しは、安い会社を当てるゲームではない。<strong>いまの生活導線に乗せやすいかどうか</strong>で選ぶ方が失敗しにくい。</p>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>サービス</th>
+        <th>こんな人向け</th>
+        <th>見どころ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ドコモでんき</strong></td>
+        <td>ドコモ経済圏を使っている人</td>
+        <td>スマホやdポイント導線とまとめやすい</td>
+      </tr>
+      <tr>
+        <td><strong>アルカナエナジー</strong></td>
+        <td>電気代をシンプルに見直したい人</td>
+        <td>切り替え候補として検討しやすい</td>
+      </tr>
+      <tr>
+        <td><strong>エルピオでんき</strong></td>
+        <td>電気契約を再比較したい人</td>
+        <td>固定費見直しの選択肢として押さえやすい</td>
+      </tr>
+      <tr>
+        <td><strong>ガス屋の窓口</strong></td>
+        <td>ガス会社選びで迷っている人</td>
+        <td>比較の入口として使いやすい</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>電気・ガスが後回しになる理由</h2>
+<p>スマホ代やサブスクと違って、電気・ガスは「地域で決まっている感じ」があって触りづらい。でもそこが落とし穴だ。思考停止で払い続けると、何年も同じ固定費を背負うことになる。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Common Mistake</p>
+  <ul class="copy-feature-list">
+    <li><strong>請求書を見ても高いか安いか判断していない</strong></li>
+    <li><strong>契約先を変えるのが面倒そうで止まる</strong></li>
+    <li><strong>スマホやポイントとの相性を見ていない</strong></li>
+  </ul>
+</div>
+
+<h2>ドコモでんきを先に見るべき人</h2>
+<p>スマホがドコモ系で、dポイントを集めているなら、<strong>ドコモでんき</strong> はかなり自然な候補になる。固定費は「得する額」だけでなく、管理のしやすさも重要だ。同じ経済圏にまとめた方が追いやすい。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7RTR3M+50+83SRAP" target="_blank" rel="noopener noreferrer nofollow sponsored">ドコモでんきの詳細を見る</a></p>
+
+<h2>アルカナエナジーとエルピオでんきの使い分け</h2>
+<p><strong>アルカナエナジー</strong> と <strong>エルピオでんき</strong> は、どちらも「いまの電気契約を本気で見直す」フェーズで比較対象に入れやすい。</p>
+<h3>アルカナエナジーが向くケース</h3>
+<ul>
+  <li>いまの電気代を別の選択肢で見直したい</li>
+  <li>固定費を一つずつ軽くしたい</li>
+  <li>まず候補を増やして比較したい</li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75" target="_blank" rel="noopener noreferrer nofollow sponsored">アルカナエナジーの詳細を見る</a></p>
+
+<h3>エルピオでんきが向くケース</h3>
+<ul>
+  <li>電気代の契約先を改めて見直したい</li>
+  <li>通信費の次に光熱費へ着手したい</li>
+  <li>候補を広げて比較したい</li>
+</ul>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+8BH22A+4AXS+60OXD" target="_blank" rel="noopener noreferrer nofollow sponsored">エルピオでんきの詳細を見る</a></p>
+
+<h2>ガスは「ガス屋の窓口」で入口を作る</h2>
+<p>ガス代は地域差や供給条件が絡むので、自力で全部調べると面倒だ。そこで<strong>ガス屋の窓口</strong>のような比較導線を使うと、検討の入口を作りやすい。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Gas Strategy</p>
+  <ul class="copy-feature-list">
+    <li><strong>ガスは最初から1社に決め打ちしない</strong>。比較の導線が重要</li>
+    <li><strong>電気と同時に見直すと家計管理がラク</strong></li>
+    <li><strong>引っ越し時や更新時は特にチャンス</strong></li>
+  </ul>
+</div>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored">ガス屋の窓口の詳細を見る</a></p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Utility Review</div>
+  <p class="copy-stat-copy">スマホ代の次に見直すべき固定費</p>
+  <p class="copy-stat-value">電気 + ガス <span>の導線整理</span></p>
+  <p class="copy-stat-note">家賃より動かしやすく、サブスクより額が大きいことも多い</p>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>電気・ガスは後回しにされやすいが、固定費見直しの効果が出やすい</li>
+    <li>ドコモ経済圏ならドコモでんき、電気比較ならアルカナエナジーとエルピオでんきが候補</li>
+    <li>ガスはガス屋の窓口を入口にすると比較を進めやすい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Start Here</p>
+  <p class="copy-cta-title">固定費全体の見直し順まで整理したいなら、まずは支払い方法の一本化から。</p>
+  <a href="/posts/kozafurikae-yamero-koteihi-cleca" class="copy-link-button">固定費をクレカにまとめる記事へ戻る</a>
+</div>
+`;
+
 export const posts: Post[] = [
+  {
+    slug: "kakuyasu-sim-dti-bbexcite-guide",
+    title:
+      "スマホ代を下げるならどっち？DTI SIMとBB.exciteモバイルを比較して固定費を削る",
+    date: "2026-03-15",
+    category: "格安SIM",
+    excerpt:
+      "大手キャリアのまま毎月7,000円前後を払い続けるのは重い。DTI SIMとBB.exciteモバイルを中心に、使い方別に失敗しにくい格安SIMの選び方を整理。",
+    content: budgetSimComparisonContent,
+  },
+  {
+    slug: "hitori-gurashi-net-hikaku",
+    title:
+      "一人暮らしのネット代はこう見直す。BIGLOBE WiMAX +5G・Fon光・eo光の選び方",
+    date: "2026-03-14",
+    category: "固定費削減",
+    excerpt:
+      "工事不要で始めたいのか、長く住む前提で安定回線を選びたいのかで正解は変わる。BIGLOBE WiMAX +5G、Fon光、eo光の使い分けを整理。",
+    content: homeInternetContent,
+  },
+  {
+    slug: "denki-gas-minaoshi-guide",
+    title:
+      "電気代・ガス代の見直しガイド。ドコモでんき・アルカナエナジー・エルピオでんき・ガス屋の窓口を整理",
+    date: "2026-03-13",
+    category: "電力・ガス",
+    excerpt:
+      "後回しにされがちな電気代とガス代は、固定費見直しで効きやすい領域。ドコモでんき、アルカナエナジー、エルピオでんき、ガス屋の窓口の使い分けをまとめた。",
+    content: utilitySwitchGuideContent,
+  },
   {
     slug: "daigakusei-credit-card-3sen",
     title: "大学生におすすめのクレジットカード3選【固定費を払うならこの3枚】",
