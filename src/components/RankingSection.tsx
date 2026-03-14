@@ -6,6 +6,14 @@ const medalColors = ["#C9960C", "#7A8E91", "#A0673A"];
 function RankingCard({ item }: { item: RankingItem }) {
   const isDark = item.rank === 1;
   const medalColor = medalColors[item.rank - 1] ?? "#A0673A";
+  const linkProps = item.isExternal
+    ? {
+        target: "_blank",
+        rel: item.isAffiliate
+          ? "noopener noreferrer nofollow sponsored"
+          : "noopener noreferrer",
+      }
+    : {};
 
   const cardClass = [
     "relative flex flex-col rounded-[1.75rem] px-6 py-7 sm:px-7",
@@ -17,9 +25,9 @@ function RankingCard({ item }: { item: RankingItem }) {
 
   return (
     <div className={cardClass}>
-      {item.isAffiliate && (
+      {item.isAffiliate ? (
         <span className="pr-badge absolute right-5 top-5">PR</span>
-      )}
+      ) : null}
 
       <div className="flex items-center gap-3">
         <span
@@ -124,8 +132,7 @@ function RankingCard({ item }: { item: RankingItem }) {
             ? "affiliate-cta-button--light"
             : "affiliate-cta-button--accent"
         }`}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
+        {...linkProps}
       >
         {item.ctaLabel}
         <span className="ml-2">&#x2192;</span>
@@ -135,6 +142,8 @@ function RankingCard({ item }: { item: RankingItem }) {
 }
 
 export default function RankingSection() {
+  const hasAffiliateItems = rankingContent.items.some((item) => item.isAffiliate);
+
   return (
     <section id="ranking" className="space-y-6 scroll-mt-28">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -148,9 +157,11 @@ export default function RankingSection() {
           <p className="max-w-xs text-sm leading-7 text-[var(--ink-muted)]">
             {rankingContent.body}
           </p>
-          <span className="pr-disclosure">
-            &#x203B; 本セクションはアフィリエイト広告を含みます
-          </span>
+          {hasAffiliateItems ? (
+            <span className="pr-disclosure">
+              &#x203B; 本セクションはアフィリエイト広告を含みます
+            </span>
+          ) : null}
         </div>
       </div>
 

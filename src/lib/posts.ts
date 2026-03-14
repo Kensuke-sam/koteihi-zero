@@ -76,7 +76,7 @@ const studentCreditCardContent = `
   <li>とりあえず1枚目のクレカが欲しい人</li>
 </ul>
 <p>迷ったらこの1枚で間違いない。大学生の日常生活で最もポイントが貯まりやすいカードだ。</p>
-<p>＞＞<a href="https://www.smbc-card.com/nyukai/card/numberless.jsp" target="_blank" rel="noopener">三井住友カード（NL）の公式サイトはこちら</a></p>
+<p>＞＞<a href="https://www.smbc-card.com/nyukai/card/numberless.jsp" target="_blank" rel="noopener noreferrer">三井住友カード（NL）の公式サイトはこちら</a></p>
 
 <h2>大学生おすすめクレカ② エポスカード</h2>
 <p>2枚目におすすめなのが<strong>エポスカード</strong>だ。年会費無料で海外旅行保険が自動付帯する数少ないカード。</p>
@@ -95,7 +95,7 @@ const studentCreditCardContent = `
   <li>とりあえず年会費無料で保険付きのカードが欲しい人</li>
 </ul>
 <p>海外旅行保険が自動付帯するカードは年々減っている。大学生のうちに1枚持っておくと安心だ。</p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener">エポスカードの公式サイトはこちら</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener noreferrer nofollow sponsored">エポスカードの公式サイトはこちら</a></p>
 
 <h2>大学生おすすめクレカ③ 三井ショッピングパークカード</h2>
 <p>3枚目は<strong>三井ショッピングパークカード《セゾン》</strong>だ。ららぽーとやラゾーナ川崎など三井ショッピングパーク系列の施設でポイントが2倍になる。</p>
@@ -113,7 +113,7 @@ const studentCreditCardContent = `
   <li>ポイントの有効期限を気にしたくない人</li>
 </ul>
 <p>ショッピングモールで買い物する機会がある大学生なら、持っておいて損はないカードだ。</p>
-<p>＞＞<a href="https://www.saisoncard.co.jp/lineup/ca150.html" target="_blank" rel="noopener">三井ショッピングパークカードの公式サイトはこちら</a></p>
+<p>＞＞<a href="https://www.saisoncard.co.jp/lineup/ca150.html" target="_blank" rel="noopener noreferrer">三井ショッピングパークカードの公式サイトはこちら</a></p>
 
 <h2>大学生のクレカ選びで失敗するパターン</h2>
 <p>大学生がクレカ選びで失敗する典型パターンは以下の3つだ。</p>
@@ -143,7 +143,7 @@ const studentCreditCardContent = `
 </ol>
 <p>3枚とも年会費永年無料なので、大学生でもリスクゼロで持てる。「とりあえず1枚」なら三井住友カード（NL）を選んでおけば間違いない。</p>
 <p>大学生のうちから固定費をクレカ払いにまとめて、ポイントを貯める習慣をつけよう。社会人になったとき、この習慣が確実に活きてくる。</p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener">エポスカードを今すぐ申し込む（年会費無料）</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH" target="_blank" rel="noopener noreferrer nofollow sponsored">エポスカードを今すぐ申し込む（年会費無料）</a></p>
 `;
 
 const fixedCostCardContent = `

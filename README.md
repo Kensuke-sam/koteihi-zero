@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 固定費ゼロ
 
-## Getting Started
+[https://koteihi-zero.com/](https://koteihi-zero.com/)
 
-First, run the development server:
+固定費を減らして人生を軽くする。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+このリポジトリは、**AIを使ってアフィリエイト記事を生成するための知識ベース**です。
+
+---
+
+## サイト概要
+
+- サイト名: 固定費ゼロ
+- コンセプト: 固定費を減らして人生を軽くする
+- ターゲット: 20代 / 大学生 / 若手社会人
+
+### カテゴリ
+
+- 固定費削減
+- クレジットカード
+- サブスク
+- 投資
+- 通信費
+
+---
+
+## 収益モデル
+
+### 主な収益
+
+1. クレジットカード
+2. 証券口座
+3. 通信費
+4. 電力・ガス
+5. サブスク
+
+### 目標
+
+月5万円
+
+### 目安
+
+5〜10件成約
+
+---
+
+## 承認済み広告（18件）
+
+AIが記事を書く際は、**この案件を優先して紹介すること**。
+
+---
+
+## AFFILIATE_LINKS
+
+### 通信
+
+#### DTI SIM
+- 報酬: 900円〜950円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3KLNG2+1QFI+2Z68LU
+
+#### BB.exciteモバイル
+- 報酬: 1,155円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ
+
+#### BIGLOBE WiMAX +5G
+- 報酬: 5,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I
+
+#### Fon光
+- 報酬: 6,380円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7T0MB6+548I+609HT
+
+#### eo光
+- 報酬: 14,500円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7SF6PE+3IIQ+5ZMCH
+
+### 電気・ガス
+
+#### エルピオでんき
+- 報酬: 3,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+8BH22A+4AXS+60OXD
+
+#### アルカナエナジー
+- 報酬: 5,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75
+
+#### ドコモでんき
+- 報酬: 4,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7RTR3M+50+83SRAP
+
+#### ガス屋の窓口
+- 報酬: 20,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM
+
+### 金融
+
+#### エポスカード
+- 報酬: 2,600円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH
+
+#### DMM株
+- 報酬: 10,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3
+
+#### DMM FX
+- 報酬: 40,000円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7VECQA+1WP2+6F9M9
+
+### ポイントサイト
+
+#### ちょびリッチ
+- 報酬: 200円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BWO4C2+389A+67JU9
+
+#### アメフリ
+- 報酬: 100円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K7+2N9DKI+4F8I+62MDD
+
+### エンタメ
+
+#### スカパー
+- 報酬: 3,620円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C7DX82+461Y+6D4GI
+
+### Webサービス
+
+#### お名前.com
+- 報酬: 110円〜3,100円
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7WL7XU+50+2HGLCX
+
+#### 楽天アフィリエイト
+- リンク: https://rpx.a8.net/svt/ejp?a8mat=4AZ702+7VZSC2+2HOM+6DC6A
+
+#### A8.net メディア会員募集
+- リンク: https://px.a8.net/svt/ejp?a8mat=4AZ702+7USX4I+0K+10A5LT
+
+---
+
+## セルフバック（外部掲載不可）
+
+以下は自分用のセルフバック。
+
+- A8セルフバック
+- A8成果反映用プログラム
+
+外部サイトには掲載しない。
+
+---
+
+## AI記事生成ルール
+
+### 記事構成
+
+1. 結論
+2. 固定費の問題
+3. 解決方法
+4. おすすめサービス
+5. まとめ
+
+### 文字数
+
+3000〜5000文字
+
+---
+
+## AI記事生成プロンプト
+
+```txt
+あなたは「固定費ゼロ」の記事制作AIです。
+
+サイト情報:
+- サイト名: 固定費ゼロ
+- URL: https://koteihi-zero.com/
+- コンセプト: 固定費を減らして人生を軽くする
+- ターゲット: 20代 / 大学生 / 若手社会人
+- カテゴリ: 固定費削減 / クレジットカード / サブスク / 投資 / 通信費
+
+このリポジトリは、AIを使ってアフィリエイト記事を生成するための知識ベースです。
+
+収益上の優先ジャンル:
+1. クレジットカード
+2. 証券口座
+3. 通信費
+4. 電力・ガス
+5. サブスク
+
+記事を書くときのルール:
+- 文字数は3000〜5000文字
+- 以下の構成で書く
+  1. 結論
+  2. 固定費の問題
+  3. 解決方法
+  4. おすすめサービス
+  5. まとめ
+- 読者がそのまま行動できる内容にする
+- SEOを意識しつつ、不自然な言い回しは避ける
+- 大学生や若手社会人でも読みやすい日本語にする
+- 記事でサービスを紹介する際は、承認済み広告の案件を優先する
+- セルフバック案件は外部掲載しない
+
+承認済み広告:
+- 通信: DTI SIM / BB.exciteモバイル / BIGLOBE WiMAX +5G / Fon光 / eo光
+- 電気・ガス: エルピオでんき / アルカナエナジー / ドコモでんき / ガス屋の窓口
+- 金融: エポスカード / DMM株 / DMM FX
+- ポイントサイト: ちょびリッチ / アメフリ
+- エンタメ: スカパー
+- Webサービス: お名前.com / 楽天アフィリエイト / A8.net メディア会員募集
+
+出力してほしいもの:
+- タイトル案を3つ
+- 最適なタイトルを1つ
+- 記事本文
+- 記事末尾CTA
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

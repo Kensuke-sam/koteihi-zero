@@ -6,6 +6,15 @@ type ArticleCTABannerProps = {
 };
 
 function CompactCard({ item }: { item: RankingItem }) {
+  const linkProps = item.isExternal
+    ? {
+        target: "_blank",
+        rel: item.isAffiliate
+          ? "noopener noreferrer nofollow sponsored"
+          : "noopener noreferrer",
+      }
+    : {};
+
   return (
     <div className="flex items-center justify-between gap-4 rounded-[1.1rem] border border-[var(--line)] bg-[rgba(255,250,242,0.85)] px-4 py-4 transition hover:border-[rgba(165,75,42,0.22)]">
       <div className="min-w-0">
@@ -27,10 +36,9 @@ function CompactCard({ item }: { item: RankingItem }) {
       <Link
         href={item.ctaHref}
         className="affiliate-cta-button affiliate-cta-button--accent shrink-0 px-4 py-2.5 text-sm"
-        target="_blank"
-        rel="noopener noreferrer nofollow"
+        {...linkProps}
       >
-        詳細 &#x2192;
+        {item.ctaLabel} &#x2192;
       </Link>
     </div>
   );
@@ -42,6 +50,7 @@ export default function ArticleCTABanner({
   const items = rankingContent.items.filter((item) =>
     relevantRanks.includes(item.rank),
   );
+  const hasAffiliateItems = items.some((item) => item.isAffiliate);
 
   return (
     <div className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
@@ -49,10 +58,12 @@ export default function ArticleCTABanner({
         <div>
           <p className="section-kicker">この記事のおすすめ</p>
           <h3 className="display-face mt-3 text-xl font-semibold leading-tight text-[var(--ink)]">
-            今すぐ申し込めるサービス
+            次に読むガイド
           </h3>
         </div>
-        <span className="pr-badge mt-1 shrink-0">PR</span>
+        {hasAffiliateItems ? (
+          <span className="pr-badge mt-1 shrink-0">PR</span>
+        ) : null}
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -61,9 +72,11 @@ export default function ArticleCTABanner({
         ))}
       </div>
 
-      <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
-        &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としており、内容の指示を広告主から受けることはありません。
-      </p>
+      {hasAffiliateItems ? (
+        <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
+          &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としており、内容の指示を広告主から受けることはありません。
+        </p>
+      ) : null}
     </div>
   );
 }

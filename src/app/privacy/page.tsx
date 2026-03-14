@@ -1,10 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const BASE_URL = "https://koteihi-zero.com";
+const PAGE_TITLE = "プライバシーポリシー";
+const PAGE_DESCRIPTION =
+  "固定費ゼロ研究所のプライバシーポリシーおよび広告掲載に関するポリシーです。";
+
 export const metadata: Metadata = {
-  title: "プライバシーポリシー",
-  description:
-    "固定費ゼロ研究所のプライバシーポリシーおよび広告掲載に関するポリシーです。",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${BASE_URL}/privacy`,
+  },
+  openGraph: {
+    url: `${BASE_URL}/privacy`,
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 const LAST_UPDATED = "2026年3月6日";

@@ -17,6 +17,7 @@ export type RankingItem = {
   features: string[];
   ctaLabel: string;
   ctaHref: string;
+  isExternal?: boolean;
   isAffiliate?: boolean;
 };
 
@@ -101,66 +102,68 @@ export function getOverview(posts: Post[]) {
   ];
 }
 
-export const rankingContent = {
-  kicker: "Recommended",
-  title: "今すぐ見直せる固定費 TOP 3",
-  body: "見直すだけで毎月お金が残る仕組みができます。まず変えやすいものから。",
+export const rankingContent: {
+  kicker: string;
+  title: string;
+  body: string;
+  items: RankingItem[];
+} = {
+  kicker: "Priority Order",
+  title: "最初に手をつける固定費 TOP 3",
+  body: "申し込みより先に、どこから直すと効率がいいかを順位で整理しました。",
   items: [
     {
       rank: 1,
-      tag: "クレジットカード",
-      name: "楽天カード",
-      provider: "楽天カード株式会社",
-      keyBenefit: "年会費永年無料 ＋ 1%還元",
-      annualValue: "¥12,000+",
-      annualValueLabel: "年間還元の目安",
-      annualValueNote: "年間100万円利用時の試算",
+      tag: "支払い導線",
+      name: "固定費をクレカ1枚にまとめる",
+      provider: "明細を一本化する基本設計",
+      keyBenefit: "管理しづらい固定費を、まず見える状態に戻す",
+      annualValue: "1本化",
+      annualValueLabel: "最初の一手",
+      annualValueNote: "ポイント還元より先に、支払い導線を整える",
       features: [
-        "年会費ずっと無料",
-        "楽天市場で最大3%還元",
-        "新規入会ポイントあり",
+        "口座振替のまま放置している固定費を洗い出せる",
+        "家計簿アプリと連携しやすくなる",
+        "一度変えると効果が毎月続く",
       ],
-      ctaLabel: "公式サイトで申し込む",
-      ctaHref: "#",
-      isAffiliate: true,
+      ctaLabel: "見直し方を見る",
+      ctaHref: "/posts/kozafurikae-yamero-koteihi-cleca",
     },
     {
       rank: 2,
-      tag: "格安SIM",
-      name: "楽天モバイル",
-      provider: "楽天モバイル株式会社",
-      keyBenefit: "最強プラン 3GB ¥1,078/月",
-      annualValue: "¥60,000+",
-      annualValueLabel: "年間節約の目安",
-      annualValueNote: "大手キャリアとの年間差額試算",
+      tag: "カード選び",
+      name: "大学生向けクレカを3枚に絞る",
+      provider: "年会費無料で運用しやすい候補だけ",
+      keyBenefit: "スペックだけで選んで失敗するリスクを減らす",
+      annualValue: "3枚比較",
+      annualValueLabel: "候補を絞る",
+      annualValueNote: "迷ったまま作りすぎないための比較軸",
       features: [
-        "3GBまで月1,078円",
-        "国内通話かけ放題",
-        "楽天ポイントが貯まる",
+        "大学生が持ちやすい年会費無料カードだけに限定",
+        "向いている人を分けて判断できる",
+        "固定費支払いと相性のいい使い方がわかる",
       ],
-      ctaLabel: "公式サイトで申し込む",
-      ctaHref: "#",
-      isAffiliate: true,
+      ctaLabel: "比較記事を見る",
+      ctaHref: "/posts/daigakusei-credit-card-3sen",
     },
     {
       rank: 3,
-      tag: "電力・ガス",
-      name: "電力会社を乗り換える",
-      provider: "新電力プラン比較",
-      keyBenefit: "同じ使用量で年間2万円以上削減",
-      annualValue: "¥20,000+",
-      annualValueLabel: "年間節約の目安",
-      annualValueNote: "一人暮らし世帯の年間節約試算",
+      tag: "実践ログ",
+      name: "記事一覧から自分の固定費を洗い出す",
+      provider: "カテゴリごとに順番に読む",
+      keyBenefit: "通信費・カード・固定費削減をまとめて追える",
+      annualValue: "一覧導線",
+      annualValueLabel: "次に読む場所",
+      annualValueNote: "気になるテーマから1本ずつ着手する",
       features: [
-        "切り替え手続きは最短15分",
-        "解約金なしのプランあり",
-        "セット割でさらにお得",
+        "公開中の記事をまとめて確認できる",
+        "今の自分に近いテーマから読み始めやすい",
+        "新着記事が増えても入口が変わらない",
       ],
-      ctaLabel: "プランを比較する",
-      ctaHref: "#",
-      isAffiliate: true,
+      ctaLabel: "記事一覧を見る",
+      ctaHref: "/#archive",
     },
-  ] satisfies RankingItem[],
+  ],
 };
 
 /** 日本語読了時間の目安（500文字/分） */
