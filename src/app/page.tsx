@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
+import RankingSection from "@/components/RankingSection";
 import { posts } from "@/lib/posts";
 import { formatDate, getOverview, homePageContent } from "@/lib/site-content";
 
@@ -25,7 +26,9 @@ export default function Home() {
               {homePageContent.hero.title.map((line, index) => (
                 <span key={line}>
                   {line}
-                  {index < homePageContent.hero.title.length - 1 ? <br /> : null}
+                  {index < homePageContent.hero.title.length - 1 ? (
+                    <br />
+                  ) : null}
                 </span>
               ))}
             </h1>
@@ -34,14 +37,9 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {featuredPost ? (
-                <Link
-                  href={`/posts/${featuredPost.slug}`}
-                  className="action-button"
-                >
-                  最新記事を読む
-                </Link>
-              ) : null}
+              <Link href="/#ranking" className="action-button">
+                おすすめランキングを見る
+              </Link>
               <Link href="#archive" className="secondary-button">
                 記事一覧を見る
               </Link>
@@ -55,7 +53,9 @@ export default function Home() {
                 {homePageContent.focus.title.map((line, index) => (
                   <span key={line}>
                     {line}
-                    {index < homePageContent.focus.title.length - 1 ? <br /> : null}
+                    {index < homePageContent.focus.title.length - 1 ? (
+                      <br />
+                    ) : null}
                   </span>
                 ))}
               </p>
@@ -87,6 +87,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <RankingSection />
 
       <section className="grid gap-4 md:grid-cols-3">
         {homePageContent.principles.map((item, index) => (

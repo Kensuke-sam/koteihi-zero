@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Post } from "@/lib/posts";
-import { formatDate } from "@/lib/site-content";
+import { formatDate, getReadingTime } from "@/lib/site-content";
 
 type PostCardProps = {
   post: Post;
@@ -9,12 +9,24 @@ type PostCardProps = {
   tone?: "accent" | "forest";
 };
 
+const categoryDotColor: Record<string, string> = {
+  クレジットカード: "bg-[var(--accent)]",
+  固定費削減: "bg-[var(--forest)]",
+  格安SIM: "bg-[#3a7abf]",
+  "電力・ガス": "bg-[#7a9e3a]",
+  保険: "bg-[#8a5abf]",
+  節約術: "bg-[#bf8a2a]",
+};
+
 export default function PostCard({
   post,
   className,
   compact = false,
   tone = "accent",
 }: PostCardProps) {
+  const readingTime = getReadingTime(post.content);
+  const dotColor = categoryDotColor[post.category] ?? "bg-[var(--ink-subtle)]";
+
   const rootClassName = [
     "paper-panel group flex h-full flex-col rounded-[1.75rem] px-6 py-6 transition hover:-translate-y-0.5 sm:px-7",
     className,
@@ -33,31 +45,62 @@ export default function PostCard({
   return (
     <Link href={`/posts/${post.slug}`} className={rootClassName}>
       <div className="flex items-start justify-between gap-4">
-        <div className={badgeClassName}>{post.category}</div>
-        <span className="text-xs font-bold text-[var(--ink-subtle)]">
-          {formatDate(post.date)}
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`inline-block h-2 w-2 flex-shrink-0 rounded-full ${dotColor}`}
+          />
+          <div className={badgeClassName}>{post.category}</div>
+        </div>
+
+        <div className="flex flex-shrink-0 items-center gap-2 text-xs font-bold text-[var(--ink-subtle)]">
+          <span className="hidden sm:inline">{formatDate(post.date)}</span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2 py-0.5 text-[0.7rem]">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            約{readingTime}分
+          </span>
+        </div>
       </div>
+
+      <p className="mt-2 text-xs font-bold text-[var(--ink-subtle)] sm:hidden">
+        {formatDate(post.date)}
+      </p>
 
       <h3
         className={
           compact
-            ? "mt-5 text-xl font-black leading-tight text-[var(--ink)]"
+            ? "mt-4 text-xl font-black leading-tight text-[var(--ink)]"
             : "mt-5 text-2xl font-black leading-tight text-[var(--ink)]"
         }
       >
         {post.title}
       </h3>
+
       <p
         className={
           compact
-            ? "mt-4 text-sm leading-8 text-[var(--ink-muted)]"
-            : "mt-4 flex-1 text-sm leading-8 text-[var(--ink-muted)] sm:text-base"
+            ? "mt-3 text-sm leading-7 text-[var(--ink-muted)]"
+            : "mt-4 flex-1 text-sm leading-7 text-[var(--ink-muted)] sm:text-base"
         }
       >
         {post.excerpt}
       </p>
-      <div className={`mt-6 inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}>
+
+      <div
+        className={`mt-5 inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}
+      >
         続きを読む
         <span className="transition group-hover:translate-x-1">→</span>
       </div>

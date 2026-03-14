@@ -18,13 +18,44 @@ const serif = Zen_Old_Mincho({
   display: "swap",
 });
 
+const BASE_URL = "https://koteihi-zero.com";
+const SITE_NAME = "固定費ゼロ研究所";
+const SITE_DESCRIPTION =
+  "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
   title: {
-    default: "固定費ゼロ研究所",
-    template: "%s | 固定費ゼロ研究所",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    url: BASE_URL,
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: BASE_URL,
+  },
 };
 
 export default function RootLayout({
