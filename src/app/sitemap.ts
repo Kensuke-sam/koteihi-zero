@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
+import { categories } from "@/lib/categories";
 import { posts } from "@/lib/posts";
 
 const BASE_URL = "https://koteihi-zero.com";
 const PRIVACY_UPDATED_AT = "2026-03-06";
+const POLICY_UPDATED_AT = "2026-03-15";
 
 function getLatestSiteUpdate() {
   const dates = posts.map((post) => post.date);
   dates.push(PRIVACY_UPDATED_AT);
+  dates.push(POLICY_UPDATED_AT);
   return dates.sort().at(-1) ?? PRIVACY_UPDATED_AT;
 }
 
@@ -18,6 +21,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.8,
   }));
+  const usedCategoryLabels = new Set(posts.map((post) => post.category));
+  const categoryEntries: MetadataRoute.Sitemap = categories
+    .filter(
+      (category) => category.slug !== "all" && usedCategoryLabels.has(category.label),
+    )
+    .map((category) => ({
+      url: `${BASE_URL}/categories/${category.slug}`,
+      lastModified: new Date(latestSiteUpdate),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
 
   return [
     {
@@ -32,6 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${BASE_URL}/policy`,
+      lastModified: new Date(POLICY_UPDATED_AT),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    ...categoryEntries,
     ...postEntries,
   ];
 }

@@ -69,6 +69,11 @@ export const homePageContent = {
     title: "新着の実践ログ",
     body: "固定費を削るより前に、どこに何を払っているかを把握できる状態に戻す。そのための記事だけを残しています。",
   },
+  categoryHubs: {
+    kicker: "Topic Hubs",
+    title: "テーマごとの入口を用意する。",
+    body: "カテゴリ単位の受け皿を作って、検索流入を記事単体で終わらせず、比較記事や申込前記事まで送る。",
+  },
   policy: {
     kicker: "Operating Model",
     title: "記事は、入口・比較・申込前で積む。",

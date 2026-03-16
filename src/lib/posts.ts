@@ -1217,11 +1217,36 @@ export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
 
-const articleTypePriority: Record<Post["articleType"], number> = {
+export const articleTypePriority: Record<Post["articleType"], number> = {
   入口記事: 0,
   比較記事: 1,
   申込前記事: 2,
 };
+
+const articleTypeLabels: Record<Post["articleType"], string> = {
+  入口記事: "Step 1",
+  比較記事: "Step 2",
+  申込前記事: "Step 3",
+};
+
+export function getArticleStepLabel(articleType: Post["articleType"]): string {
+  return articleTypeLabels[articleType];
+}
+
+export function getTopicJourney(currentPost: Post): Post[] {
+  return posts
+    .filter((post) => post.moneyTopic === currentPost.moneyTopic)
+    .sort((a, b) => {
+      const typeDiff =
+        articleTypePriority[a.articleType] - articleTypePriority[b.articleType];
+
+      if (typeDiff !== 0) {
+        return typeDiff;
+      }
+
+      return b.date.localeCompare(a.date);
+    });
+}
 
 export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
   return posts

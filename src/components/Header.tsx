@@ -1,12 +1,16 @@
 import Link from "next/link";
+import { categories, getCategoryPath } from "@/lib/categories";
+import { posts } from "@/lib/posts";
 
-const categories = [
+const usedCategoryLabels = new Set(posts.map((post) => post.category));
+const categoryNavItems = [
   { label: "すべて", href: "/#archive" },
-  { label: "クレジットカード", href: "/#archive" },
-  { label: "格安SIM", href: "/#archive" },
-  { label: "電力・ガス", href: "/#archive" },
-  { label: "保険", href: "/#archive" },
-  { label: "節約術", href: "/#archive" },
+  ...categories
+    .filter((category) => category.slug !== "all" && usedCategoryLabels.has(category.label))
+    .map((category) => ({
+      label: category.label,
+      href: getCategoryPath(category.slug),
+    })),
 ];
 
 export default function Header() {
@@ -42,7 +46,7 @@ export default function Header() {
       <div className="border-t border-[var(--line)] bg-[rgba(255,250,242,0.7)]">
         <div className="mx-auto max-w-6xl overflow-x-auto px-5 sm:px-8 lg:px-10">
           <div className="flex items-center gap-1 py-2">
-            {categories.map((cat) => (
+            {categoryNavItems.map((cat) => (
               <Link
                 key={cat.label}
                 href={cat.href}

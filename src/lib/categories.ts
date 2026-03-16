@@ -83,3 +83,7 @@ export function getCategoryLabel(slug: string): string {
 export function isValidCategorySlug(slug: string): boolean {
   return categories.some((category) => category.slug === slug);
 }
+
+export function getCategoryPath(slug: string): string {
+  return slug === "all" ? "/#archive" : `/categories/${slug}`;
+}

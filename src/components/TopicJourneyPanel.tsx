@@ -1,0 +1,87 @@
+import Link from "next/link";
+import {
+  getArticleStepLabel,
+  getTopicJourney,
+  type Post,
+} from "@/lib/posts";
+
+type TopicJourneyPanelProps = {
+  post: Post;
+  className?: string;
+};
+
+export default function TopicJourneyPanel({
+  post,
+  className,
+}: TopicJourneyPanelProps) {
+  const journeyPosts = getTopicJourney(post);
+  const panelClassName = [
+    "paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <section className={panelClassName}>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="section-kicker">Topic Journey</p>
+          <h2 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+            このテーマの進め方
+          </h2>
+        </div>
+        <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+          同じテーマの記事を、入口、比較、申込前の順で追うと判断が止まりにくいです。
+        </p>
+      </div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {journeyPosts.map((journeyPost, index) => {
+          const isCurrent = journeyPost.slug === post.slug;
+
+          return (
+            <div
+              key={journeyPost.slug}
+              className={`rounded-[1.4rem] border px-5 py-5 ${
+                isCurrent
+                  ? "border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.08)]"
+                  : "border-[var(--line)] bg-[rgba(255,250,242,0.75)]"
+              } ${index === 1 ? "md:translate-y-4" : ""}`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent)]">
+                  {getArticleStepLabel(journeyPost.articleType)}
+                </span>
+                <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[0.68rem] font-bold text-[var(--ink-subtle)]">
+                  {journeyPost.articleType}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-base font-black leading-7 text-[var(--ink)]">
+                {journeyPost.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-[var(--ink-muted)]">
+                {journeyPost.excerpt}
+              </p>
+
+              {isCurrent ? (
+                <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--forest)]">
+                  いま読んでいる記事
+                </div>
+              ) : (
+                <Link
+                  href={`/posts/${journeyPost.slug}`}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)] transition hover:text-[var(--accent-deep)]"
+                >
+                  この段階へ進む
+                  <span>→</span>
+                </Link>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

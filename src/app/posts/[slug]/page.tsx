@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCategoryPath, getCategorySlug } from "@/lib/categories";
 import ArticleCTABanner from "@/components/ArticleCTABanner";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
+import TopicJourneyPanel from "@/components/TopicJourneyPanel";
 import { getPostBySlug, getRelatedPosts, posts } from "@/lib/posts";
 import {
   formatDate,
@@ -40,6 +42,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    keywords: [post.category, post.moneyTopic, post.articleType, "固定費", "節約"],
     alternates: {
       canonical: `${BASE_URL}/posts/${post.slug}`,
     },
@@ -68,14 +71,28 @@ export default async function PostPage({ params }: PageProps) {
   }
 
   const relatedPosts = getRelatedPosts(post, 2);
+  const categoryPath = getCategoryPath(getCategorySlug(post.category));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
+    articleSection: post.category,
+    keywords: [post.category, post.moneyTopic, post.articleType, "固定費", "節約"],
+    about: [
+      {
+        "@type": "Thing",
+        name: post.moneyTopic,
+      },
+      {
+        "@type": "Thing",
+        name: post.category,
+      },
+    ],
     datePublished: post.date,
     dateModified: post.date,
+    isAccessibleForFree: true,
     author: {
       "@type": "Organization",
       name: "固定費ゼロ研究所",
@@ -91,12 +108,46 @@ export default async function PostPage({ params }: PageProps) {
       "@id": `${BASE_URL}/posts/${post.slug}`,
     },
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "トップ",
+        item: BASE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "記事一覧",
+        item: `${BASE_URL}/#archive`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.category,
+        item: `${BASE_URL}${categoryPath}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: post.title,
+        item: `${BASE_URL}/posts/${post.slug}`,
+      },
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="space-y-6 sm:space-y-8">
@@ -121,6 +172,17 @@ export default async function PostPage({ params }: PageProps) {
             <li aria-hidden="true" className="opacity-40">
               /
             </li>
+            <li>
+              <Link
+                href={categoryPath}
+                className="transition hover:text-[var(--accent)]"
+              >
+                {post.category}
+              </Link>
+            </li>
+            <li aria-hidden="true" className="opacity-40">
+              /
+            </li>
             <li className="max-w-[18rem] truncate text-[var(--ink-muted)]">
               {post.title}
             </li>
@@ -131,9 +193,12 @@ export default async function PostPage({ params }: PageProps) {
           <div className="ink-panel reveal rounded-[2rem] px-6 py-7 sm:px-8 sm:py-10">
             <p className="ink-kicker">Editorial Note</p>
             <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
-              <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1">
+              <Link
+                href={categoryPath}
+                className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1 transition hover:text-[var(--ink-inverse)]"
+              >
                 {post.category}
-              </span>
+              </Link>
               <span>{formatDate(post.date)}</span>
             </div>
             <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
@@ -159,6 +224,8 @@ export default async function PostPage({ params }: PageProps) {
             />
           </div>
         </article>
+
+        <TopicJourneyPanel post={post} className="reveal reveal-delay" />
 
         <ArticleCTABanner relevantRanks={[1, 2]} />
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { categories, getCategoryPath } from "@/lib/categories";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
 import RankingSection from "@/components/RankingSection";
@@ -8,7 +9,12 @@ import {
   getPolicySnapshot,
 } from "@/lib/editorial-policy";
 import { posts } from "@/lib/posts";
-import { formatDate, getOverview, homePageContent } from "@/lib/site-content";
+import {
+  formatDate,
+  getOverview,
+  homePageContent,
+  rankingContent,
+} from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "固定費を減らしてお金を増やす研究所",
@@ -20,9 +26,51 @@ export default function Home() {
   const [featuredPost] = posts;
   const overview = getOverview(posts);
   const policySnapshot = getPolicySnapshot();
+  const categoryHubs = categories
+    .filter((category) => category.slug !== "all")
+    .map((category) => {
+      const categoryPosts = posts.filter((post) => post.category === category.label);
+
+      return {
+        ...category,
+        count: categoryPosts.length,
+        latestPost: categoryPosts[0],
+      };
+    })
+    .filter((category) => category.count > 0);
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "固定費ゼロ研究所",
+      url: "https://koteihi-zero.com",
+      description:
+        "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。",
+      inLanguage: "ja-JP",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "最初に手をつける固定費 TOP 3",
+      itemListElement: rankingContent.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.ctaHref.startsWith("/")
+          ? `https://koteihi-zero.com${item.ctaHref}`
+          : item.ctaHref,
+      })),
+    },
+  ];
 
   return (
-    <div className="space-y-8 sm:space-y-12">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <div className="space-y-8 sm:space-y-12">
       <section className="paper-panel reveal overflow-hidden rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
           <div className="relative z-10">
@@ -114,6 +162,58 @@ export default function Home() {
             </p>
           </div>
         ))}
+      </section>
+
+      <section className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">{homePageContent.categoryHubs.kicker}</p>
+            <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+              {homePageContent.categoryHubs.title}
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+            {homePageContent.categoryHubs.body}
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {categoryHubs.map((category, index) => (
+            <Link
+              key={category.slug}
+              href={getCategoryPath(category.slug)}
+              className={`paper-panel reveal rounded-[1.75rem] px-5 py-5 transition hover:-translate-y-0.5 ${
+                index % 2 === 1 ? "lg:translate-y-6" : ""
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-black tracking-[0.06em] text-[var(--accent)]">
+                  {category.label}
+                </p>
+                <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--ink-subtle)]">
+                  {category.count}本
+                </span>
+              </div>
+              <p className="mt-4 text-sm leading-7 text-[var(--ink-muted)]">
+                {category.description}
+              </p>
+              {category.latestPost ? (
+                <div className="mt-5 border-t border-[var(--line)] pt-4">
+                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+                    Latest
+                  </p>
+                  <p className="mt-2 text-sm font-bold leading-6 text-[var(--ink)]">
+                    {category.latestPost.title}
+                  </p>
+                </div>
+              ) : null}
+              <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)]">
+                カテゴリを見る
+                <span>→</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] lg:items-start">
@@ -223,6 +323,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
