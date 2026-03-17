@@ -7,6 +7,8 @@ type StickyBottomCTAProps = {
   ctaLabel: string;
   ctaHref: string;
   providerName: string;
+  offerId?: string;
+  offerName?: string;
   isAffiliate: boolean;
   postSlug: string;
   articleType: string;
@@ -17,6 +19,8 @@ export default function StickyBottomCTA({
   ctaLabel,
   ctaHref,
   providerName,
+  offerId,
+  offerName,
   isAffiliate,
   postSlug,
   articleType,
@@ -61,12 +65,14 @@ export default function StickyBottomCTA({
           target={linkProps.target}
           rel={linkProps.rel}
           tracking={{
-            area: "post_primary_cta",
+            area: "post_sticky_offer",
             label: ctaLabel,
+            offerId,
+            offerName,
             postSlug,
             articleType,
             categoryLabel,
-            variant: "primary",
+            variant: "sticky",
             destination: ctaHref,
           }}
         >

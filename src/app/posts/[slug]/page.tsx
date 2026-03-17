@@ -82,6 +82,23 @@ export default async function PostPage({ params }: PageProps) {
   const postOffers = getFeaturedOffersForPost(post, 3);
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
   const primaryAction = getPostPrimaryAction(post);
+  const stickyOffer = primaryAction?.affiliate
+    ? {
+        label: primaryAction.label,
+        href: primaryAction.href,
+        providerName: primaryAction.providerName ?? primaryAction.label,
+        offerId: postOffers[0]?.id,
+        offerName: postOffers[0]?.name,
+      }
+    : postOffers[0]
+      ? {
+          label: postOffers[0].ctaLabel,
+          href: postOffers[0].ctaHref,
+          providerName: postOffers[0].provider,
+          offerId: postOffers[0].id,
+          offerName: postOffers[0].name,
+        }
+      : undefined;
   const primaryActionLinkProps = primaryAction?.external
     ? {
         target: "_blank",
@@ -367,11 +384,13 @@ export default async function PostPage({ params }: PageProps) {
         </div>
       </div>
 
-      {primaryAction?.affiliate ? (
+      {stickyOffer ? (
         <StickyBottomCTA
-          ctaLabel={primaryAction.label}
-          ctaHref={primaryAction.href}
-          providerName={primaryAction.providerName ?? primaryAction.label}
+          ctaLabel={stickyOffer.label}
+          ctaHref={stickyOffer.href}
+          providerName={stickyOffer.providerName}
+          offerId={stickyOffer.offerId}
+          offerName={stickyOffer.offerName}
           isAffiliate
           postSlug={post.slug}
           articleType={post.articleType}

@@ -7,6 +7,7 @@ type TrackingPayload = {
   area:
     | "home_ranking"
     | "home_sticky_offer"
+    | "post_sticky_offer"
     | "post_primary_cta"
     | "category_offer"
     | "offer_banner";
