@@ -250,6 +250,12 @@ flowchart LR
 - 記事末尾CTA
 ```
 
+## 開発チェック
+
+- `npm run check:content`: 記事 slug、カテゴリ、FAQ 紐付け、本文/CTA の内部リンク、offer 参照、`generateStaticParams`、`robots`、`sitemap` の整合性を検証
+- `npm run lint`: ESLint
+- `npm run build`: 本番ビルド。実行前に `check:content` が自動で走る
+
 ---
 
 ## Codex運用メモ
