@@ -53,10 +53,10 @@ export default function TopicJourneyPanel({
               } ${index === 1 ? "md:translate-y-4" : ""}`}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent)]">
+                <span className="text-[0.78rem] font-black uppercase tracking-[0.1em] text-[var(--accent)]">
                   {getArticleStepLabel(journeyPost.articleType)}
                 </span>
-                <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[0.68rem] font-bold text-[var(--ink-subtle)]">
+                <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[0.74rem] font-bold tracking-[0.04em] text-[var(--ink-subtle)]">
                   {journeyPost.articleType}
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function TopicJourneyPanel({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent)]">
+                <p className="text-[0.78rem] font-black uppercase tracking-[0.1em] text-[var(--accent)]">
                   Take Action
                 </p>
                 <span className="pr-badge">PR</span>

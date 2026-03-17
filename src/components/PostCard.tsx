@@ -43,11 +43,11 @@ export default function PostCard({
 
   const badgeClassName =
     tone === "forest"
-      ? "rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--forest)]"
-      : "rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]";
+      ? "rounded-full bg-[var(--forest-soft)] px-3 py-1 text-[0.78rem] font-bold tracking-[0.08em] text-[var(--forest)]"
+      : "rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[0.78rem] font-bold tracking-[0.08em] text-[var(--accent)]";
 
   const typeBadgeClassName =
-    "rounded-full border border-[var(--line)] bg-[rgba(255,250,242,0.78)] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.08em] text-[var(--ink-subtle)]";
+    "rounded-full border border-[var(--line)] bg-[rgba(255,250,242,0.78)] px-2.5 py-1 text-[0.74rem] font-bold tracking-[0.04em] text-[var(--ink-subtle)]";
 
   const linkClassName =
     tone === "forest" ? "text-[var(--forest)]" : "text-[var(--accent)]";
@@ -63,9 +63,9 @@ export default function PostCard({
           <div className={typeBadgeClassName}>{post.articleType}</div>
         </div>
 
-        <div className="flex flex-shrink-0 items-center gap-2 text-xs font-bold text-[var(--ink-subtle)]">
+        <div className="flex flex-shrink-0 items-center gap-2 text-[0.78rem] font-bold text-[var(--ink-subtle)]">
           <span className="hidden sm:inline">{formatDate(post.date)}</span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2 py-0.5 text-[0.7rem]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2 py-0.5 text-[0.74rem]">
             <svg
               width="10"
               height="10"
@@ -85,7 +85,7 @@ export default function PostCard({
         </div>
       </div>
 
-      <p className="mt-2 text-xs font-bold text-[var(--ink-subtle)] sm:hidden">
+      <p className="mt-2 text-[0.78rem] font-bold text-[var(--ink-subtle)] sm:hidden">
         {formatDate(post.date)}
       </p>
 

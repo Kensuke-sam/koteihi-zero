@@ -22,7 +22,7 @@ export default function Footer() {
             </p>
 
             <div className="mt-5 border-l-2 border-[var(--line-strong)] pl-3">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
+              <p className="text-[0.78rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
                 広告掲載について
               </p>
               <p className="mt-1.5 text-xs leading-6 text-[var(--ink-subtle)]">
@@ -53,11 +53,11 @@ export default function Footer() {
                   destination: offer.ctaHref,
                 }}
               >
-                <span className="text-xs font-black text-[var(--accent)]">
+                <span className="text-[0.78rem] font-black text-[var(--accent)]">
                   {offer.rank}位
                 </span>
                 {offer.provider}
-                <span className="text-xs text-[var(--ink-subtle)]">
+                <span className="text-[0.78rem] text-[var(--ink-subtle)]">
                   ({offer.annualValue})
                 </span>
               </TrackedLink>

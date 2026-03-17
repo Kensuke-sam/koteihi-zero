@@ -6,17 +6,26 @@ import Header from "@/components/Header";
 import "./globals.css";
 
 const sans = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
+  weight: ["400", "500", "700"],
   variable: "--font-sans",
   display: "swap",
+  preload: false,
+  fallback: ["Hiragino Sans", "Yu Gothic", "BIZ UDPGothic", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 const serif = Zen_Old_Mincho({
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
+  weight: ["500", "700"],
   variable: "--font-serif",
   display: "swap",
+  preload: false,
+  fallback: [
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "BIZ UDPMincho",
+    "serif",
+  ],
+  adjustFontFallback: false,
 });
 
 const BASE_URL = "https://koteihi-zero.com";

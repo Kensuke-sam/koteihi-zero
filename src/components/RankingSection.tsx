@@ -56,8 +56,8 @@ function RankingCard({ item }: { item: RankingItem }) {
         {item.name}
       </h3>
       <p
-        className={`mt-1 text-xs font-bold ${
-          isDark ? "text-[rgba(255,246,234,0.45)]" : "text-[var(--ink-subtle)]"
+        className={`mt-1 text-[0.78rem] font-bold ${
+          isDark ? "text-[rgba(255,246,234,0.68)]" : "text-[var(--ink-subtle)]"
         }`}
       >
         {item.provider}
@@ -86,16 +86,16 @@ function RankingCard({ item }: { item: RankingItem }) {
           {item.annualValue}
         </p>
         <p
-          className={`mt-0.5 text-xs font-bold ${
-            isDark ? "text-[rgba(255,246,234,0.6)]" : "text-[var(--accent)]"
+          className={`mt-0.5 text-[0.78rem] font-bold ${
+            isDark ? "text-[rgba(255,246,234,0.74)]" : "text-[var(--accent)]"
           }`}
         >
           {item.annualValueLabel}
         </p>
         <p
-          className={`mt-0.5 text-[0.72rem] ${
+          className={`mt-0.5 text-[0.78rem] leading-5 ${
             isDark
-              ? "text-[rgba(255,246,234,0.38)]"
+              ? "text-[rgba(255,246,234,0.62)]"
               : "text-[var(--ink-subtle)]"
           }`}
         >

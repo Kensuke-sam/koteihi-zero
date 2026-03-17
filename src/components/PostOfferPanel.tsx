@@ -40,10 +40,10 @@ export default function PostOfferPanel({
             className="flex flex-col rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,250,242,0.85)] px-5 py-5"
           >
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.68rem] font-bold text-[var(--forest)]">
+              <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.76rem] font-bold tracking-[0.04em] text-[var(--forest)]">
                 {offer.tag}
               </span>
-              <span className="text-xs font-black text-[var(--accent)]">
+              <span className="text-[0.78rem] font-black text-[var(--accent)]">
                 {offer.annualValue}
               </span>
             </div>
@@ -91,7 +91,7 @@ export default function PostOfferPanel({
         ))}
       </div>
 
-      <p className="mt-5 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
+      <p className="pr-disclosure mt-5">
         &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としています。
       </p>
     </section>

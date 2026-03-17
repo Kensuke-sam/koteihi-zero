@@ -22,10 +22,10 @@ function CompactCard({ item }: { item: RankingItem }) {
     <div className="flex items-center justify-between gap-4 rounded-[1.1rem] border border-[var(--line)] bg-[rgba(255,250,242,0.85)] px-4 py-4 transition hover:border-[rgba(165,75,42,0.22)]">
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <span className="text-[0.7rem] font-black text-[var(--accent)]">
+          <span className="text-[0.78rem] font-black text-[var(--accent)]">
             {item.rank}位
           </span>
-          <span className="rounded-full bg-[var(--forest-soft)] px-2 py-0.5 text-[0.7rem] font-bold text-[var(--forest)]">
+          <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-0.5 text-[0.76rem] font-bold tracking-[0.04em] text-[var(--forest)]">
             {item.tag}
           </span>
         </div>
@@ -92,7 +92,7 @@ export default function ArticleCTABanner({
       </div>
 
       {hasAffiliateItems ? (
-        <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
+        <p className="pr-disclosure mt-4">
           &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としており、内容の指示を広告主から受けることはありません。
         </p>
       ) : null}

@@ -18,7 +18,7 @@ function SecondaryOfferCard({
   return (
     <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,250,242,0.78)] px-5 py-5">
       <div className="flex items-center gap-2">
-        <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.68rem] font-bold text-[var(--forest)]">
+        <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.76rem] font-bold tracking-[0.04em] text-[var(--forest)]">
           {offer.tag}
         </span>
         <span className="pr-badge">PR</span>
@@ -92,7 +92,7 @@ export default function CategoryOfferPanel({
           <h3 className="display-face mt-5 text-2xl font-semibold leading-tight text-[var(--ink-inverse)]">
             {primaryOffer.name}
           </h3>
-          <p className="mt-1 text-xs font-bold text-[rgba(255,246,234,0.5)]">
+          <p className="mt-1 text-[0.78rem] font-bold text-[rgba(255,246,234,0.68)]">
             {primaryOffer.provider}
           </p>
           <p className="mt-4 text-sm leading-7 text-[var(--ink-inverse-muted)]">
@@ -103,10 +103,10 @@ export default function CategoryOfferPanel({
             <p className="text-3xl font-black tracking-tight text-[var(--ink-inverse)]">
               {primaryOffer.annualValue}
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[rgba(255,246,234,0.68)]">
+            <p className="mt-0.5 text-[0.78rem] font-bold text-[rgba(255,246,234,0.76)]">
               {primaryOffer.annualValueLabel}
             </p>
-            <p className="mt-1 text-[0.72rem] text-[rgba(255,246,234,0.45)]">
+            <p className="mt-1 text-[0.78rem] leading-5 text-[rgba(255,246,234,0.62)]">
               {primaryOffer.annualValueNote}
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function CategoryOfferPanel({
             />
           ))}
 
-          <p className="text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
+          <p className="pr-disclosure">
             &#x203B; 上記リンクはアフィリエイト広告（PR）です。比較や判断材料を示したうえで、条件に合う案件を案内しています。
           </p>
         </div>

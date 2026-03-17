@@ -6,9 +6,9 @@
     --paper: #fffaf2;
     --paper-strong: #fffdf8;
     --ink: #142015;
-    --ink-soft: #263428;
-    --ink-muted: #3b4a3d;
-    --ink-subtle: #5a675c;
+    --ink-soft: #253328;
+    --ink-muted: #314034;
+    --ink-subtle: #4d5b50;
     --ink-inverse: #fff6ea;
     --ink-inverse-muted: rgba(255, 246, 234, 0.88);
     --line: rgba(20, 32, 21, 0.11);
@@ -18,6 +18,7 @@
     --accent-soft: rgba(165, 75, 42, 0.12);
     --forest: #27463a;
     --forest-soft: rgba(39, 70, 58, 0.12);
+    --focus-ring: rgba(165, 75, 42, 0.26);
 }
 
 * {
@@ -27,6 +28,8 @@
 html {
     scroll-behavior: smooth;
     background: var(--canvas);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -48,7 +51,10 @@ body {
     font-family:
         var(--font-sans), "Hiragino Sans", "Yu Gothic", "Noto Sans JP",
         sans-serif;
+    line-height: 1.7;
+    font-kerning: normal;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
 }
 
 body::before {
@@ -57,7 +63,7 @@ body::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.16;
+    opacity: 0.08;
     background:
         repeating-linear-gradient(
             90deg,
@@ -89,10 +95,10 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    line-height: 1.45;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.55;
     text-transform: uppercase;
     color: var(--accent);
 }
@@ -138,9 +144,9 @@ a {
 }
 
 .ink-kicker {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #e5d3bb;
 }
@@ -157,8 +163,8 @@ a {
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(255, 250, 242, 0.82);
-    padding: 0.62rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.7rem 1.05rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--ink-soft);
     transition:
@@ -222,7 +228,9 @@ a {
 
 .rich-copy {
     color: var(--ink-muted);
-    font-size: 1rem;
+    font-size: 1.04rem;
+    line-height: 2;
+    letter-spacing: 0.01em;
 }
 
 .rich-copy > :first-child {
@@ -249,7 +257,7 @@ a {
 
 .rich-copy p,
 .rich-copy li {
-    line-height: 1.95;
+    line-height: 2;
 }
 
 .rich-copy p {
@@ -545,6 +553,18 @@ a {
     transform: translateY(-1px);
 }
 
+.action-button:focus-visible,
+.secondary-button:focus-visible,
+.nav-pill:focus-visible,
+.category-pill:focus-visible,
+.affiliate-cta-button:focus-visible,
+.copy-link-button:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 1px rgba(20, 32, 21, 0.12),
+        0 0 0 4px var(--focus-ring);
+}
+
 .rich-copy blockquote {
     margin: 1.4rem 0;
     border-left: 3px solid rgba(165, 75, 42, 0.35);
@@ -629,11 +649,11 @@ a {
 .pr-badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.5rem;
+    padding: 0.18rem 0.56rem;
     border-radius: 4px;
     border: 1px solid rgba(20, 32, 21, 0.2);
-    font-size: 0.64rem;
-    font-weight: 800;
+    font-size: 0.68rem;
+    font-weight: 900;
     letter-spacing: 0.08em;
     color: var(--ink-subtle);
     background: rgba(255, 250, 242, 0.9);
@@ -641,8 +661,9 @@ a {
 }
 
 .pr-disclosure {
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     font-weight: 600;
+    line-height: 1.6;
     color: var(--ink-subtle);
     letter-spacing: 0.01em;
 }
@@ -687,18 +708,24 @@ a {
 
 /* ─── Category Navigation Pill ──────────────────────── */
 .category-pill {
+    display: inline-flex;
+    align-items: center;
     border-radius: 999px;
-    padding: 0.3rem 0.9rem;
-    font-size: 0.82rem;
+    border: 1px solid transparent;
+    background: rgba(255, 250, 242, 0.48);
+    padding: 0.42rem 0.92rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--ink-muted);
     transition:
+        border-color 180ms ease,
         background 180ms ease,
         color 180ms ease;
 }
 
 .category-pill:hover {
-    background: rgba(165, 75, 42, 0.08);
+    border-color: rgba(165, 75, 42, 0.16);
+    background: rgba(255, 250, 242, 0.92);
     color: var(--accent);
 }
 
