@@ -38,9 +38,6 @@ export default function Header() {
           <Link href="/#archive" className="nav-pill">
             記事一覧
           </Link>
-          <Link href="/policy" className="nav-pill">
-            運用方針
-          </Link>
         </nav>
       </div>
 

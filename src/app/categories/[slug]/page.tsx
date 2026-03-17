@@ -247,7 +247,7 @@ export default async function CategoryPage({ params }: PageProps) {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
-              申込前記事と比較記事を優先し、条件確認まで進みやすい順に並べています。まず迷いにくい導線から触るための並びです。
+              条件確認まで進みやすい記事を先に並べています。迷いが大きいときは、ここから読むと候補を絞りやすいです。
             </p>
           </div>
 
@@ -271,7 +271,7 @@ export default async function CategoryPage({ params }: PageProps) {
               最初に読むならこの1本
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
-              このカテゴリ内では、入口記事を先頭に寄せています。比較や申込前に飛ぶ前に、まず前提だけここでそろえます。
+              このカテゴリの前提や選び方を先に整理したい人向けに、最初の1本を置いています。
             </p>
             <div className="mt-6">
               <PostCard post={featuredPost} tone="forest" />
@@ -288,7 +288,7 @@ export default async function CategoryPage({ params }: PageProps) {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
-              入口記事、比較記事、申込前記事の順で追うと、判断が止まりにくくなります。
+              気になる記事から読み始めて、必要なら比較や確認に進める並びにしています。
             </p>
           </div>
 

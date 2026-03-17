@@ -3,12 +3,10 @@ import { categories } from "@/lib/categories";
 import { BASE_URL } from "@/lib/constants";
 import { posts } from "@/lib/posts";
 const PRIVACY_UPDATED_AT = "2026-03-06";
-const POLICY_UPDATED_AT = "2026-03-15";
 
 function getLatestSiteUpdate() {
   const dates = posts.map((post) => post.date);
   dates.push(PRIVACY_UPDATED_AT);
-  dates.push(POLICY_UPDATED_AT);
   return dates.sort().at(-1) ?? PRIVACY_UPDATED_AT;
 }
 
@@ -44,12 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(PRIVACY_UPDATED_AT),
       changeFrequency: "yearly",
       priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/policy`,
-      lastModified: new Date(POLICY_UPDATED_AT),
-      changeFrequency: "monthly",
-      priority: 0.5,
     },
     ...categoryEntries,
     ...postEntries,

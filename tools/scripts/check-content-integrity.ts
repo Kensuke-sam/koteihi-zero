@@ -352,11 +352,6 @@ async function loadData() {
   ) as unknown as {
     metadata: PageMetadata;
   };
-  const policyPageMod = unwrapModule(
-    await import("../../src/app/policy/page"),
-  ) as unknown as {
-    metadata: PageMetadata;
-  };
   const robotsFactory = unwrapModule(
     await import("../../src/app/robots"),
   ) as unknown as () => RobotsConfig;
@@ -382,7 +377,6 @@ async function loadData() {
     ...postsMod,
     affiliateOffers,
     faqBySlug,
-    policyMetadata: policyPageMod.metadata,
     privacyMetadata: privacyPageMod.metadata,
     offerIdsByPostSlug,
     offerIdsByCategoryLabel,
@@ -416,7 +410,6 @@ async function validate(): Promise<ValidationResult> {
     homeStickyOfferId,
     offerIdsByCategoryLabel,
     offerIdsByPostSlug,
-    policyMetadata,
     postGenerateMetadata,
     postGenerateStaticParams,
     posts,
@@ -459,7 +452,6 @@ async function validate(): Promise<ValidationResult> {
   const expectedStaticRoutes = new Set<string>([
     "/",
     "/privacy",
-    "/policy",
     "/#archive",
     ...posts.map((post) => `/posts/${post.slug}`),
   ]);
@@ -735,7 +727,6 @@ async function validate(): Promise<ValidationResult> {
   const expectedSitemapPaths = new Set<string>([
     "/",
     "/privacy",
-    "/policy",
     ...posts.map((post) => `/posts/${post.slug}`),
     ...[...expectedCategorySlugs].map((slug) => getCategoryPath(slug)),
   ]);
@@ -755,7 +746,6 @@ async function validate(): Promise<ValidationResult> {
   );
 
   validateMetadataPaths("privacy metadata", privacyMetadata, "/privacy", errors);
-  validateMetadataPaths("policy metadata", policyMetadata, "/policy", errors);
 
   for (const slug of expectedCategorySlugs) {
     const expectedPath = getCategoryPath(slug);
