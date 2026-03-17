@@ -66,6 +66,11 @@ export const homePageContent = {
     title: "記事は、入口・比較・申込前で積む。",
     body: "通信費や光熱費の悩みを拾う入口記事を先に作り、比較記事で候補を絞り、申込前記事で行動を後押しする。単発投稿ではなく、記事群として積む方針です。",
   },
+  offerBanner: {
+    kicker: "High Value Offers",
+    title: "今月の高単価案件を先に確認する。",
+    body: "回遊前に、単価が大きくて温度感も合いやすい案件だけを絞って置いています。迷うならここから条件を見た方が早いです。",
+  },
   related: {
     kicker: "Related Notes",
     title: "関連記事",

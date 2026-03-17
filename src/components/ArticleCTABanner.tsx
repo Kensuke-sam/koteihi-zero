@@ -1,8 +1,11 @@
-import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 import { rankingContent, type RankingItem } from "@/lib/site-content";
 
 type ArticleCTABannerProps = {
   relevantRanks?: number[];
+  kicker?: string;
+  title?: string;
+  body?: string;
 };
 
 function CompactCard({ item }: { item: RankingItem }) {
@@ -33,19 +36,32 @@ function CompactCard({ item }: { item: RankingItem }) {
           {item.keyBenefit}
         </p>
       </div>
-      <Link
+      <TrackedLink
         href={item.ctaHref}
         className="affiliate-cta-button affiliate-cta-button--accent shrink-0 px-4 py-2.5 text-sm"
-        {...linkProps}
+        target={linkProps.target}
+        rel={linkProps.rel}
+        tracking={{
+          area: "offer_banner",
+          label: item.ctaLabel,
+          offerId: item.id,
+          offerName: item.name,
+          rank: item.rank,
+          variant: item.rank === 1 ? "primary" : "secondary",
+          destination: item.ctaHref,
+        }}
       >
         {item.ctaLabel} &#x2192;
-      </Link>
+      </TrackedLink>
     </div>
   );
 }
 
 export default function ArticleCTABanner({
   relevantRanks = [1, 2],
+  kicker = "High Value Offers",
+  title = "今月の高単価案件を先に見る",
+  body = "記事を読み切る前に、成果単価が大きい案件だけ先に確認できます。",
 }: ArticleCTABannerProps) {
   const items = relevantRanks
     .map((rank) => rankingContent.items.find((item) => item.rank === rank))
@@ -56,10 +72,13 @@ export default function ArticleCTABanner({
     <div className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="section-kicker">この記事のおすすめ</p>
+          <p className="section-kicker">{kicker}</p>
           <h3 className="display-face mt-3 text-xl font-semibold leading-tight text-[var(--ink)]">
-            次に読むガイド
+            {title}
           </h3>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
+            {body}
+          </p>
         </div>
         {hasAffiliateItems ? (
           <span className="pr-badge mt-1 shrink-0">PR</span>

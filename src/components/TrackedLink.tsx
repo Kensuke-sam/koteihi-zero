@@ -4,7 +4,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 type TrackingPayload = {
-  area: "home_ranking" | "post_primary_cta" | "category_offer";
+  area:
+    | "home_ranking"
+    | "home_sticky_offer"
+    | "post_primary_cta"
+    | "category_offer"
+    | "offer_banner";
   label: string;
   destination: string;
   offerId?: string;
@@ -13,7 +18,7 @@ type TrackingPayload = {
   postSlug?: string;
   articleType?: string;
   rank?: number;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "sticky";
 };
 
 type TrackedLinkProps = {

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, getCategoryPath } from "@/lib/categories";
 import KeyPointPanel from "@/components/KeyPointPanel";
+import ArticleCTABanner from "@/components/ArticleCTABanner";
+import HomeStickyOfferCTA from "@/components/HomeStickyOfferCTA";
 import PostCard from "@/components/PostCard";
 import RankingSection from "@/components/RankingSection";
 import {
@@ -78,7 +80,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="space-y-8 sm:space-y-12">
+      <div className="space-y-8 pb-24 sm:space-y-12">
       <section className="paper-panel reveal overflow-hidden rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
           <div className="relative z-10">
@@ -98,11 +100,11 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#quick-start" className="action-button">
-                最初に読む記事を見る
+              <Link href="#ranking" className="action-button">
+                高単価案件を見る
               </Link>
-              <Link href="#archive" className="secondary-button">
-                記事一覧を見る
+              <Link href="#quick-start" className="secondary-button">
+                最初に読む記事を見る
               </Link>
             </div>
           </div>
@@ -334,6 +336,13 @@ export default function Home() {
         </section>
       ) : null}
 
+      <ArticleCTABanner
+        relevantRanks={[1, 2]}
+        kicker={homePageContent.offerBanner.kicker}
+        title={homePageContent.offerBanner.title}
+        body={homePageContent.offerBanner.body}
+      />
+
       <section id="archive" className="space-y-5 scroll-mt-28">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -393,6 +402,8 @@ export default function Home() {
         </div>
       </section>
       </div>
+
+      <HomeStickyOfferCTA />
     </>
   );
 }

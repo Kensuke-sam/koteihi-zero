@@ -289,6 +289,7 @@ const offerIdsByCategoryLabel: Record<string, string[]> = {
 };
 
 const homeRankingIds = ["dmm-fx", "gas-window", "eo-hikari"];
+const homeStickyOfferId = "gas-window";
 
 function findOfferById(id: string): AffiliateOffer | undefined {
   return affiliateOffers.find((offer) => offer.id === id);
@@ -316,6 +317,10 @@ export function getHomeRankingOffers(): RankedAffiliateOffer[] {
     ...offer,
     rank: index + 1,
   }));
+}
+
+export function getHomeStickyOffer(): AffiliateOffer | undefined {
+  return findOfferById(homeStickyOfferId);
 }
 
 export function getFeaturedOffersForCategory(
