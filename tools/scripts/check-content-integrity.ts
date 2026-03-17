@@ -57,6 +57,15 @@ type RobotsConfig = {
   sitemap?: string | string[];
 };
 
+type PageMetadata = {
+  alternates?: {
+    canonical?: string | URL | null;
+  } | null;
+  openGraph?: {
+    url?: string | URL | null;
+  } | null;
+};
+
 type ValidationResult = {
   errors: string[];
   warnings: string[];
@@ -148,6 +157,52 @@ function toInternalHrefKey(href: string) {
   const url = new URL(href, "https://koteihi-zero.test");
   const pathname = url.pathname === "/" ? "/" : url.pathname.replace(/\/+$/, "");
   return `${pathname}${url.hash}`;
+}
+
+function validateMetadataUrl(
+  label: string,
+  value: string | URL | null | undefined,
+  expectedPath: string,
+  errors: string[],
+) {
+  if (!value) {
+    errors.push(`${label} is missing`);
+    return;
+  }
+
+  const url = new URL(String(value), "https://koteihi-zero.com");
+  if (url.origin !== "https://koteihi-zero.com") {
+    errors.push(`${label} points outside site origin "${url.toString()}"`);
+    return;
+  }
+
+  if (url.pathname !== expectedPath) {
+    errors.push(`${label} points to "${url.pathname}" instead of "${expectedPath}"`);
+  }
+
+  if (url.search || url.hash) {
+    errors.push(`${label} should not include query or hash "${url.toString()}"`);
+  }
+}
+
+function validateMetadataPaths(
+  label: string,
+  metadata: PageMetadata,
+  expectedPath: string,
+  errors: string[],
+) {
+  validateMetadataUrl(
+    `${label} canonical`,
+    metadata.alternates?.canonical,
+    expectedPath,
+    errors,
+  );
+  validateMetadataUrl(
+    `${label} openGraph.url`,
+    metadata.openGraph?.url,
+    expectedPath,
+    errors,
+  );
 }
 
 function extractConstExpression(source: string, constName: string) {
@@ -292,6 +347,16 @@ async function loadData() {
   const sitemapFactory = unwrapModule(
     await import("../../src/app/sitemap"),
   ) as unknown as () => SitemapEntry[];
+  const privacyPageMod = unwrapModule(
+    await import("../../src/app/privacy/page"),
+  ) as unknown as {
+    metadata: PageMetadata;
+  };
+  const policyPageMod = unwrapModule(
+    await import("../../src/app/policy/page"),
+  ) as unknown as {
+    metadata: PageMetadata;
+  };
   const robotsFactory = unwrapModule(
     await import("../../src/app/robots"),
   ) as unknown as () => RobotsConfig;
@@ -299,11 +364,17 @@ async function loadData() {
     await import("../../src/app/categories/[slug]/page"),
   ) as unknown as {
     generateStaticParams: () => Promise<Array<{ slug: string }>>;
+    generateMetadata: (props: {
+      params: Promise<{ slug: string }>;
+    }) => Promise<PageMetadata>;
   };
   const postPageMod = unwrapModule(
     await import("../../src/app/posts/[slug]/page"),
   ) as unknown as {
     generateStaticParams: () => Promise<Array<{ slug: string }>>;
+    generateMetadata: (props: {
+      params: Promise<{ slug: string }>;
+    }) => Promise<PageMetadata>;
   };
 
   return {
@@ -311,6 +382,8 @@ async function loadData() {
     ...postsMod,
     affiliateOffers,
     faqBySlug,
+    policyMetadata: policyPageMod.metadata,
+    privacyMetadata: privacyPageMod.metadata,
     offerIdsByPostSlug,
     offerIdsByCategoryLabel,
     homeRankingIds,
@@ -319,7 +392,9 @@ async function loadData() {
     robotsFactory,
     sitemapFactory,
     categoryGenerateStaticParams: categoryPageMod.generateStaticParams,
+    categoryGenerateMetadata: categoryPageMod.generateMetadata,
     postGenerateStaticParams: postPageMod.generateStaticParams,
+    postGenerateMetadata: postPageMod.generateMetadata,
   };
 }
 
@@ -329,6 +404,7 @@ async function validate(): Promise<ValidationResult> {
   const {
     affiliateOffers,
     categories,
+    categoryGenerateMetadata,
     categoryGenerateStaticParams,
     faqBySlug,
     getPostPrimaryAction,
@@ -340,8 +416,11 @@ async function validate(): Promise<ValidationResult> {
     homeStickyOfferId,
     offerIdsByCategoryLabel,
     offerIdsByPostSlug,
+    policyMetadata,
+    postGenerateMetadata,
     postGenerateStaticParams,
     posts,
+    privacyMetadata,
     robotsFactory,
     sitemapFactory,
   } = await loadData();
@@ -675,6 +754,34 @@ async function validate(): Promise<ValidationResult> {
     errors,
   );
 
+  validateMetadataPaths("privacy metadata", privacyMetadata, "/privacy", errors);
+  validateMetadataPaths("policy metadata", policyMetadata, "/policy", errors);
+
+  for (const slug of expectedCategorySlugs) {
+    const expectedPath = getCategoryPath(slug);
+    const metadata = await categoryGenerateMetadata({
+      params: Promise.resolve({ slug }),
+    });
+    validateMetadataPaths(
+      `category "${slug}" metadata`,
+      metadata,
+      expectedPath,
+      errors,
+    );
+  }
+
+  for (const slug of postSlugs) {
+    const metadata = await postGenerateMetadata({
+      params: Promise.resolve({ slug }),
+    });
+    validateMetadataPaths(
+      `post "${slug}" metadata`,
+      metadata,
+      `/posts/${slug}`,
+      errors,
+    );
+  }
+
   return {
     errors,
     warnings,
@@ -689,6 +796,7 @@ async function validate(): Promise<ValidationResult> {
       "FAQ mappings",
       "post primary actions",
       "post/category static params",
+      "page metadata routes",
       "robots sitemap",
       "sitemap coverage",
       "internal content links",
