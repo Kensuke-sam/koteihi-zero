@@ -27,6 +27,12 @@ export default function PostCard({
 }: PostCardProps) {
   const readingTime = getReadingTime(post.content);
   const dotColor = categoryDotColor[post.category] ?? "bg-[var(--ink-subtle)]";
+  const actionLabel =
+    post.articleType === "入口記事"
+      ? "ここから始める"
+      : post.articleType === "比較記事"
+        ? "比較を見る"
+        : "申込前チェックを見る";
 
   const rootClassName = [
     "paper-panel group flex h-full flex-col rounded-[1.75rem] px-6 py-6 transition hover:-translate-y-0.5 sm:px-7",
@@ -106,7 +112,7 @@ export default function PostCard({
       <div
         className={`mt-5 inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}
       >
-        続きを読む
+        {actionLabel}
         <span className="transition group-hover:translate-x-1">→</span>
       </div>
     </Link>

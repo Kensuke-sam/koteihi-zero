@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import TrackedLink from "@/components/TrackedLink";
 import { getCategoryPath, getCategorySlug } from "@/lib/categories";
-import ArticleCTABanner from "@/components/ArticleCTABanner";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
 import TopicJourneyPanel from "@/components/TopicJourneyPanel";
-import { getPostBySlug, getRelatedPosts, posts } from "@/lib/posts";
+import {
+  getPostBySlug,
+  getPostPrimaryAction,
+  getRelatedPosts,
+  posts,
+} from "@/lib/posts";
 import {
   formatDate,
   getQuickReadItems,
-  getRelevantRankingRanks,
   homePageContent,
 } from "@/lib/site-content";
 
@@ -73,6 +77,20 @@ export default async function PostPage({ params }: PageProps) {
 
   const relatedPosts = getRelatedPosts(post, 2);
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
+  const primaryAction = getPostPrimaryAction(post);
+  const primaryActionLinkProps = primaryAction?.external
+    ? {
+        target: "_blank",
+        rel: primaryAction.affiliate
+          ? "noopener noreferrer nofollow sponsored"
+          : "noopener noreferrer",
+      }
+    : {};
+  const actionHeading = primaryAction?.affiliate
+    ? post.articleType === "申込前記事"
+      ? "確認が済んだら、このまま進める。"
+      : "比較で止めず、ここで動く。"
+    : "次の一歩をここで固定する。";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -217,6 +235,65 @@ export default async function PostPage({ params }: PageProps) {
           />
         </section>
 
+        {primaryAction ? (
+          <section className="paper-panel reveal reveal-delay rounded-[1.75rem] px-6 py-7 sm:px-8">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <div className="flex items-center gap-3">
+                  <p className="section-kicker">
+                    {post.articleType === "申込前記事" ? "Take Action" : "Next Step"}
+                  </p>
+                  {primaryAction.affiliate ? (
+                    <span className="pr-badge">PR</span>
+                  ) : null}
+                </div>
+                <h2 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+                  {actionHeading}
+                </h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
+                  {primaryAction.description}
+                </p>
+              </div>
+
+              {primaryAction.affiliate ? (
+                <TrackedLink
+                  href={primaryAction.href}
+                  className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+                  target={primaryActionLinkProps.target}
+                  rel={primaryActionLinkProps.rel}
+                  tracking={{
+                    area: "post_primary_cta",
+                    label: primaryAction.label,
+                    postSlug: post.slug,
+                    articleType: post.articleType,
+                    categoryLabel: post.category,
+                    variant: "primary",
+                    destination: primaryAction.href,
+                  }}
+                >
+                  {primaryAction.label}
+                  <span className="ml-2">&#x2192;</span>
+                </TrackedLink>
+              ) : (
+                <Link
+                  href={primaryAction.href}
+                  className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+                  {...primaryActionLinkProps}
+                >
+                  {primaryAction.label}
+                  <span className="ml-2">&#x2192;</span>
+                </Link>
+              )}
+            </div>
+
+            {primaryAction.affiliate ? (
+              <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
+                &#x203B; 上記リンクはアフィリエイト広告（PR）です。
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
         <article className="paper-panel reveal reveal-delay rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
           <div className="mx-auto max-w-3xl">
             <div
@@ -226,9 +303,9 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </article>
 
-        <TopicJourneyPanel post={post} className="reveal reveal-delay" />
-
-        <ArticleCTABanner relevantRanks={getRelevantRankingRanks(post)} />
+        {post.articleType !== "申込前記事" ? (
+          <TopicJourneyPanel post={post} className="reveal reveal-delay" />
+        ) : null}
 
         {relatedPosts.length > 0 ? (
           <section className="space-y-5">

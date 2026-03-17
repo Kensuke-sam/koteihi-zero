@@ -1,0 +1,7 @@
+interface:
+  display_name: "記事リライト"
+  short_description: "既存記事の検索意図とCTA導線を崩さずに強化する"
+  default_prompt: "Use $koteihi-article-rewrite to improve an existing 固定費ゼロ article for intent, structure, and CTA strength."
+
+policy:
+  allow_implicit_invocation: true

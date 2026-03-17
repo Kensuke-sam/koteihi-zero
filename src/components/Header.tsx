@@ -28,8 +28,8 @@ export default function Header() {
         </div>
 
         <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <Link href="/#ranking" className="nav-pill ranking-nav-pill">
-            ★ おすすめランキング
+          <Link href="/#quick-start" className="nav-pill ranking-nav-pill">
+            ★ 最初に読む
           </Link>
           <Link href="/policy" className="nav-pill">
             運用方針

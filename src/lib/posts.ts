@@ -1,3 +1,5 @@
+import { getPrimaryOfferForPost } from "@/lib/offers";
+
 export type Post = {
   slug: string;
   title: string;
@@ -14,6 +16,14 @@ export type Post = {
     | "投資"
     | "サブスク";
   refreshCycleDays: number;
+};
+
+export type PostAction = {
+  label: string;
+  href: string;
+  description: string;
+  external?: boolean;
+  affiliate?: boolean;
 };
 
 const studentCreditCardContent = `
@@ -55,6 +65,45 @@ const studentCreditCardContent = `
   </table>
 </div>
 <p>3枚とも年会費が永年無料。大学生でも維持コストゼロで持てる。迷ったらまず三井住友カード（NL）を作っておけば間違いない。</p>
+
+<div class="my-8 flex flex-col md:flex-row gap-4 items-center justify-center">
+  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
+    <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+    <div class="text-[var(--accent)] mb-3 relative">
+      <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+    </div>
+    <div class="font-bold text-[var(--ink)] relative text-sm sm:text-base">1枚目: 三井住友(NL)</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1.5 relative">迷ったらコレ<br/>コンビニで最大7%</div>
+  </div>
+  <div class="text-[var(--ink-muted)]/50 hidden md:block">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+  </div>
+  <div class="text-[var(--ink-muted)]/50 md:hidden">
+    <svg class="w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+  </div>
+  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+    <div class="text-emerald-500 mb-3 relative">
+      <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <div class="font-bold text-[var(--ink)] relative text-sm sm:text-base">2枚目: エポス</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1.5 relative">海外旅行や<br/>マルイでの買い物に</div>
+  </div>
+  <div class="text-[var(--ink-muted)]/50 hidden md:block">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+  </div>
+  <div class="text-[var(--ink-muted)]/50 md:hidden">
+    <svg class="w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+  </div>
+  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+    <div class="text-blue-500 mb-3 relative">
+      <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+    </div>
+    <div class="font-bold text-[var(--ink)] relative text-sm sm:text-base">3枚目: 三井ショッピング</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1.5 relative">ららぽーとなど<br/>大型モール特化</div>
+  </div>
+</div>
 
 <h2>なぜ大学生はクレジットカードを持つべきか</h2>
 <p>大学生のうちからクレジットカードを持つべき理由はシンプルだ。<strong>固定費をクレカ払いにするだけで、毎月ポイントが貯まるから。</strong></p>
@@ -197,6 +246,36 @@ const fixedCostCardContent = `
 </div>
 <p>「たった6,000円でしょ」と思ったあなた、甘い。<strong>5年間で3万円、10年間で6万円</strong>の差が生まれます。完全に勝ち確な話です。</p>
 
+<div class="my-8 space-y-5 p-6 bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)] rounded-[1.5rem] border border-[var(--ink-border)]">
+  <div class="text-xs font-bold text-[var(--ink-muted)] uppercase tracking-wider mb-2">Point Growth (月5万 × 1%)</div>
+  
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center gap-4 text-sm">
+      <div class="w-16 font-bold text-[var(--ink)] shrink-0">1年後</div>
+      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-3 overflow-hidden">
+        <div class="absolute top-0 left-0 bottom-0 bg-[var(--accent)] rounded-full w-[10%] opacity-60"></div>
+      </div>
+      <div class="w-16 text-right font-bold text-[var(--ink-muted)]">6,000 pt</div>
+    </div>
+    
+    <div class="flex items-center gap-4 text-sm mt-2">
+      <div class="w-16 font-bold text-[var(--ink)] shrink-0">5年後</div>
+      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-3 overflow-hidden">
+        <div class="absolute top-0 left-0 bottom-0 bg-[var(--accent)] rounded-full w-[50%] opacity-80"></div>
+      </div>
+      <div class="w-16 text-right font-bold text-[var(--ink-muted)]">30,000 pt</div>
+    </div>
+
+    <div class="flex items-center gap-4 text-sm mt-2">
+      <div class="w-16 font-bold text-[var(--ink)] shrink-0">10年後</div>
+      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-4 overflow-hidden shadow-inner">
+        <div class="absolute inset-0 bg-gradient-to-r from-[var(--accent)] to-orange-500 rounded-full w-[100%]"></div>
+      </div>
+      <div class="w-16 text-right font-bold text-orange-500">60,000 pt</div>
+    </div>
+  </div>
+</div>
+
 <h2>クレカ払いにすべき固定費リスト</h2>
 <p>以下の固定費は、ほぼすべてクレジットカード払いに変更できます。</p>
 <div class="copy-icon-grid">
@@ -256,6 +335,25 @@ const communicationEntryContent = `
 
 <h2>結論：通信費は「スマホ」から見直して、そのあと自宅ネットを見る</h2>
 <p>順番が重要だ。いきなり全部見直そうとすると面倒になる。まずは毎月の請求が分かりやすいスマホ代から着手し、そのあと必要なら自宅ネット代に進む。これが一番失敗しにくい。</p>
+
+<div class="my-8 flex p-6 rounded-[2rem] border border-[var(--ink-border)] bg-gradient-to-br from-[var(--surface-color,white)] to-[rgba(0,0,0,0.02)] dark:to-[rgba(255,255,255,0.02)]">
+  <div class="flex-1 flex flex-col items-center relative text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-lg mb-3 shadow-md shadow-[var(--accent)]/20 z-10">1</div>
+    <div class="text-sm font-bold text-[var(--ink)]">スマホ代</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1 max-w-[120px]">格安SIMへ移行<br/>(DTI / BB.excite)</div>
+  </div>
+  
+  <div class="flex-1 flex items-center justify-center -mx-4 opacity-30 mt-6 relative z-0">
+    <div class="w-full h-[2px] bg-[var(--ink)]"></div>
+    <div class="absolute right-0 w-3 h-3 border-t-2 border-r-2 border-[var(--ink)] transform rotate-45 -mt-[1px]"></div>
+  </div>
+  
+  <div class="flex-1 flex flex-col items-center relative text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--ink-surface)] border-2 border-[var(--ink-border)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3 z-10 bg-white dark:bg-[#111]">2</div>
+    <div class="text-sm font-bold text-[var(--ink)]">自宅ネット代</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1 max-w-[120px]">WiMAX / 光回線<br/>(BIGLOBE / Fon)</div>
+  </div>
+</div>
 
 <div class="copy-box copy-box--accent">
   <p class="copy-eyebrow">First Order</p>
@@ -381,6 +479,46 @@ const budgetSimComparisonContent = `
 </div>
 <p>スマホ代の節約で大事なのは、最安値を当てることではない。<strong>「毎月どのくらい使うか」に対して、払いすぎない料金体系を選ぶこと</strong>だ。これが一番ブレにくい。</p>
 
+<div class="my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="p-6 rounded-2xl border border-[var(--ink-border)] relative overflow-hidden group">
+    <div class="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
+        <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+      </div>
+      <div>
+        <div class="font-bold text-[var(--ink)]">DTI SIM</div>
+        <div class="text-xs text-[var(--ink-muted)]">シンプルに下げたい派</div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <div class="h-2 bg-blue-500/20 rounded-full overflow-hidden w-full"><div class="h-full bg-blue-500 w-[80%] rounded-full"></div></div>
+      <p class="text-[11px] text-[var(--ink-muted)] text-right">月額の見通しの立てやすさ</p>
+    </div>
+  </div>
+
+  <div class="p-6 rounded-2xl border border-[var(--ink-border)] relative overflow-hidden group">
+    <div class="absolute inset-0 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500 shrink-0">
+        <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+      </div>
+      <div>
+        <div class="font-bold text-[var(--ink)]">BB.exciteモバイル</div>
+        <div class="text-xs text-[var(--ink-muted)]">ムラがある・柔軟派</div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <div class="flex h-2 gap-1 w-full">
+        <div class="h-full bg-orange-500/30 rounded-full w-[20%]"></div>
+        <div class="h-full bg-orange-500/60 rounded-full w-[40%]"></div>
+        <div class="h-full bg-orange-500 rounded-full w-[100%]"></div>
+      </div>
+      <p class="text-[11px] text-[var(--ink-muted)] text-right">使った分だけの柔軟な段階制</p>
+    </div>
+  </div>
+</div>
+
 <h2>スマホ代は、削りやすい固定費の代表</h2>
 <p>家賃や税金と違って、スマホ代は手続きひとつで下げやすい。しかも生活水準を落としにくい。だから固定費見直しの最初の一手として優秀だ。</p>
 <div class="copy-box copy-box--accent">
@@ -489,6 +627,38 @@ const homeInternetContent = `
   </table>
 </div>
 <p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
+
+<div class="my-8 p-6 rounded-[2rem] border border-[var(--ink-border)] bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)]">
+  <div class="text-center mb-6">
+    <div class="text-sm font-bold text-[var(--ink)]">工事待ち・手間 をなくしたい？</div>
+  </div>
+  
+  <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 relative z-10">
+    <div class="flex flex-col items-center">
+      <div class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 text-xs font-bold mb-3 shadow-sm border border-blue-200 dark:border-blue-800">Yes (早く使いたい)</div>
+      <div class="w-[2px] h-6 bg-blue-200 dark:bg-blue-800 mb-2"></div>
+      <div class="px-5 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-blue-200 dark:border-blue-800 text-sm font-bold shadow-sm whitespace-nowrap">
+        BIGLOBE WiMAX +5G
+      </div>
+      <div class="text-[11px] text-[var(--ink-muted)] mt-2">コンセントに挿すだけ</div>
+    </div>
+    
+    <div class="flex flex-col items-center mt-6 md:mt-0">
+      <div class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-xs font-bold mb-3 shadow-sm border border-emerald-200 dark:border-emerald-800">No (安定性を重視・長く住む)</div>
+      <div class="w-[2px] h-6 bg-emerald-200 dark:bg-emerald-800 mb-2"></div>
+      <div class="flex gap-3">
+        <div class="px-4 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-emerald-200 dark:border-emerald-800 text-sm font-bold shadow-sm flex flex-col items-center">
+          <span>Fon光</span>
+          <span class="text-[10px] text-[var(--ink-muted)] font-normal mt-1">首都圏など</span>
+        </div>
+        <div class="px-4 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-emerald-200 dark:border-emerald-800 text-sm font-bold shadow-sm flex flex-col items-center">
+          <span>eo光</span>
+          <span class="text-[10px] text-[var(--ink-muted)] font-normal mt-1">関西圏</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <h2>ネット代は「月額」だけでなく手間も見る</h2>
 <p>固定費の見直しでよくある失敗が、月額だけで判断すること。実際は以下の3点で使い勝手が大きく変わる。</p>
@@ -669,6 +839,48 @@ const utilitySwitchGuideContent = `
       </tr>
     </tbody>
   </table>
+</div>
+
+<div class="my-8 p-1 sm:p-5">
+  <div class="max-w-md mx-auto relative px-4 py-6 border border-[var(--ink-border)] rounded-[2rem] bg-white dark:bg-[var(--ink-surface)] shadow-sm">
+    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white dark:bg-[var(--ink-surface)] px-3 text-xs font-bold text-[var(--ink-muted)] border border-[var(--ink-border)] rounded-full">比較の入口マップ</div>
+    
+    <div class="space-y-4 pt-2 text-sm">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/40 text-red-500 dark:text-red-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <div class="flex-1 font-bold">ドコモ経済圏か？</div>
+          <div class="text-[var(--accent)] font-bold">➔ ドコモでんき</div>
+        </div>
+      </div>
+
+      <div class="w-px h-6 bg-[var(--ink-border)] ml-4"></div>
+
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <div class="flex-1 font-bold">電気だけの見直しか？</div>
+          <div class="text-[var(--ink-muted)] font-bold text-xs">➔ アルカナエナジー<br/>➔ エルピオでんき</div>
+        </div>
+      </div>
+
+      <div class="w-px h-6 bg-[var(--ink-border)] ml-4"></div>
+
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+          </div>
+          <div class="flex-1 font-bold">ガスから見直すか？</div>
+          <div class="text-[var(--ink-muted)] font-bold text-xs">➔ ガス屋の窓口</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <h2>電気・ガスが後回しになる理由</h2>
@@ -1484,4 +1696,150 @@ export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((entry) => entry.post);
+}
+
+const homeTopicPriority: Post["moneyTopic"][] = [
+  "通信費",
+  "電力・ガス",
+  "クレジットカード",
+  "投資",
+];
+
+const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = {
+  通信費: {
+    label: "BIGLOBE WiMAX +5Gを見る",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I",
+    description: "住む期間や工事の有無が固まっているなら、このまま申込候補を開く。",
+    external: true,
+    affiliate: true,
+  },
+  "電力・ガス": {
+    label: "ガス屋の窓口を開く",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM",
+    description: "まだ迷うなら、比較窓口を1つだけ開いて条件確認から進める。",
+    external: true,
+    affiliate: true,
+  },
+  クレジットカード: {
+    label: "エポスカードを見る",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH",
+    description: "固定費用の1枚目を今決めるなら、年会費無料で持ちやすい候補から進める。",
+    external: true,
+    affiliate: true,
+  },
+  投資: {
+    label: "DMM株の詳細を見る",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3",
+    description: "固定費改善後の置き場を作るなら、証券口座を1つ開いて止まらない状態にする。",
+    external: true,
+    affiliate: true,
+  },
+};
+
+export function getPriorityEntryPosts(limit = 4): Post[] {
+  return homeTopicPriority
+    .map((topic) =>
+      posts.find(
+        (post) => post.moneyTopic === topic && post.articleType === "入口記事",
+      ),
+    )
+    .filter((post): post is Post => Boolean(post))
+    .slice(0, limit);
+}
+
+export function getFeaturedPost(): Post | undefined {
+  return getPriorityEntryPosts(1)[0] ?? posts[0];
+}
+
+export function sortPostsForReadingFlow(postsToSort: Post[]): Post[] {
+  const topicPriorityMap = new Map(
+    homeTopicPriority.map((topic, index) => [topic, index]),
+  );
+
+  return [...postsToSort].sort((a, b) => {
+    const typeDiff =
+      articleTypePriority[a.articleType] - articleTypePriority[b.articleType];
+
+    if (typeDiff !== 0) {
+      return typeDiff;
+    }
+
+    const topicDiff =
+      (topicPriorityMap.get(a.moneyTopic) ?? homeTopicPriority.length) -
+      (topicPriorityMap.get(b.moneyTopic) ?? homeTopicPriority.length);
+
+    if (topicDiff !== 0) {
+      return topicDiff;
+    }
+
+    return b.date.localeCompare(a.date);
+  });
+}
+
+export function getNextJourneyPost(currentPost: Post): Post | undefined {
+  const journeyPosts = getTopicJourney(currentPost);
+  const currentIndex = journeyPosts.findIndex(
+    (post) => post.slug === currentPost.slug,
+  );
+
+  if (currentIndex === -1) {
+    return undefined;
+  }
+
+  return journeyPosts[currentIndex + 1];
+}
+
+export function getPostPrimaryAction(post: Post): PostAction | undefined {
+  if (post.slug === "kozafurikae-yamero-koteihi-cleca") {
+    return {
+      label: "クレジットカード比較を見る",
+      href: "/posts/daigakusei-credit-card-3sen",
+      description: "固定費用のカード候補を3枚まで絞って、そのまま次の判断に進む。",
+    };
+  }
+
+  const nextJourneyPost = getNextJourneyPost(post);
+  const primaryOffer = getPrimaryOfferForPost(post);
+
+  if (post.articleType === "入口記事" && nextJourneyPost) {
+    const actionLabel =
+      nextJourneyPost.articleType === "比較記事"
+        ? "比較記事へ進む"
+        : nextJourneyPost.articleType === "申込前記事"
+          ? "申込前チェックへ進む"
+          : "次の記事へ進む";
+
+    return {
+      label: actionLabel,
+      href: `/posts/${nextJourneyPost.slug}`,
+      description: nextJourneyPost.title,
+    };
+  }
+
+  if (primaryOffer) {
+    return {
+      label: primaryOffer.ctaLabel,
+      href: primaryOffer.ctaHref,
+      description: primaryOffer.keyBenefit,
+      external: primaryOffer.isExternal,
+      affiliate: primaryOffer.isAffiliate,
+    };
+  }
+
+  if (nextJourneyPost) {
+    const actionLabel =
+      nextJourneyPost.articleType === "比較記事"
+        ? "比較記事へ進む"
+        : nextJourneyPost.articleType === "申込前記事"
+          ? "申込前チェックへ進む"
+          : "次の記事へ進む";
+
+    return {
+      label: actionLabel,
+      href: `/posts/${nextJourneyPost.slug}`,
+      description: nextJourneyPost.title,
+    };
+  }
+
+  return takeActionByMoneyTopic[post.moneyTopic];
 }

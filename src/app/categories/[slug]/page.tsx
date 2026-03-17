@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CategoryOfferPanel from "@/components/CategoryOfferPanel";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
 import {
@@ -10,7 +11,7 @@ import {
   getCategoryPath,
   isValidCategorySlug,
 } from "@/lib/categories";
-import { posts } from "@/lib/posts";
+import { posts, sortPostsForReadingFlow } from "@/lib/posts";
 
 const BASE_URL = "https://koteihi-zero.com";
 
@@ -22,7 +23,9 @@ type PageProps = {
 
 function getPostsForCategorySlug(slug: string) {
   const label = getCategoryLabel(slug);
-  return posts.filter((post) => post.category === label);
+  return sortPostsForReadingFlow(
+    posts.filter((post) => post.category === label),
+  );
 }
 
 function getCategorySnapshot(slug: string) {
@@ -108,7 +111,9 @@ export default async function CategoryPage({ params }: PageProps) {
     notFound();
   }
 
-  const featuredPost = categoryPosts[0];
+  const featuredPost =
+    categoryPosts.find((post) => post.articleType === "入口記事") ??
+    categoryPosts[0];
   const snapshot = getCategorySnapshot(slug);
 
   const jsonLd = {
@@ -215,12 +220,17 @@ export default async function CategoryPage({ params }: PageProps) {
           />
         </section>
 
+        <CategoryOfferPanel categoryLabel={category.label} />
+
         {featuredPost ? (
           <section className="paper-panel reveal rounded-[2rem] px-6 py-8 sm:px-10 sm:py-10">
             <p className="section-kicker">Featured In This Category</p>
             <h2 className="display-face mt-4 text-3xl font-semibold leading-tight text-[var(--ink)]">
               最初に読むならこの1本
             </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
+              このカテゴリ内では、入口記事を先頭に寄せています。比較や申込前に飛ぶ前に、まず前提だけここでそろえます。
+            </p>
             <div className="mt-6">
               <PostCard post={featuredPost} tone="forest" />
             </div>

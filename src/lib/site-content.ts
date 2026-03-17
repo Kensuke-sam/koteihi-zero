@@ -1,25 +1,12 @@
 import type { Post } from "@/lib/posts";
+import { getHomeRankingOffers, type RankedAffiliateOffer } from "@/lib/offers";
 
 export type ContentPair = {
   title: string;
   body: string;
 };
 
-export type RankingItem = {
-  rank: number;
-  tag: string;
-  name: string;
-  provider: string;
-  keyBenefit: string;
-  annualValue: string;
-  annualValueLabel: string;
-  annualValueNote: string;
-  features: string[];
-  ctaLabel: string;
-  ctaHref: string;
-  isExternal?: boolean;
-  isAffiliate?: boolean;
-};
+export type RankingItem = RankedAffiliateOffer;
 
 export const homePageContent = {
   hero: {
@@ -118,76 +105,11 @@ export const rankingContent: {
   body: string;
   items: RankingItem[];
 } = {
-  kicker: "Priority Order",
-  title: "今月の優先導線 TOP 3",
-  body: "検索流入だけで終わらせず、比較と申込前までつなげやすい導線を優先順に整理しました。",
-  items: [
-    {
-      rank: 1,
-      tag: "高単価光熱費",
-      name: "電気・ガスの申込前チェックまで進める",
-      provider: "ガス屋の窓口 / 電気比較の高単価導線",
-      keyBenefit: "比較後に離脱しやすい光熱費導線を、最後の行動まで押し切る",
-      annualValue: "高単価",
-      annualValueLabel: "申込前で回収",
-      annualValueNote: "電気・ガスは比較の次に申込前チェックを置くと強い",
-      features: [
-        "光熱費の比較後に止まりやすい不安をつぶせる",
-        "ガス屋の窓口や電気案件へ自然につながる",
-        "高単価テーマを記事群として回しやすい",
-      ],
-      ctaLabel: "申込前記事を見る",
-      ctaHref: "/posts/denki-gas-check-before-switch",
-    },
-    {
-      rank: 2,
-      tag: "通信費",
-      name: "一人暮らしネット回線を比較して決める",
-      provider: "BIGLOBE WiMAX +5G / Fon光 / eo光",
-      keyBenefit: "通信費の比較で止まりやすい人を、具体的な候補まで送れる",
-      annualValue: "比較導線",
-      annualValueLabel: "通信費を回収",
-      annualValueNote: "高単価の光回線・WiMAX導線を内部記事で受ける",
-      features: [
-        "工事あり/なしの判断で読者を止めにくい",
-        "WiMAX・光回線の比較記事として使いやすい",
-        "通信費テーマ内で入口から申込前までつなげやすい",
-      ],
-      ctaLabel: "比較記事を見る",
-      ctaHref: "/posts/hitori-gurashi-net-hikaku",
-    },
-    {
-      rank: 3,
-      tag: "投資導線",
-      name: "固定費改善の次にDMM株を検討する",
-      provider: "DMM株 / 証券口座の入口導線",
-      keyBenefit: "固定費改善後のお金の置き場として、投資導線を追加できる",
-      annualValue: "後段回収",
-      annualValueLabel: "投資レーン",
-      annualValueNote: "固定費改善の次の一手としてDMM株へ送る",
-      features: [
-        "余剰資金が見えた読者を次のテーマへ送れる",
-        "投資カテゴリの入口・比較・申込前をまとめて回せる",
-        "証券案件を独立レーンとして育てられる",
-      ],
-      ctaLabel: "投資導線を見る",
-      ctaHref: "/posts/koteihi-go-invest-start-guide",
-    },
-  ],
+  kicker: "Offer Ranking",
+  title: "今月のおすすめ案件 TOP 3",
+  body: "単価と動かしやすさの両面で、今月優先して送客したい案件だけを出しています。",
+  items: getHomeRankingOffers(),
 };
-
-export function getRelevantRankingRanks(post: Post): number[] {
-  switch (post.moneyTopic) {
-    case "通信費":
-      return [2, 1];
-    case "電力・ガス":
-      return [1, 2];
-    case "投資":
-      return [3, 1];
-    default:
-      return [1, 2];
-  }
-}
 
 /** 日本語読了時間の目安（500文字/分） */
 export function getReadingTime(content: string): number {

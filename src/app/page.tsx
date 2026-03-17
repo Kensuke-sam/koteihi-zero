@@ -8,7 +8,12 @@ import {
   editorialPolicy,
   getPolicySnapshot,
 } from "@/lib/editorial-policy";
-import { posts } from "@/lib/posts";
+import {
+  getFeaturedPost,
+  getPriorityEntryPosts,
+  posts,
+  sortPostsForReadingFlow,
+} from "@/lib/posts";
 import {
   formatDate,
   getOverview,
@@ -23,7 +28,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const [featuredPost] = posts;
+  const featuredPost = getFeaturedPost();
+  const quickStartPosts = getPriorityEntryPosts();
+  const guidedArchivePosts = sortPostsForReadingFlow(posts).slice(0, 6);
+  const latestPosts = posts.slice(0, 6);
   const overview = getOverview(posts);
   const policySnapshot = getPolicySnapshot();
   const categoryHubs = categories
@@ -90,8 +98,8 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#ranking" className="action-button">
-                おすすめランキングを見る
+              <Link href="#quick-start" className="action-button">
+                最初に読む記事を見る
               </Link>
               <Link href="#archive" className="secondary-button">
                 記事一覧を見る
@@ -138,6 +146,32 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="quick-start" className="space-y-5 scroll-mt-28">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">Quick Start</p>
+            <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+              まずは、入口記事から入る。
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+            初見で迷いやすい人向けに、優先テーマごとの入口だけを先に並べています。記事一覧まで降りなくても、ここからそのまま読めます。
+          </p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {quickStartPosts.map((post, index) => (
+            <PostCard
+              key={post.slug}
+              post={post}
+              compact
+              tone={index % 2 === 0 ? "accent" : "forest"}
+              className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
+            />
+          ))}
         </div>
       </section>
 
@@ -313,14 +347,49 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          {posts.map((post, index) => (
-            <PostCard
-              key={post.slug}
-              post={post}
-              className={`reveal ${index % 2 === 1 ? "lg:translate-y-6" : ""}`}
-            />
-          ))}
+        <div className="grid gap-5 xl:grid-cols-2">
+          <section className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
+            <p className="section-kicker">Reading Flow</p>
+            <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+              入口から読む
+            </h3>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
+              最初の理解から比較、申込前まで順に追いやすい並びです。記事タイプで迷う人は、こちらから入れば止まりにくいです。
+            </p>
+
+            <div className="mt-6 grid gap-4">
+              {guidedArchivePosts.map((post, index) => (
+                <PostCard
+                  key={post.slug}
+                  post={post}
+                  compact
+                  tone="forest"
+                  className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
+            <p className="section-kicker">Latest Updates</p>
+            <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+              更新順で見る
+            </h3>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
+              直近で手を入れた記事から見たいときはこちらです。更新日ベースで追いたい人向けに、新しい順のまま残しています。
+            </p>
+
+            <div className="mt-6 grid gap-4">
+              {latestPosts.map((post, index) => (
+                <PostCard
+                  key={post.slug}
+                  post={post}
+                  compact
+                  className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
+                />
+              ))}
+            </div>
+          </section>
         </div>
       </section>
       </div>

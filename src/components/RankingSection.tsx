@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 import { rankingContent, type RankingItem } from "@/lib/site-content";
 
 const medalColors = ["#C9960C", "#7A8E91", "#A0673A"];
@@ -125,18 +125,28 @@ function RankingCard({ item }: { item: RankingItem }) {
         ))}
       </ul>
 
-      <Link
+      <TrackedLink
         href={item.ctaHref}
         className={`affiliate-cta-button mt-7 ${
           isDark
             ? "affiliate-cta-button--light"
             : "affiliate-cta-button--accent"
         }`}
-        {...linkProps}
+        target={linkProps.target}
+        rel={linkProps.rel}
+        tracking={{
+          area: "home_ranking",
+          label: item.ctaLabel,
+          offerId: item.id,
+          offerName: item.name,
+          rank: item.rank,
+          variant: item.rank === 1 ? "primary" : "secondary",
+          destination: item.ctaHref,
+        }}
       >
         {item.ctaLabel}
         <span className="ml-2">&#x2192;</span>
-      </Link>
+      </TrackedLink>
     </div>
   );
 }
