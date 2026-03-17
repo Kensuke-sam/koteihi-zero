@@ -59,9 +59,9 @@ function CompactCard({ item }: { item: RankingItem }) {
 
 export default function ArticleCTABanner({
   relevantRanks = [1, 2],
-  kicker = "High Value Offers",
-  title = "今月の高単価案件を先に見る",
-  body = "記事を読み切る前に、成果単価が大きい案件だけ先に確認できます。",
+  kicker = "Quick Picks",
+  title = "比較しやすい候補を先に見る",
+  body = "記事を読み切る前に、条件を確認しやすい候補だけ先に確認できます。",
 }: ArticleCTABannerProps) {
   const items = relevantRanks
     .map((rank) => rankingContent.items.find((item) => item.rank === rank))

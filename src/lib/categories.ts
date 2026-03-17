@@ -60,17 +60,9 @@ export const categories: CategoryDefinition[] = [
   },
 ];
 
-const labelToSlugMap: Record<string, string> = {
-  すべて: "all",
-  クレジットカード: "credit-card",
-  固定費削減: "fixed-cost",
-  格安SIM: "sim",
-  "電力・ガス": "utilities",
-  サブスク: "subscription",
-  投資: "investment",
-  保険: "insurance",
-  節約術: "saving-tips",
-};
+const labelToSlugMap: Record<string, string> = Object.fromEntries(
+  categories.map((category) => [category.label, category.slug]),
+);
 
 const slugToLabelMap: Record<string, string> = Object.fromEntries(
   categories.map((category) => [category.slug, category.label]),

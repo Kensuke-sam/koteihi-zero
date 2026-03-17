@@ -624,25 +624,29 @@ a {
 
 /* ─── Ranking Medal ─────────────────────────────────── */
 .ranking-medal {
-    display: inline-flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.05rem;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
     width: 2.8rem;
     height: 2.8rem;
     flex-shrink: 0;
     border-radius: 999px;
     border: 2px solid currentColor;
+}
+
+.ranking-medal-number {
     font-size: 1.1rem;
     font-weight: 900;
     line-height: 1;
-    padding-top: 0.1rem;
 }
 
 .ranking-medal-suffix {
-    font-size: 0.6rem;
+    position: absolute;
+    right: 0.42rem;
+    bottom: 0.38rem;
+    font-size: 0.58rem;
     font-weight: 700;
-    margin-bottom: 0.1rem;
+    line-height: 1;
 }
 
 /* ─── PR Badges ─────────────────────────────────────── */

@@ -1,4 +1,6 @@
+import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
+import { getOfferSalesContext } from "@/lib/offers";
 import { rankingContent, type RankingItem } from "@/lib/site-content";
 
 const medalColors = ["#C9960C", "#7A8E91", "#A0673A"];
@@ -6,6 +8,7 @@ const medalColors = ["#C9960C", "#7A8E91", "#A0673A"];
 function RankingCard({ item }: { item: RankingItem }) {
   const isDark = item.rank === 1;
   const medalColor = medalColors[item.rank - 1] ?? "#A0673A";
+  const context = getOfferSalesContext(item);
   const linkProps = item.isExternal
     ? {
         target: "_blank",
@@ -34,7 +37,7 @@ function RankingCard({ item }: { item: RankingItem }) {
           className="ranking-medal"
           style={{ borderColor: medalColor, color: medalColor }}
         >
-          {item.rank}
+          <span className="ranking-medal-number">{item.rank}</span>
           <span className="ranking-medal-suffix">位</span>
         </span>
         <span
@@ -47,6 +50,15 @@ function RankingCard({ item }: { item: RankingItem }) {
           {item.tag}
         </span>
       </div>
+
+      <OfferVisual
+        offerId={item.id}
+        tag={item.tag}
+        provider={item.provider}
+        variant="card"
+        dark={isDark}
+        className="mt-5"
+      />
 
       <h3
         className={`display-face mt-5 text-2xl font-semibold leading-tight ${
@@ -79,18 +91,11 @@ function RankingCard({ item }: { item: RankingItem }) {
         }`}
       >
         <p
-          className={`text-3xl font-black tracking-tight ${
-            isDark ? "text-[var(--ink-inverse)]" : "text-[var(--ink)]"
-          }`}
-        >
-          {item.annualValue}
-        </p>
-        <p
           className={`mt-0.5 text-[0.78rem] font-bold ${
             isDark ? "text-[rgba(255,246,234,0.74)]" : "text-[var(--accent)]"
           }`}
         >
-          {item.annualValueLabel}
+          向いている人
         </p>
         <p
           className={`mt-0.5 text-[0.78rem] leading-5 ${
@@ -99,7 +104,23 @@ function RankingCard({ item }: { item: RankingItem }) {
               : "text-[var(--ink-subtle)]"
           }`}
         >
-          {item.annualValueNote}
+          {context.bestFor}
+        </p>
+        <p
+          className={`mt-3 text-[0.78rem] font-bold ${
+            isDark ? "text-[rgba(255,246,234,0.74)]" : "text-[var(--accent)]"
+          }`}
+        >
+          確認の目安
+        </p>
+        <p
+          className={`mt-0.5 text-[0.78rem] leading-5 ${
+            isDark
+              ? "text-[rgba(255,246,234,0.62)]"
+              : "text-[var(--ink-subtle)]"
+          }`}
+        >
+          {context.decisionWindow}
         </p>
       </div>
 

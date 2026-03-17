@@ -1,3 +1,4 @@
+import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import type { AffiliateOffer } from "@/lib/offers";
 
@@ -39,13 +40,19 @@ export default function PostOfferPanel({
             key={offer.id}
             className="flex flex-col rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,250,242,0.85)] px-5 py-5"
           >
+            <OfferVisual
+              offerId={offer.id}
+              tag={offer.tag}
+              provider={offer.provider}
+              variant="compact"
+              className="mb-4"
+            />
+
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.76rem] font-bold tracking-[0.04em] text-[var(--forest)]">
                 {offer.tag}
               </span>
-              <span className="text-[0.78rem] font-black text-[var(--accent)]">
-                {offer.annualValue}
-              </span>
+              <span className="pr-badge">PR</span>
             </div>
             <h3 className="mt-3 text-lg font-black leading-tight text-[var(--ink)]">
               {offer.name}

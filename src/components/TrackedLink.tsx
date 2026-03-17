@@ -6,7 +6,9 @@ import type { ReactNode } from "react";
 type TrackingPayload = {
   area:
     | "home_ranking"
+    | "home_offer_sprint"
     | "home_sticky_offer"
+    | "post_card_offer"
     | "post_sticky_offer"
     | "post_primary_cta"
     | "category_offer"

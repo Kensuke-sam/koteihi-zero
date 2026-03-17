@@ -1,4 +1,7 @@
-import { getPrimaryOfferForPost } from "@/lib/offers";
+import {
+  getOfferAnnualValueAmount,
+  getPrimaryOfferForPost,
+} from "@/lib/offers";
 
 export type Post = {
   slug: string;
@@ -629,32 +632,32 @@ const homeInternetContent = `
 </div>
 <p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
 
-<div class="my-8 p-6 rounded-[2rem] border border-[var(--ink-border)] bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)]">
+<div class="my-8 p-6 rounded-[2rem] border border-[var(--ink-border)] bg-[rgba(255,255,255,0.4)] dark:bg-[rgba(255,255,255,0.04)]">
   <div class="text-center mb-6">
-    <div class="text-sm font-bold text-[var(--ink)]">工事待ち・手間 をなくしたい？</div>
+    <div class="text-base font-extrabold tracking-[0.01em] text-[var(--ink)] sm:text-lg">工事待ち・手間 をなくしたい？</div>
   </div>
   
   <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 relative z-10">
     <div class="flex flex-col items-center">
-      <div class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 text-xs font-bold mb-3 shadow-sm border border-blue-200 dark:border-blue-800">Yes (早く使いたい)</div>
+      <div class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 text-sm font-extrabold mb-3 shadow-sm border border-blue-200 dark:border-blue-800">Yes (早く使いたい)</div>
       <div class="w-[2px] h-6 bg-blue-200 dark:bg-blue-800 mb-2"></div>
-      <div class="px-5 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-blue-200 dark:border-blue-800 text-sm font-bold shadow-sm whitespace-nowrap">
+      <div class="px-5 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-blue-300 dark:border-blue-800 text-base font-extrabold shadow-sm whitespace-nowrap text-[var(--ink)]">
         BIGLOBE WiMAX +5G
       </div>
-      <div class="text-[11px] text-[var(--ink-muted)] mt-2">コンセントに挿すだけ</div>
+      <div class="mt-2 text-xs font-semibold tracking-[0.01em] text-[var(--ink-soft)]">コンセントに挿すだけ</div>
     </div>
     
     <div class="flex flex-col items-center mt-6 md:mt-0">
-      <div class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-xs font-bold mb-3 shadow-sm border border-emerald-200 dark:border-emerald-800">No (安定性を重視・長く住む)</div>
+      <div class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 text-sm font-extrabold mb-3 shadow-sm border border-emerald-200 dark:border-emerald-800">No (安定性を重視・長く住む)</div>
       <div class="w-[2px] h-6 bg-emerald-200 dark:bg-emerald-800 mb-2"></div>
       <div class="flex gap-3">
-        <div class="px-4 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-emerald-200 dark:border-emerald-800 text-sm font-bold shadow-sm flex flex-col items-center">
+        <div class="px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-emerald-300 dark:border-emerald-800 text-base font-extrabold shadow-sm flex flex-col items-center text-[var(--ink)]">
           <span>Fon光</span>
-          <span class="text-[10px] text-[var(--ink-muted)] font-normal mt-1">首都圏など</span>
+          <span class="mt-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">首都圏など</span>
         </div>
-        <div class="px-4 py-3 rounded-2xl bg-white dark:bg-[#151515] border border-emerald-200 dark:border-emerald-800 text-sm font-bold shadow-sm flex flex-col items-center">
+        <div class="px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-emerald-300 dark:border-emerald-800 text-base font-extrabold shadow-sm flex flex-col items-center text-[var(--ink)]">
           <span>eo光</span>
-          <span class="text-[10px] text-[var(--ink-muted)] font-normal mt-1">関西圏</span>
+          <span class="mt-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">関西圏</span>
         </div>
       </div>
     </div>
@@ -1322,7 +1325,7 @@ const investmentEntryContent = `
 <p>投資で大事なのは、最初の一歩を軽くすることだ。だから最初は「どの口座を作るか」より、<strong>まず証券口座を持つ</strong>ことに意味がある。</p>
 
 <h2>最初の候補は、迷わず絞った方がいい</h2>
-<p>証券口座は選択肢が多いが、最初から10社比較しても前に進みにくい。このサイトでは、承認済み広告である <strong>DMM株</strong> を中心に、始めやすさと判断の軽さを軸に見る。</p>
+<p>証券口座は選択肢が多いが、最初から10社比較しても前に進みにくい。このページでは、<strong>DMM株</strong> を中心に、始めやすさと判断の軽さを軸に見る。</p>
 
 <h2>まとめ</h2>
 <div class="copy-box copy-box--summary">
@@ -1348,7 +1351,7 @@ const investmentComparisonContent = `
 </div>
 
 <h2>結論：固定費改善の次に証券口座を作るなら、DMM株は見やすい候補</h2>
-<p>投資初心者に必要なのは、情報量の多さより「迷わず一歩目を踏めること」だ。DMM株は、承認済み案件の中でもその判断導線を作りやすい。</p>
+<p>投資初心者に必要なのは、情報量の多さより「迷わず一歩目を踏めること」だ。DMM株は、最初の候補として判断材料を整理しやすい。</p>
 
 <div class="copy-box copy-box--forest">
   <p class="copy-eyebrow">Good Fit</p>
@@ -1361,9 +1364,9 @@ const investmentComparisonContent = `
 
 <h2>DMM株を候補に入れる理由</h2>
 <ul>
-  <li>承認済み案件なので導線を一本化しやすい</li>
-  <li>固定費改善の流れから「次の一手」として紹介しやすい</li>
-  <li>証券口座を後回しにして止まる人に対して、判断材料を絞りやすい</li>
+  <li>最初の候補として情報を整理しやすい</li>
+  <li>固定費改善のあとに始める流れと相性がいい</li>
+  <li>証券口座を後回しにして止まりがちな人でも判断しやすい</li>
 </ul>
 <p>最初の口座は、完璧な比較よりも「今の自分が動けるか」で選ぶ方が前に進みやすい。</p>
 
@@ -1445,7 +1448,467 @@ const investmentPreApplyContent = `
 </div>
 `;
 
+const subscriptionEntryContent = `
+<div class="copy-callout">
+  <p>サブスクは1件ごとの金額が小さいので放置されやすい。でも、<strong>使っていない月額課金が3つあるだけで、年間では数万円単位で消える。</strong><br>
+  固定費を減らしたいなら、スマホ代の次にサブスクを見直すのはかなり合理的です。この記事では、何から洗い出して、どういう順番で整理すると失敗しにくいかをまとめます。</p>
+</div>
+
+<h2>結論：サブスク見直しは「利用頻度」と「代替の有無」で切る</h2>
+<p>先に結論を言う。サブスクは以下の順番で判断すると速い。</p>
+<ol>
+  <li><strong>1か月以上使っていないもの</strong>を切る</li>
+  <li><strong>似た役割のサービスが重複しているもの</strong>を1つに絞る</li>
+  <li><strong>無料プランで代替できるもの</strong>を切り替える</li>
+</ol>
+<p>この順番で見れば、「何となく入ったけど使っていない月額課金」をかなり減らせる。最初から全部を我慢で切る必要はない。<strong>使っていないものから落とす</strong>だけで十分効果が出る。</p>
+
+<h2>サブスクが家計を重くする理由</h2>
+<p>サブスクの厄介なところは、1件ごとの負担感が薄いことだ。動画1,000円前後、音楽1,000円前後、クラウド保存数百円、アプリ課金数百円。どれも単体では小さい。</p>
+<p>でも、5件で月5,000円、10件で月1万円になる。年間では6万円から12万円。これは格安SIMに乗り換えたときの節約額に近い。<strong>小さい課金を束ねると、大きい固定費になる</strong>。</p>
+<ul>
+  <li>動画配信を2つ以上契約している</li>
+  <li>学生時代に入ったままの学割や無料体験が残っている</li>
+  <li>アプリ課金をApp StoreやGoogle Play経由で把握できていない</li>
+  <li>クレカ明細を見ても、何の月額課金かすぐ分からない</li>
+</ul>
+<p>この状態なら、見直し余地はかなり大きい。</p>
+
+<h2>最初に洗い出すべきサブスクはこの4つ</h2>
+<h3>1. 動画系</h3>
+<p>Netflix、U-NEXT、Hulu、Disney+、ABEMA、Amazon Prime Video など。複数入っていても、実際によく開いているのは1つか2つに偏りやすい。</p>
+
+<h3>2. 音楽系</h3>
+<p>Spotify、Apple Music、YouTube Music など。家族プランや学割の切れ目で料金が上がっていることもある。</p>
+
+<h3>3. 買い物・配送系</h3>
+<p>Amazon Prime のように便利だけど、使う月と使わない月の差が大きいもの。年払いのまま惰性で続けると見落としやすい。</p>
+
+<h3>4. アプリ・クラウド系</h3>
+<p>ストレージ、画像編集、勉強アプリ、AIツールなど。無料プランに戻せるものも多く、最初に切りやすい。</p>
+
+<h2>サブスク整理で失敗しにくい進め方</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">3 Step / 見直しの順番</p>
+  <ul class="copy-feature-list">
+    <li><strong>明細を1か月分だけ見る</strong>。カード明細、App Store、Google Play、携帯料金のまとめ払いを確認する</li>
+    <li><strong>週1回も使わないものに印をつける</strong>。切る候補を感覚ではなく頻度で決める</li>
+    <li><strong>今月中に解約予約する</strong>。次回更新日を過ぎる前に止める</li>
+  </ul>
+</div>
+<p>重要なのは、気合いで全部をやめないこと。必要なものは残していい。固定費改善は我慢大会ではなく、<strong>使っていない支出を止める作業</strong>だ。</p>
+
+<h2>残すべきサブスクもある</h2>
+<p>毎日使う音楽配信や、仕事・学習で使うクラウドツールまで全部切る必要はない。むしろ毎日の満足度や作業効率に直結するなら残した方がいい。</p>
+<p>判断基準はシンプルで、<strong>月額料金以上の利用価値があるか</strong>。たとえば毎日通学中に音楽を聴くなら、月1,000円は十分に回収しやすい。逆に、月1回しか見ない動画サービスは重い。</p>
+
+<h2>まとめ</h2>
+<p>サブスク見直しは、固定費改善の中でもすぐ着手しやすい。やることは次の3つだけだ。</p>
+<ol>
+  <li>カード明細とアプリ課金を1か月分洗い出す</li>
+  <li>利用頻度が低いものと重複課金を切る</li>
+  <li>残すものは「なぜ残すか」を決めて惰性を止める</li>
+</ol>
+<p>次は、どのサブスクを残してどれを切るかを、用途別に整理していく。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">月額課金は全部切ればいいわけじゃない。残すべきものと削るべきものを分ける。</p>
+  <a href="/posts/subscription-keep-or-cut-guide" class="copy-link-button">残すサブスクと切るサブスクを見る</a>
+</div>
+`;
+
+const subscriptionComparisonContent = `
+<p><strong>「サブスク多いのは分かってる。でも何を残せばいいか分からない」</strong></p>
+<p>その状態なら、金額より先に<strong>役割が重複しているか</strong>で切るのが早い。この記事では、動画・音楽・買い物・ツール系に分けて、残すべき課金と切るべき課金の判断軸を整理する。</p>
+
+<h2>結論：重複しているジャンルから1つに絞る</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>ジャンル</th>
+        <th>残しやすい条件</th>
+        <th>切りやすい条件</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>動画</strong></td>
+        <td>毎週見ている作品や独占配信がある</td>
+        <td>見たい作品がないまま惰性で継続</td>
+      </tr>
+      <tr>
+        <td><strong>音楽</strong></td>
+        <td>毎日通学・通勤で使う</td>
+        <td>無料版や動画アプリで足りている</td>
+      </tr>
+      <tr>
+        <td><strong>買い物</strong></td>
+        <td>配送特典や会員特典を毎月使う</td>
+        <td>年に数回しか恩恵を受けない</td>
+      </tr>
+      <tr>
+        <td><strong>ツール</strong></td>
+        <td>仕事・学習で毎週使う</td>
+        <td>無料プランに戻しても困らない</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>同じジャンルに2つ以上入っているなら、まずそこが削減ポイントになる。<strong>全部必要なのではなく、比較をサボっているだけ</strong>というケースが多い。</p>
+
+<h2>動画サブスクは「今月見る作品があるか」で決める</h2>
+<p>動画配信は一番重複しやすい。Netflix と Disney+、Prime Video と U-NEXT のように複数契約していても、毎週開くのはだいたい1つに偏る。</p>
+<ul>
+  <li>独占配信の作品を追っているなら残す</li>
+  <li>「いつでも見られるから」で残しているなら切る</li>
+  <li>見たい作品が出た月だけ再加入するのは普通にアリ</li>
+</ul>
+<p>動画系は入り直しやすいので、迷ったら一度切って困るかを見るのが早い。</p>
+
+<h2>音楽サブスクは頻度が高いなら残しやすい</h2>
+<p>音楽配信は、通学・通勤・作業中に毎日使うなら残す価値が高い。月1,000円前後でも、毎日1時間以上使うなら満足度は高い。</p>
+<p>逆に、YouTube で十分、ラジオ感覚でしか使っていない、という状態なら無料版でも足りる可能性がある。音楽系は1つで十分なので、<strong>複数契約はほぼ不要</strong>だ。</p>
+
+<h2>買い物系は「特典を回収できているか」で見る</h2>
+<p>Amazon Prime のような買い物系は、配送特典だけでなく動画、音楽、セール参加権などがセットになっている。そのため「何となく得している気がする」状態になりやすい。</p>
+<p>でも見るべきなのは、毎月どれだけ恩恵を受けているかだ。</p>
+<ul>
+  <li>月に何回注文しているか</li>
+  <li>お急ぎ便や配送料無料を使っているか</li>
+  <li>付帯サービスを実際に開いているか</li>
+</ul>
+<p>ここが弱いなら、見直し候補になる。</p>
+
+<h2>ツール系は無料プランに戻して困るかで判定する</h2>
+<p>AIツール、画像編集、クラウド保存、勉強アプリは、無料プランに戻せるものが多い。学生や若手社会人ほど、キャンペーン期間や勢いで入ったまま残っているケースがある。</p>
+<p>一度無料プランに戻して困らないなら、有料を維持する理由は薄い。逆に、仕事で毎週使うなら必要経費として残すべきだ。</p>
+
+<h2>残すサブスクを減らしすぎない方がいい理由</h2>
+<p>固定費改善は、満足度をゼロにすることではない。毎日使うものまで切ってストレスが増えるなら、その見直しは失敗だ。重要なのは、<strong>惰性を消して、残すものを意識的に選ぶこと</strong>。</p>
+<p>つまり「全部切る」ではなく「理由なく払っているものだけ止める」が正解になる。</p>
+
+<h2>まとめ</h2>
+<p>サブスク整理は、ジャンルごとの重複から見ると判断しやすい。</p>
+<ol>
+  <li>動画は今月見る作品があるか</li>
+  <li>音楽は毎日使うか</li>
+  <li>買い物系は特典を回収できているか</li>
+  <li>ツール系は無料プランで足りるか</li>
+</ol>
+<p>次は、実際に解約する前に損しやすいポイントを確認する。更新日や年払い、データ消失の見落としだけ先に潰しておく。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">解約で損しないために、更新日と残データだけは先に確認しておく。</p>
+  <a href="/posts/subscription-cancel-check-before" class="copy-link-button">サブスク解約前チェックを見る</a>
+</div>
+`;
+
+const subscriptionPreApplyContent = `
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Before Cancel</p>
+  <p>サブスクは勢いで解約すると、<strong>年払いの残期間、ダウンロード済みデータ、学割の再加入条件</strong>で後悔しやすい。切る判断は正しいとしても、止め方を雑にすると損する。</p>
+</div>
+
+<h2>結論：解約前に見るべきは「更新日・年払い・保存データ」の3つだけ</h2>
+<p>サブスク解約前の確認事項は多そうに見えるが、実際は次の3つで足りる。</p>
+<ol>
+  <li><strong>次回更新日がいつか</strong></li>
+  <li><strong>月払いか年払いか</strong></li>
+  <li><strong>解約したら消えるデータがあるか</strong></li>
+</ol>
+<p>ここを押さえれば、解約の失敗はほぼ防げる。</p>
+
+<h2>1. 更新日を見ないまま解約しない</h2>
+<p>一番よくある失敗がこれだ。App Store や Google Play 経由の課金、Web から契約した課金では、更新日の表示場所が違う。どこで契約したか分からないまま解約しようとして迷う人も多い。</p>
+<ul>
+  <li>iPhone なら Apple ID のサブスクリプション管理</li>
+  <li>Android なら Google Play の定期購入</li>
+  <li>Web 契約なら各サービスのアカウント設定</li>
+</ul>
+<p>先に更新日を確認して、「今止めても今月末まで使えるのか」「即時停止なのか」を見ておく。ここを間違えると、使える期間を自分で捨てることになる。</p>
+
+<h2>2. 年払いは返金条件を必ず確認する</h2>
+<p>サブスクの中には、月払いより割安な代わりに年払いへ誘導しているものが多い。問題は、途中解約で返金されないケースが普通にあることだ。</p>
+<p>年払いのサービスを切るなら、次のどちらかで判断する。</p>
+<ul>
+  <li>更新直前ならそのまま停止予約する</li>
+  <li>まだ期間が長く残っているなら、返金条件を先に読む</li>
+</ul>
+<p>勢いで解約しても返金ゼロなら意味がない。<strong>止めるタイミングまで含めて最適化する</strong>のが正解だ。</p>
+
+<h2>3. クラウド保存や学習履歴の消失に注意する</h2>
+<p>動画や音楽系は切っても再加入しやすいが、ツール系は違う。クラウド容量オーバー、編集データの閲覧制限、学習履歴の消失などが起きることがある。</p>
+<p>特に確認したいのは以下。</p>
+<ul>
+  <li>無料プランに戻したあともデータ閲覧ができるか</li>
+  <li>ダウンロード済みファイルや保存データが消えないか</li>
+  <li>学割や初回特典が再加入時に使えなくならないか</li>
+</ul>
+<p>必要なら、解約前に書き出しやバックアップを取っておく。</p>
+
+<h2>解約候補を一気に止める手順</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Checklist</p>
+  <ul class="copy-feature-list">
+    <li>カード明細、App Store、Google Play を並べて一覧化する</li>
+    <li>今月使っていないものを先に停止予約する</li>
+    <li>年払いとデータ保存が絡むものは個別に確認する</li>
+    <li>解約後はクレカ明細で翌月請求が消えたかまで見る</li>
+  </ul>
+</div>
+<p>最後の「請求が消えたか確認する」までやると、止め漏れを防げる。申し込みより解約の方が地味にミスしやすいので、ここは雑にしない方がいい。</p>
+
+<h2>浮いた固定費は支払い導線まで整える</h2>
+<p>サブスクを減らせたら、それで終わりではない。残した月額課金をどこから払うかまで整えると、明細管理がかなり楽になる。固定費を1枚のクレカにまとめると、毎月の見直しが一気にしやすくなる。</p>
+
+<h2>まとめ</h2>
+<p>サブスク解約前に確認すべきことは、実質3つだけだ。</p>
+<ol>
+  <li>更新日</li>
+  <li>年払いの返金条件</li>
+  <li>データや特典の残り方</li>
+</ol>
+<p>この3つを見てから止めれば、損せず固定費を軽くしやすい。次は、残した固定費をどのクレジットカードでまとめるかを決める段階に入る。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">残す固定費が決まったら、支払い先を1枚にまとめて管理しやすくする。</p>
+  <a href="/posts/credit-card-start-guide" class="copy-link-button">固定費用クレカの選び方を見る</a>
+</div>
+`;
+
+const eoHikariFitGuideContent = `
+<p><strong>「eo光ってよく見るけど、自分に向いてるのか分からない」</strong></p>
+<p>そういう人向けに先に結論を言う。<strong>eo光は、関西圏に住んでいて、短期ではなく1年以上は同じ部屋に住む前提の人向け</strong>だ。逆に、すぐ引っ越す人や工事なしで済ませたい人には向かない。</p>
+
+<h2>結論：eo光は「関西で長く住む人」の本命</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>関西エリア在住</strong>で提供対象に入っている</li>
+    <li><strong>1年以上は同じ部屋に住む予定</strong>で、工事の手間を許容できる</li>
+    <li><strong>自宅Wi-Fiを毎日使う</strong>。オンライン授業、在宅作業、動画視聴が多い</li>
+  </ul>
+</div>
+<p>この条件に当てはまるなら、工事不要回線より eo光 の方が長期では安定しやすい。通信費は月額だけでなく、<strong>回線の不安定さでストレスが増えるか</strong>まで含めて見るべきだ。</p>
+
+<h2>eo光が向いていない人</h2>
+<p>逆に、次の条件なら eo光 を急いで選ぶ必要はない。</p>
+<ul>
+  <li>半年から1年以内に引っ越す可能性が高い</li>
+  <li>賃貸の都合で工事が面倒、あるいは難しい</li>
+  <li>自宅回線は最低限でよく、まず早く使い始めたい</li>
+</ul>
+<p>こういう人は BIGLOBE WiMAX +5G のような工事不要回線の方が合いやすい。つまり eo光 は「誰にでも最強」ではなく、<strong>住む期間とエリアがハマる人に強い回線</strong>だ。</p>
+
+<h2>固定費の観点で eo光 を選ぶメリット</h2>
+<p>固定費の見直しで重要なのは、ただ一番安いものを探すことではない。毎月の通信費を、<strong>再契約や再設定の手間が少ない状態に固定する</strong>ことだ。</p>
+<p>eo光 を選ぶメリットはここにある。</p>
+<ul>
+  <li>長く住む前提なら、毎回モバイル回線を比較し直す必要が減る</li>
+  <li>自宅の通信環境を安定させやすい</li>
+  <li>提供エリアと住む期間が合う人なら、候補としてかなり考えやすい</li>
+</ul>
+<p>読者目線でも「引っ越し後にまた悩む回数が減る」のはかなり大きい。</p>
+
+<h2>申込前に見るべきポイント</h2>
+<p>eo光 を候補に入れるなら、見るべきことは多くない。</p>
+<ol>
+  <li>提供エリアに入っているか</li>
+  <li>住む期間が1年以上になりそうか</li>
+  <li>工事ありでも問題ないか</li>
+</ol>
+<p>ここを確認して問題がなければ、比較で止まる理由はあまりない。逆にこの3つが曖昧なら、先に工事不要回線へ寄せた方がいい。</p>
+
+<h2>まとめ</h2>
+<p>eo光 は、関西圏で長く住む人に向く本命回線だ。工事の手間はあるが、その分、長期では自宅ネットを安定させやすい。</p>
+<p>まだ迷うなら、最後に切り替え前の確認事項だけ潰してから申し込めばいい。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">回線を決める前に、今の契約と住む期間だけは先に確認しておく。</p>
+  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の切り替え前チェックを見る</a>
+</div>
+`;
+
+const gasWindowFitGuideContent = `
+<p><strong>「電気とガス、個別に比較するのが面倒」</strong></p>
+<p>そう感じる人には、ガス屋の窓口がかなり相性いい。結論から言うと、<strong>ガス屋の窓口は『自分で1社ずつ調べるのが重い人』向け</strong>の導線だ。電気とガスをまとめて見直したい人ほど使いやすい。</p>
+
+<h2>結論：迷っているなら、まず比較窓口を1つ持つ方が早い</h2>
+<p>電気・ガスの切り替えで止まりやすいのは、「結局どこから見ればいいか分からない」ことだ。ガス屋の窓口は、その迷いを減らすための受け皿になる。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>電気とガスをまとめて見直したい人</strong></li>
+    <li><strong>個別比較に時間をかけたくない人</strong></li>
+    <li><strong>今の契約が高い気はするけど、どこが安いか分からない人</strong></li>
+  </ul>
+</div>
+<p>このタイプなら、最初から1社に決め打ちするより、窓口型の方が前に進みやすい。</p>
+
+<h2>ガス屋の窓口が刺さる理由</h2>
+<p>電力会社やガス会社を個別に見始めると、料金表、エリア条件、セット割、切替手順で一気に面倒になる。若手社会人や一人暮らしだと、ここで止まる人が多い。</p>
+<p>ガス屋の窓口の良さは、<strong>比較の入り口を1本にできること</strong>だ。細かいスペックを全部読む前に、まず候補を絞る段階に進みやすい。</p>
+
+<h2>逆に向いていない人</h2>
+<p>すでにドコモでんきやアルカナエナジーのように候補が固まっている人は、わざわざ窓口を挟まなくてもいい。自分で比較して、そのまま申し込みまで進める方が早いケースもある。</p>
+<ul>
+  <li>すでに申込先がほぼ決まっている</li>
+  <li>電気だけ、ガスだけなど見直し範囲が限定的</li>
+  <li>キャンペーン条件まで自分で細かく比較したい</li>
+</ul>
+<p>つまり、ガス屋の窓口は「自分で全部決め切れる人」向けではなく、<strong>判断コストを下げたい人向け</strong>だ。</p>
+
+<h2>固定費改善としてはかなり優秀</h2>
+<p>光熱費は通信費より優先順位が下がりやすいが、金額インパクトは大きい。しかも切り替えたあとに放置できるので、固定費改善との相性がいい。</p>
+<p>その中でもガス屋の窓口は、比較の面倒さで止まりやすい人でも前に進めやすい。電気とガスをまとめて見直したいときに相性がいい。</p>
+
+<h2>申し込む前に確認すること</h2>
+<ol>
+  <li>今の契約会社と検針票を手元に置く</li>
+  <li>住んでいるエリア条件を確認する</li>
+  <li>電気だけか、ガスもまとめるかを決める</li>
+</ol>
+<p>これだけ揃えば、比較の入口としては十分だ。完璧に調べ切ってから動く必要はない。</p>
+
+<h2>まとめ</h2>
+<p>ガス屋の窓口は、電気・ガスをまとめて見直したいけど、個別比較で止まりたくない人向けの導線だ。まず比較の入り口を1本にするだけで、光熱費の見直しはかなり進めやすくなる。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">窓口を開く前に、今の契約とエリア条件だけは先に確認しておく。</p>
+  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの切り替え前チェックを見る</a>
+</div>
+`;
+
+const eposCardFitGuideContent = `
+<p><strong>「エポスカードって有名だけど、固定費用の1枚目として本当にあり？」</strong></p>
+<p>結論から言うと、<strong>エポスカードは『年会費無料で、持ちすぎずに固定費をまとめたい人』に向く</strong>。特に大学生や若手社会人の1枚目としてはかなり扱いやすい。</p>
+
+<h2>結論：派手な還元率より、持ちやすさを優先するならエポス</h2>
+<p>固定費用カードで大事なのは、毎月の支払いを無理なく1枚に寄せられることだ。エポスカードは、年会費無料で維持コストがなく、最初の1枚として説明しやすい。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>固定費用の1枚目をシンプルに持ちたい人</strong></li>
+    <li><strong>年会費を絶対に払いたくない人</strong></li>
+    <li><strong>大学生や若手社会人で、まず1枚運用を始めたい人</strong></li>
+  </ul>
+</div>
+
+<h2>エポスカードの強み</h2>
+<p>エポスカードの良さは、「全部入りで最強」ではなく、<strong>維持しやすくて始めやすい</strong>ことにある。</p>
+<ul>
+  <li>年会費無料なので放置コストがない</li>
+  <li>固定費の支払い先として説明しやすい</li>
+  <li>大学生向け記事や新生活導線と相性がいい</li>
+  <li>優待や保険面を含めて持つ理由を作りやすい</li>
+</ul>
+<p>還元率だけを追うと他候補もあるが、「最初の1枚として続けやすいか」で見るとかなり強い。</p>
+
+<h2>向いていない人もいる</h2>
+<p>コンビニや飲食店のタッチ決済でポイントを最大化したい人は、三井住友カード（NL）の方が相性がいい。つまりエポスカードは、<strong>還元率を尖らせるカードというより、固定費の土台を作るカード</strong>だ。</p>
+<p>派手なポイント獲得より、まずは支払いを1枚にまとめて管理したい人に向く。</p>
+
+<h2>固定費をまとめると何が変わるか</h2>
+<p>スマホ代、サブスク、光熱費などをエポスカードに寄せると、明細がまとまって「何にいくら払っているか」が見えやすくなる。固定費改善はここが本体で、ポイントはその副産物だ。</p>
+<p>つまり、エポスカードの価値は「高還元カード」より、<strong>固定費を整理する管理カード</strong>として見る方がブレない。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>年会費無料のカードで十分か</li>
+  <li>固定費を1枚に寄せる前提で使うか</li>
+  <li>入会後にリボ設定などを必ず確認するか</li>
+</ol>
+<p>この3つが問題なければ、固定費用の1枚目としてかなり選びやすい。</p>
+
+<h2>まとめ</h2>
+<p>エポスカードは、年会費無料で固定費を1枚にまとめたい人向けの実務的なカードだ。尖った還元率ではなく、持ちやすさと管理のしやすさで選ぶなら十分有力候補になる。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">申し込む前に、年会費と支払い設定だけは先に確認しておく。</p>
+  <a href="/posts/credit-card-check-before-apply" class="copy-link-button">クレカ申込前チェックを見る</a>
+</div>
+`;
+
 export const posts: Post[] = [
+  {
+    slug: "eo-hikari-fit-guide",
+    title:
+      "eo光はどんな人向け？関西で長く住む人が自宅ネットを固定する判断軸",
+    date: "2026-03-18",
+    category: "固定費削減",
+    excerpt:
+      "eo光が万人向けかではなく、関西圏で長く住む人の本命候補になるかを整理。工事あり回線と工事なし回線の使い分けもまとめた。",
+    content: eoHikariFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "gas-window-fit-guide",
+    title:
+      "ガス屋の窓口はどんな人向け？電気・ガスをまとめて見直したい人の判断軸",
+    date: "2026-03-18",
+    category: "電力・ガス",
+    excerpt:
+      "ガス屋の窓口は、自分で1社ずつ比較するのが重い人に向く導線。電気とガスをまとめて見直したい人向けに、使いどころを整理。",
+    content: gasWindowFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "epos-card-fit-guide",
+    title:
+      "エポスカードは固定費用の1枚目に向いてる？年会費無料でまとめる判断軸",
+    date: "2026-03-18",
+    category: "クレジットカード",
+    excerpt:
+      "エポスカードが最強かではなく、固定費用の1枚目として持ちやすいかを整理。大学生や若手社会人が管理しやすいカードかをまとめた。",
+    content: eposCardFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "クレジットカード",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "subscription-reset-start-guide",
+    title:
+      "サブスク見直しは何から始める？使っていない月額課金を洗い出す順番を整理",
+    date: "2026-03-18",
+    category: "サブスク",
+    excerpt:
+      "サブスクは1件ごとの金額が小さいからこそ放置されやすい。動画、音楽、買い物、ツール系の月額課金を、どの順番で見直せばいいかを整理。",
+    content: subscriptionEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "サブスク",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "subscription-keep-or-cut-guide",
+    title:
+      "残すサブスクと切るサブスクの判断軸。動画・音楽・買い物系の月額課金を整理",
+    date: "2026-03-18",
+    category: "サブスク",
+    excerpt:
+      "全部のサブスクを切ればいいわけではない。動画、音楽、買い物、ツール系に分けて、残すべき課金と削るべき課金の判断軸をまとめた。",
+    content: subscriptionComparisonContent,
+    articleType: "比較記事",
+    moneyTopic: "サブスク",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "subscription-cancel-check-before",
+    title:
+      "サブスク解約前に確認すること。更新日・年払い・保存データの見落としを防ぐ",
+    date: "2026-03-18",
+    category: "サブスク",
+    excerpt:
+      "サブスクは勢いで解約すると、年払いの残期間や保存データで損しやすい。更新日、返金条件、データの残り方の3点だけ確認すれば失敗しにくい。",
+    content: subscriptionPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "サブスク",
+    refreshCycleDays: 30,
+  },
   {
     slug: "koteihi-go-invest-start-guide",
     title:
@@ -1739,6 +2202,11 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     external: true,
     affiliate: true,
   },
+  サブスク: {
+    label: "固定費用クレカの選び方を見る",
+    href: "/posts/credit-card-start-guide",
+    description: "残した月額課金を1枚にまとめて、明細管理とポイント回収を同時に進める。",
+  },
 };
 
 export function getPriorityEntryPosts(limit = 4): Post[] {
@@ -1775,6 +2243,29 @@ export function sortPostsForReadingFlow(postsToSort: Post[]): Post[] {
 
     if (topicDiff !== 0) {
       return topicDiff;
+    }
+
+    return b.date.localeCompare(a.date);
+  });
+}
+
+export function sortPostsForRevenueFlow(postsToSort: Post[]): Post[] {
+  return [...postsToSort].sort((a, b) => {
+    const offerA = getPrimaryOfferForPost(a);
+    const offerB = getPrimaryOfferForPost(b);
+    const stageScoreA =
+      a.articleType === "申込前記事" ? 120 : a.articleType === "比較記事" ? 80 : 30;
+    const stageScoreB =
+      b.articleType === "申込前記事" ? 120 : b.articleType === "比較記事" ? 80 : 30;
+    const scoreA =
+      stageScoreA +
+      getOfferAnnualValueAmount(offerA?.annualValue ?? "0円") / 1000;
+    const scoreB =
+      stageScoreB +
+      getOfferAnnualValueAmount(offerB?.annualValue ?? "0円") / 1000;
+
+    if (scoreA !== scoreB) {
+      return scoreB - scoreA;
     }
 
     return b.date.localeCompare(a.date);

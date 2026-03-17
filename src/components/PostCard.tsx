@@ -1,4 +1,10 @@
 import Link from "next/link";
+import EditorialVisual from "@/components/EditorialVisual";
+import TrackedLink from "@/components/TrackedLink";
+import {
+  getOfferSalesContext,
+  getPrimaryOfferForPost,
+} from "@/lib/offers";
 import type { Post } from "@/lib/posts";
 import { formatDate, getReadingTime } from "@/lib/site-content";
 
@@ -27,6 +33,10 @@ export default function PostCard({
 }: PostCardProps) {
   const readingTime = getReadingTime(post.content);
   const dotColor = categoryDotColor[post.category] ?? "bg-[var(--ink-subtle)]";
+  const primaryOffer = getPrimaryOfferForPost(post);
+  const offerContext = primaryOffer
+    ? getOfferSalesContext(primaryOffer)
+    : undefined;
   const actionLabel =
     post.articleType === "入口記事"
       ? "ここから始める"
@@ -53,7 +63,14 @@ export default function PostCard({
     tone === "forest" ? "text-[var(--forest)]" : "text-[var(--accent)]";
 
   return (
-    <Link href={`/posts/${post.slug}`} className={rootClassName}>
+    <article className={rootClassName}>
+      <EditorialVisual
+        category={post.category}
+        articleType={post.articleType}
+        variant="card"
+        className="mb-5"
+      />
+
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -96,7 +113,12 @@ export default function PostCard({
             : "mt-5 text-2xl font-black leading-tight text-[var(--ink)]"
         }
       >
-        {post.title}
+        <Link
+          href={`/posts/${post.slug}`}
+          className="transition hover:text-[var(--accent)]"
+        >
+          {post.title}
+        </Link>
       </h3>
 
       <p
@@ -109,12 +131,59 @@ export default function PostCard({
         {post.excerpt}
       </p>
 
-      <div
-        className={`mt-5 inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}
-      >
-        {actionLabel}
-        <span className="transition group-hover:translate-x-1">→</span>
-      </div>
-    </Link>
+      {primaryOffer && offerContext ? (
+        <div className="mt-5 rounded-[1.25rem] border border-[rgba(165,75,42,0.14)] bg-[rgba(165,75,42,0.05)] px-4 py-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="pr-badge">PR</span>
+            <span className="text-[0.72rem] font-black uppercase tracking-[0.14em] text-[var(--accent)]">
+              {primaryOffer.provider}
+            </span>
+          </div>
+          <p className="mt-3 text-sm font-bold leading-6 text-[var(--ink)]">
+            {offerContext.bestFor}
+          </p>
+          <p className="mt-2 text-xs leading-6 text-[var(--ink-subtle)]">
+            {offerContext.decisionWindow}
+          </p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <TrackedLink
+              href={primaryOffer.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              className="affiliate-cta-button affiliate-cta-button--accent w-full justify-center text-sm"
+              tracking={{
+                area: "post_card_offer",
+                label: primaryOffer.ctaLabel,
+                offerId: primaryOffer.id,
+                offerName: primaryOffer.name,
+                postSlug: post.slug,
+                articleType: post.articleType,
+                categoryLabel: post.category,
+                variant: "primary",
+                destination: primaryOffer.ctaHref,
+              }}
+            >
+              公式で条件確認
+              <span className="ml-2">&#x2192;</span>
+            </TrackedLink>
+            <Link
+              href={`/posts/${post.slug}`}
+              className="secondary-button w-full justify-center text-sm"
+            >
+              {actionLabel}
+              <span className="ml-2 transition group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <Link
+          href={`/posts/${post.slug}`}
+          className={`mt-5 inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}
+        >
+          {actionLabel}
+          <span className="transition group-hover:translate-x-1">→</span>
+        </Link>
+      )}
+    </article>
   );
 }

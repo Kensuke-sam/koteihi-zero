@@ -5,7 +5,10 @@ import {
   getTopicJourney,
   type Post,
 } from "@/lib/posts";
-import { getPrimaryOfferForPost } from "@/lib/offers";
+import {
+  getOfferSalesContext,
+  getPrimaryOfferForPost,
+} from "@/lib/offers";
 
 type TopicJourneyPanelProps = {
   post: Post;
@@ -18,6 +21,9 @@ export default function TopicJourneyPanel({
 }: TopicJourneyPanelProps) {
   const journeyPosts = getTopicJourney(post);
   const primaryOffer = getPrimaryOfferForPost(post);
+  const offerContext = primaryOffer
+    ? getOfferSalesContext(primaryOffer)
+    : undefined;
   const panelClassName = [
     "paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8",
     className,
@@ -102,6 +108,16 @@ export default function TopicJourneyPanel({
               <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">
                 {primaryOffer.keyBenefit}
               </p>
+              {offerContext ? (
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-subtle)]">
+                  <span className="rounded-full border border-[rgba(165,75,42,0.16)] px-2.5 py-1">
+                    {offerContext.bestFor}
+                  </span>
+                  <span className="rounded-full border border-[rgba(39,70,58,0.16)] px-2.5 py-1">
+                    {offerContext.decisionWindow}
+                  </span>
+                </div>
+              ) : null}
             </div>
             <TrackedLink
               href={primaryOffer.ctaHref}

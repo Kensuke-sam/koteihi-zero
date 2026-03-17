@@ -61,15 +61,10 @@ export const homePageContent = {
     title: "テーマごとの入口を用意する。",
     body: "カテゴリ単位の受け皿を作って、検索流入を記事単体で終わらせず、比較記事や申込前記事まで送る。",
   },
-  policy: {
-    kicker: "Operating Model",
-    title: "記事は、入口・比較・申込前で積む。",
-    body: "通信費や光熱費の悩みを拾う入口記事を先に作り、比較記事で候補を絞り、申込前記事で行動を後押しする。単発投稿ではなく、記事群として積む方針です。",
-  },
   offerBanner: {
-    kicker: "High Value Offers",
-    title: "今月の高単価案件を先に確認する。",
-    body: "回遊前に、単価が大きくて温度感も合いやすい案件だけを絞って置いています。迷うならここから条件を見た方が早いです。",
+    kicker: "Quick Picks",
+    title: "今月の注目候補を先に確認する。",
+    body: "回遊前に、条件を確認しやすく温度感も合いやすい候補だけを絞って置いています。迷うならここから見た方が早いです。",
   },
   related: {
     kicker: "Related Notes",
@@ -110,9 +105,9 @@ export const rankingContent: {
   body: string;
   items: RankingItem[];
 } = {
-  kicker: "Offer Ranking",
-  title: "高単価おすすめ案件 TOP 3",
-  body: "成果単価と成約のしやすさで選んだ、今月の推し案件です。1件の成約で大きく動きます。",
+  kicker: "Quick Ranking",
+  title: "まず確認したいおすすめ候補 TOP 3",
+  body: "条件を見比べやすく、固定費の見直しと相性がいい候補を先にまとめています。",
   items: getHomeRankingOffers(),
 };
 
