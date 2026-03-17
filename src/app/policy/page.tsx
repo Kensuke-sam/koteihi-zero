@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import KeyPointPanel from "@/components/KeyPointPanel";
+import { BASE_URL } from "@/lib/constants";
 import { editorialPolicy, getPolicySnapshot } from "@/lib/editorial-policy";
-
-const BASE_URL = "https://koteihi-zero.com";
 
 export const metadata: Metadata = {
   title: "記事の運用方針",

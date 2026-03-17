@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
+import { SITE_NAME } from "@/lib/constants";
 import { getHomeRankingOffers } from "@/lib/offers";
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
               href="/"
               className="display-face mt-3 inline-block text-lg font-semibold text-[var(--ink)] transition hover:text-[var(--accent)]"
             >
-              固定費ゼロ研究所
+              {SITE_NAME}
             </Link>
             <p className="mt-3 text-sm leading-7 text-[var(--ink-muted)]">
               節約を気合いで続けるより、毎月の支払い導線を先に整える。そのための実践メモをまとめています。
@@ -57,9 +58,6 @@ export default function Footer() {
                   {offer.rank}位
                 </span>
                 {offer.provider}
-                <span className="text-[0.78rem] text-[var(--ink-subtle)]">
-                  ({offer.annualValue})
-                </span>
               </TrackedLink>
             ))}
             <span className="pr-disclosure">PR</span>
@@ -99,7 +97,7 @@ export default function Footer() {
               </Link>
             </nav>
             <p className="text-xs text-[var(--ink-subtle)]">
-              © 2026 固定費ゼロ研究所
+              © 2026 {SITE_NAME}
             </p>
           </div>
         </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
-const BASE_URL = "https://koteihi-zero.com";
+import { BASE_URL } from "@/lib/constants";
 const PAGE_TITLE = "プライバシーポリシー";
 const PAGE_DESCRIPTION =
   "固定費ゼロ研究所のプライバシーポリシーおよび広告掲載に関するポリシーです。";

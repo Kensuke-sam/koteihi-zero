@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EditorialVisual from "@/components/EditorialVisual";
 import { categories, getCategoryPath } from "@/lib/categories";
+import { BASE_URL, SITE_NAME } from "@/lib/constants";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import ArticleCTABanner from "@/components/ArticleCTABanner";
 import HomeStickyOfferCTA from "@/components/HomeStickyOfferCTA";
+import HomeOfferSprintSection from "@/components/HomeOfferSprintSection";
 import PostCard from "@/components/PostCard";
 import RankingSection from "@/components/RankingSection";
+import SavingsSimulatorSection from "@/components/SavingsSimulator";
 import {
   editorialPolicy,
   getPolicySnapshot,
@@ -14,6 +18,7 @@ import {
   getFeaturedPost,
   getPriorityEntryPosts,
   posts,
+  sortPostsForRevenueFlow,
   sortPostsForReadingFlow,
 } from "@/lib/posts";
 import {
@@ -32,6 +37,7 @@ export const metadata: Metadata = {
 export default function Home() {
   const featuredPost = getFeaturedPost();
   const quickStartPosts = getPriorityEntryPosts();
+  const revenuePriorityPosts = sortPostsForRevenueFlow(posts).slice(0, 4);
   const guidedArchivePosts = sortPostsForReadingFlow(posts).slice(0, 6);
   const latestPosts = posts.slice(0, 6);
   const overview = getOverview(posts);
@@ -52,8 +58,8 @@ export default function Home() {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "固定費ゼロ研究所",
-      url: "https://koteihi-zero.com",
+      name: SITE_NAME,
+      url: BASE_URL,
       description:
         "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。",
       inLanguage: "ja-JP",
@@ -67,7 +73,7 @@ export default function Home() {
         position: index + 1,
         name: item.name,
         url: item.ctaHref.startsWith("/")
-          ? `https://koteihi-zero.com${item.ctaHref}`
+          ? `${BASE_URL}${item.ctaHref}`
           : item.ctaHref,
       })),
     },
@@ -95,21 +101,36 @@ export default function Home() {
                 </span>
               ))}
             </h1>
+
+            <EditorialVisual
+              category={featuredPost?.category ?? "固定費削減"}
+              articleType={featuredPost?.articleType}
+              variant="card"
+              className="mt-6 sm:hidden"
+            />
+
             <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--ink-muted)] sm:text-[1.05rem]">
               {homePageContent.hero.body}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#ranking" className="action-button">
-                高単価案件を見る
+              <Link href="#money-route" className="action-button">
+                最短で条件確認する
               </Link>
-              <Link href="#quick-start" className="secondary-button">
-                最初に読む記事を見る
+              <Link href="#ranking" className="secondary-button">
+                おすすめ候補を見る
               </Link>
             </div>
           </div>
 
           <div className="grid gap-4">
+            <EditorialVisual
+              category={featuredPost?.category ?? "固定費削減"}
+              articleType={featuredPost?.articleType}
+              variant="hero"
+              className="hidden sm:block reveal reveal-delay"
+            />
+
             <div className="ink-panel reveal reveal-delay rounded-[1.75rem] p-6 sm:p-7">
               <p className="ink-kicker">{homePageContent.focus.kicker}</p>
               <p className="display-face mt-4 text-2xl leading-snug text-[var(--ink-inverse)]">
@@ -151,6 +172,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeOfferSprintSection />
+
       <section id="quick-start" className="space-y-5 scroll-mt-28">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -177,7 +200,35 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">Smart Route</p>
+            <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+              比較と確認がしやすい記事から使う。
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+            申込前記事と比較記事を優先し、条件確認まで距離が短い記事を前に出しています。迷いを減らしたいときの近道です。
+          </p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {revenuePriorityPosts.map((post, index) => (
+            <PostCard
+              key={post.slug}
+              post={post}
+              compact
+              tone={index % 2 === 0 ? "forest" : "accent"}
+              className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
+            />
+          ))}
+        </div>
+      </section>
+
       <RankingSection />
+
+      <SavingsSimulatorSection />
 
       <section className="grid gap-4 md:grid-cols-3">
         {homePageContent.principles.map((item, index) => (
@@ -222,6 +273,13 @@ export default function Home() {
                 index % 2 === 1 ? "lg:translate-y-6" : ""
               }`}
             >
+              <EditorialVisual
+                category={category.label}
+                articleType={category.latestPost?.articleType}
+                variant="card"
+                className="mb-5"
+              />
+
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-black tracking-[0.06em] text-[var(--accent)]">
                   {category.label}
@@ -309,22 +367,33 @@ export default function Home() {
             href={`/posts/${featuredPost.slug}`}
             className="ink-panel reveal group rounded-[2rem] px-6 py-7 transition hover:-translate-y-0.5 sm:px-8 sm:py-10"
           >
-            <p className="ink-kicker">Feature Story</p>
-            <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
-              <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1">
-                {featuredPost.category}
-              </span>
-              <span>{formatDate(featuredPost.date)}</span>
-            </div>
-            <h2 className="display-face mt-6 max-w-3xl text-3xl leading-[1.2] font-semibold text-[var(--ink-inverse)] sm:text-4xl">
-              {featuredPost.title}
-            </h2>
-            <p className="ink-copy mt-5 max-w-2xl text-sm leading-8 sm:text-base">
-              {featuredPost.excerpt}
-            </p>
-            <div className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[var(--ink-inverse)]">
-              記事を開く
-              <span className="transition group-hover:translate-x-1">→</span>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(240px,0.56fr)] lg:items-center">
+              <div>
+                <p className="ink-kicker">Feature Story</p>
+                <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
+                  <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1">
+                    {featuredPost.category}
+                  </span>
+                  <span>{formatDate(featuredPost.date)}</span>
+                </div>
+                <h2 className="display-face mt-6 max-w-3xl text-3xl leading-[1.2] font-semibold text-[var(--ink-inverse)] sm:text-4xl">
+                  {featuredPost.title}
+                </h2>
+                <p className="ink-copy mt-5 max-w-2xl text-sm leading-8 sm:text-base">
+                  {featuredPost.excerpt}
+                </p>
+                <div className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[var(--ink-inverse)]">
+                  記事を開く
+                  <span className="transition group-hover:translate-x-1">→</span>
+                </div>
+              </div>
+
+              <EditorialVisual
+                category={featuredPost.category}
+                articleType={featuredPost.articleType}
+                variant="feature"
+                dark
+              />
             </div>
           </Link>
 

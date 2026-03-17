@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CrossCategoryPanel from "@/components/CrossCategoryPanel";
+import EditorialVisual from "@/components/EditorialVisual";
+import FAQSection from "@/components/FAQSection";
 import TrackedLink from "@/components/TrackedLink";
 import { getCategoryPath, getCategorySlug } from "@/lib/categories";
 import KeyPointPanel from "@/components/KeyPointPanel";
+import OfferMomentumPanel from "@/components/OfferMomentumPanel";
 import PostCard from "@/components/PostCard";
 import PostOfferPanel from "@/components/PostOfferPanel";
 import StickyBottomCTA from "@/components/StickyBottomCTA";
 import TopicJourneyPanel from "@/components/TopicJourneyPanel";
-import { getFeaturedOffersForPost } from "@/lib/offers";
+import { getFAQForPost } from "@/lib/faq";
+import {
+  getFeaturedOffersForPost,
+  getOfferSalesContext,
+} from "@/lib/offers";
 import {
   getPostBySlug,
   getPostPrimaryAction,
@@ -20,8 +28,8 @@ import {
   getQuickReadItems,
   homePageContent,
 } from "@/lib/site-content";
-
-const BASE_URL = "https://koteihi-zero.com";
+import { BASE_URL, SITE_NAME } from "@/lib/constants";
+import { sanitizePostHtml } from "@/lib/sanitize-post-html";
 
 type PageProps = {
   params: Promise<{
@@ -80,8 +88,15 @@ export default async function PostPage({ params }: PageProps) {
 
   const relatedPosts = getRelatedPosts(post, 2);
   const postOffers = getFeaturedOffersForPost(post, 3);
+  const directOffer = postOffers[0];
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
   const primaryAction = getPostPrimaryAction(post);
+  const showDirectOfferAlongsidePrimary = Boolean(
+    primaryAction && !primaryAction.affiliate && directOffer,
+  );
+  const directOfferContext = directOffer
+    ? getOfferSalesContext(directOffer)
+    : undefined;
   const stickyOffer = primaryAction?.affiliate
     ? {
         label: primaryAction.label,
@@ -89,16 +104,24 @@ export default async function PostPage({ params }: PageProps) {
         providerName: primaryAction.providerName ?? primaryAction.label,
         offerId: postOffers[0]?.id,
         offerName: postOffers[0]?.name,
+        supportingCopy: primaryAction.description,
+        emphasis: postOffers[0]
+          ? getOfferSalesContext(postOffers[0]).decisionWindow
+          : undefined,
       }
-    : postOffers[0]
+    : directOffer
       ? {
-          label: postOffers[0].ctaLabel,
-          href: postOffers[0].ctaHref,
-          providerName: postOffers[0].provider,
-          offerId: postOffers[0].id,
-          offerName: postOffers[0].name,
+          label: directOffer.ctaLabel,
+          href: directOffer.ctaHref,
+          providerName: directOffer.provider,
+          offerId: directOffer.id,
+          offerName: directOffer.name,
+          supportingCopy: directOffer.keyBenefit,
+          emphasis: directOfferContext?.decisionWindow,
         }
       : undefined;
+  const faqItems = getFAQForPost(post.slug);
+  const sanitizedContent = sanitizePostHtml(post.content);
   const primaryActionLinkProps = primaryAction?.external
     ? {
         target: "_blank",
@@ -111,7 +134,12 @@ export default async function PostPage({ params }: PageProps) {
     ? post.articleType === "申込前記事"
       ? "確認が済んだら、このまま進める。"
       : "比較で止めず、ここで動く。"
+    : showDirectOfferAlongsidePrimary
+      ? "読む前でも、条件確認までは先に進める。"
     : "次の一歩をここで固定する。";
+  const actionDescription = showDirectOfferAlongsidePrimary && directOfferContext
+    ? `${primaryAction?.description} 先に条件確認だけ済ませるなら、${directOfferContext.decisionWindow}です。`
+    : primaryAction?.description;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -135,12 +163,12 @@ export default async function PostPage({ params }: PageProps) {
     isAccessibleForFree: true,
     author: {
       "@type": "Organization",
-      name: "固定費ゼロ研究所",
+      name: SITE_NAME,
       url: BASE_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "固定費ゼロ研究所",
+      name: SITE_NAME,
       url: BASE_URL,
     },
     mainEntityOfPage: {
@@ -178,6 +206,21 @@ export default async function PostPage({ params }: PageProps) {
       },
     ],
   };
+  const faqJsonLd =
+    faqItems.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
 
   return (
     <>
@@ -189,6 +232,12 @@ export default async function PostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <div className="space-y-6 sm:space-y-8">
         <nav aria-label="パンくずリスト">
@@ -231,22 +280,33 @@ export default async function PostPage({ params }: PageProps) {
 
         <section className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
           <div className="ink-panel reveal rounded-[2rem] px-6 py-7 sm:px-8 sm:py-10">
-            <p className="ink-kicker">Editorial Note</p>
-            <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
-              <Link
-                href={categoryPath}
-                className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1 transition hover:text-[var(--ink-inverse)]"
-              >
-                {post.category}
-              </Link>
-              <span>{formatDate(post.date)}</span>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.52fr)] lg:items-center">
+              <div>
+                <p className="ink-kicker">Editorial Note</p>
+                <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
+                  <Link
+                    href={categoryPath}
+                    className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1 transition hover:text-[var(--ink-inverse)]"
+                  >
+                    {post.category}
+                  </Link>
+                  <span>{formatDate(post.date)}</span>
+                </div>
+                <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
+                  {post.title}
+                </h1>
+                <p className="ink-copy mt-5 max-w-3xl text-sm leading-8 sm:text-base">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <EditorialVisual
+                category={post.category}
+                articleType={post.articleType}
+                variant="feature"
+                dark
+              />
             </div>
-            <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
-              {post.title}
-            </h1>
-            <p className="ink-copy mt-5 max-w-3xl text-sm leading-8 sm:text-base">
-              {post.excerpt}
-            </p>
           </div>
 
           <KeyPointPanel
@@ -264,7 +324,7 @@ export default async function PostPage({ params }: PageProps) {
                   <p className="section-kicker">
                     {post.articleType === "申込前記事" ? "Take Action" : "Next Step"}
                   </p>
-                  {primaryAction.affiliate ? (
+                  {primaryAction.affiliate || showDirectOfferAlongsidePrimary ? (
                     <span className="pr-badge">PR</span>
                   ) : null}
                 </div>
@@ -272,42 +332,76 @@ export default async function PostPage({ params }: PageProps) {
                   {actionHeading}
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
-                  {primaryAction.description}
+                  {actionDescription}
                 </p>
               </div>
 
-              {primaryAction.affiliate ? (
-                <TrackedLink
-                  href={primaryAction.href}
-                  className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
-                  target={primaryActionLinkProps.target}
-                  rel={primaryActionLinkProps.rel}
-                  tracking={{
-                    area: "post_primary_cta",
-                    label: primaryAction.label,
-                    postSlug: post.slug,
-                    articleType: post.articleType,
-                    categoryLabel: post.category,
-                    variant: "primary",
-                    destination: primaryAction.href,
-                  }}
-                >
-                  {primaryAction.label}
-                  <span className="ml-2">&#x2192;</span>
-                </TrackedLink>
-              ) : (
-                <Link
-                  href={primaryAction.href}
-                  className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
-                  {...primaryActionLinkProps}
-                >
-                  {primaryAction.label}
-                  <span className="ml-2">&#x2192;</span>
-                </Link>
-              )}
+              <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+                {showDirectOfferAlongsidePrimary && directOffer ? (
+                  <TrackedLink
+                    href={directOffer.ctaHref}
+                    className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                    tracking={{
+                      area: "post_primary_cta",
+                      label: directOffer.ctaLabel,
+                      offerId: directOffer.id,
+                      offerName: directOffer.name,
+                      postSlug: post.slug,
+                      articleType: post.articleType,
+                      categoryLabel: post.category,
+                      variant: "primary",
+                      destination: directOffer.ctaHref,
+                    }}
+                  >
+                    {directOffer.ctaLabel}
+                    <span className="ml-2">&#x2192;</span>
+                  </TrackedLink>
+                ) : primaryAction.affiliate ? (
+                  <TrackedLink
+                    href={primaryAction.href}
+                    className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+                    target={primaryActionLinkProps.target}
+                    rel={primaryActionLinkProps.rel}
+                    tracking={{
+                      area: "post_primary_cta",
+                      label: primaryAction.label,
+                      postSlug: post.slug,
+                      articleType: post.articleType,
+                      categoryLabel: post.category,
+                      variant: "primary",
+                      destination: primaryAction.href,
+                    }}
+                  >
+                    {primaryAction.label}
+                    <span className="ml-2">&#x2192;</span>
+                  </TrackedLink>
+                ) : (
+                  <Link
+                    href={primaryAction.href}
+                    className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+                    {...primaryActionLinkProps}
+                  >
+                    {primaryAction.label}
+                    <span className="ml-2">&#x2192;</span>
+                  </Link>
+                )}
+
+                {showDirectOfferAlongsidePrimary ? (
+                  <Link
+                    href={primaryAction.href}
+                    className="secondary-button shrink-0"
+                    {...primaryActionLinkProps}
+                  >
+                    {primaryAction.label}
+                    <span className="ml-2">&#x2192;</span>
+                  </Link>
+                ) : null}
+              </div>
             </div>
 
-            {primaryAction.affiliate ? (
+            {primaryAction.affiliate || showDirectOfferAlongsidePrimary ? (
               <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
                 &#x203B; 上記リンクはアフィリエイト広告（PR）です。
               </p>
@@ -319,10 +413,19 @@ export default async function PostPage({ params }: PageProps) {
           <div className="mx-auto max-w-3xl">
             <div
               className="rich-copy mt-2"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizedContent }}
             />
           </div>
         </article>
+
+        {directOffer ? (
+          <OfferMomentumPanel
+            offer={directOffer}
+            postSlug={post.slug}
+            articleType={post.articleType}
+            categoryLabel={post.category}
+          />
+        ) : null}
 
         <PostOfferPanel
           offers={postOffers}
@@ -342,6 +445,10 @@ export default async function PostPage({ params }: PageProps) {
         {post.articleType !== "申込前記事" ? (
           <TopicJourneyPanel post={post} className="reveal reveal-delay" />
         ) : null}
+
+        <FAQSection items={faqItems} />
+
+        <CrossCategoryPanel post={post} className="reveal reveal-delay" />
 
         {relatedPosts.length > 0 ? (
           <section className="space-y-5">
@@ -389,6 +496,8 @@ export default async function PostPage({ params }: PageProps) {
           ctaLabel={stickyOffer.label}
           ctaHref={stickyOffer.href}
           providerName={stickyOffer.providerName}
+          supportingCopy={stickyOffer.supportingCopy}
+          emphasis={stickyOffer.emphasis}
           offerId={stickyOffer.offerId}
           offerName={stickyOffer.offerName}
           isAffiliate

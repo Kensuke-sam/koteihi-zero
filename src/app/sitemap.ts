@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/lib/categories";
+import { BASE_URL } from "@/lib/constants";
 import { posts } from "@/lib/posts";
-
-const BASE_URL = "https://koteihi-zero.com";
 const PRIVACY_UPDATED_AT = "2026-03-06";
 const POLICY_UPDATED_AT = "2026-03-15";
 

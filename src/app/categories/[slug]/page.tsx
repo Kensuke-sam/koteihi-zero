@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CategoryOfferPanel from "@/components/CategoryOfferPanel";
+import EditorialVisual from "@/components/EditorialVisual";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
 import {
@@ -11,9 +12,12 @@ import {
   getCategoryPath,
   isValidCategorySlug,
 } from "@/lib/categories";
-import { posts, sortPostsForReadingFlow } from "@/lib/posts";
-
-const BASE_URL = "https://koteihi-zero.com";
+import { BASE_URL, SITE_NAME } from "@/lib/constants";
+import {
+  posts,
+  sortPostsForReadingFlow,
+  sortPostsForRevenueFlow,
+} from "@/lib/posts";
 
 type PageProps = {
   params: Promise<{
@@ -114,6 +118,7 @@ export default async function CategoryPage({ params }: PageProps) {
   const featuredPost =
     categoryPosts.find((post) => post.articleType === "入口記事") ??
     categoryPosts[0];
+  const revenuePriorityPosts = sortPostsForRevenueFlow(categoryPosts).slice(0, 4);
   const snapshot = getCategorySnapshot(slug);
 
   const jsonLd = {
@@ -124,7 +129,7 @@ export default async function CategoryPage({ params }: PageProps) {
     url: `${BASE_URL}${getCategoryPath(slug)}`,
     isPartOf: {
       "@type": "WebSite",
-      name: "固定費ゼロ研究所",
+      name: SITE_NAME,
       url: BASE_URL,
     },
     hasPart: categoryPosts.map((post, index) => ({
@@ -198,19 +203,30 @@ export default async function CategoryPage({ params }: PageProps) {
 
         <section className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] lg:items-start">
           <div className="ink-panel reveal rounded-[2rem] px-6 py-7 sm:px-8 sm:py-10">
-            <p className="ink-kicker">Category Archive</p>
-            <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
-              <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1">
-                {category.label}
-              </span>
-              <span>{categoryPosts.length}本</span>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.52fr)] lg:items-center">
+              <div>
+                <p className="ink-kicker">Category Archive</p>
+                <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
+                  <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-3 py-1">
+                    {category.label}
+                  </span>
+                  <span>{categoryPosts.length}本</span>
+                </div>
+                <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
+                  {category.label}の記事一覧
+                </h1>
+                <p className="ink-copy mt-5 max-w-3xl text-sm leading-8 sm:text-base">
+                  {category.description}
+                </p>
+              </div>
+
+              <EditorialVisual
+                category={category.label}
+                articleType={featuredPost.articleType}
+                variant="feature"
+                dark
+              />
             </div>
-            <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
-              {category.label}の記事一覧
-            </h1>
-            <p className="ink-copy mt-5 max-w-3xl text-sm leading-8 sm:text-base">
-              {category.description}
-            </p>
           </div>
 
           <KeyPointPanel
@@ -221,6 +237,32 @@ export default async function CategoryPage({ params }: PageProps) {
         </section>
 
         <CategoryOfferPanel categoryLabel={category.label} />
+
+        <section className="space-y-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="section-kicker">Quick Route</p>
+              <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)]">
+                条件確認まで最短で進みやすい記事
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+              申込前記事と比較記事を優先し、条件確認まで進みやすい順に並べています。まず迷いにくい導線から触るための並びです。
+            </p>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            {revenuePriorityPosts.map((post, index) => (
+              <PostCard
+                key={post.slug}
+                post={post}
+                compact
+                tone={index % 2 === 0 ? "accent" : "forest"}
+                className={`reveal ${index % 2 === 1 ? "lg:translate-y-6" : ""}`}
+              />
+            ))}
+          </div>
+        </section>
 
         {featuredPost ? (
           <section className="paper-panel reveal rounded-[2rem] px-6 py-8 sm:px-10 sm:py-10">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { categories, getCategoryPath } from "@/lib/categories";
+import { SITE_NAME } from "@/lib/constants";
 import { posts } from "@/lib/posts";
 
 const usedCategoryLabels = new Set(posts.map((post) => post.category));
@@ -23,7 +24,7 @@ export default function Header() {
             href="/"
             className="display-face mt-2 inline-block text-[1.45rem] font-semibold tracking-[0.04em] text-[var(--ink)] transition hover:text-[var(--accent)]"
           >
-            固定費ゼロ研究所
+            {SITE_NAME}
           </Link>
         </div>
 

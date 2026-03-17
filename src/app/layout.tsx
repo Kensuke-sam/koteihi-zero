@@ -3,6 +3,7 @@ import { Noto_Sans_JP, Zen_Old_Mincho } from "next/font/google";
 import Script from "next/script";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { BASE_URL, SITE_NAME } from "@/lib/constants";
 import "./globals.css";
 
 const sans = Noto_Sans_JP({
@@ -28,11 +29,12 @@ const serif = Zen_Old_Mincho({
   adjustFontFallback: false,
 });
 
-const BASE_URL = "https://koteihi-zero.com";
-const SITE_NAME = "固定費ゼロ研究所";
 const SITE_DESCRIPTION =
   "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。";
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.replace(
+  /[^a-zA-Z0-9-]/g,
+  "",
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
