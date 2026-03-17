@@ -6,7 +6,13 @@ export type Post = {
   excerpt: string;
   content: string;
   articleType: "入口記事" | "比較記事" | "申込前記事";
-  moneyTopic: "支払い導線" | "通信費" | "電力・ガス" | "クレジットカード";
+  moneyTopic:
+    | "支払い導線"
+    | "通信費"
+    | "電力・ガス"
+    | "クレジットカード"
+    | "投資"
+    | "サブスク";
   refreshCycleDays: number;
 };
 
@@ -1069,7 +1075,203 @@ const creditCardPreApplyContent = `
 </div>
 `;
 
+const investmentEntryContent = `
+<div class="copy-callout">
+  <p>固定費を見直して毎月少しお金が残るようになったら、次に考えるべきは「そのお金をどう寝かせないか」です。<br>
+  ここで散財に戻ると、固定費改善の効果が薄れる。だから、<strong>浮いたお金の次の置き場として証券口座を作る</strong>のが自然な流れになります。</p>
+</div>
+
+<h2>結論：投資は「固定費を下げたあと」に始めると続きやすい</h2>
+<p>いきなり投資から入ると、毎月のキャッシュが不安定で続かない。逆に固定費を軽くしたあとなら、余剰資金の流れが見えやすくなる。だから順番が大事だ。</p>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Why Now</p>
+  <ul class="copy-feature-list">
+    <li><strong>毎月の余剰資金が読みやすい</strong>。投資に回せる額を無理なく決めやすい</li>
+    <li><strong>固定費改善の成果を消費で溶かしにくい</strong>。次の置き場を先に作れる</li>
+    <li><strong>証券口座は作ってから考える余地がある</strong>。最初から完璧を求めなくていい</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Money Flow</div>
+  <p class="copy-stat-copy">固定費で浮いたお金を、そのまま眠らせない</p>
+  <p class="copy-stat-value">削減 → 口座 <span>の順で進める</span></p>
+  <p class="copy-stat-note">先に支出を整えると、投資判断がぶれにくい</p>
+</div>
+
+<h2>証券口座を後回しにすると何が起きるか</h2>
+<ul>
+  <li>浮いたお金がそのまま生活費に吸われる</li>
+  <li>使い道が決まらず、結局ただ残高が増えるだけになる</li>
+  <li>始めるタイミングをずっと逃し続ける</li>
+</ul>
+<p>投資で大事なのは、最初の一歩を軽くすることだ。だから最初は「どの口座を作るか」より、<strong>まず証券口座を持つ</strong>ことに意味がある。</p>
+
+<h2>最初の候補は、迷わず絞った方がいい</h2>
+<p>証券口座は選択肢が多いが、最初から10社比較しても前に進みにくい。このサイトでは、承認済み広告である <strong>DMM株</strong> を中心に、始めやすさと判断の軽さを軸に見る。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>投資は固定費改善のあとに始める方が続きやすい</li>
+    <li>浮いたお金の置き場を作る意味で、証券口座の開設は早い方がいい</li>
+    <li>次はDMM株が向いている人を見て、判断を具体化すればいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">DMM株が向いている人と、いま作るべきかどうかを次で判断する。</p>
+  <a href="/posts/dmm-kabu-fit-guide" class="copy-link-button">DMM株の判断ガイドを見る</a>
+</div>
+`;
+
+const investmentComparisonContent = `
+<div class="copy-callout">
+  <p>DMM株って実際どうなのか。<br>
+  ここで知りたいのは、最強かどうかではない。<strong>自分みたいな人が、いま口座を作る候補としてアリかどうか</strong>です。このページでは、DMM株を「固定費改善の次の一手」として見るときの判断軸だけに絞ります。</p>
+</div>
+
+<h2>結論：固定費改善の次に証券口座を作るなら、DMM株は見やすい候補</h2>
+<p>投資初心者に必要なのは、情報量の多さより「迷わず一歩目を踏めること」だ。DMM株は、承認済み案件の中でもその判断導線を作りやすい。</p>
+
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Fit</p>
+  <ul class="copy-feature-list">
+    <li><strong>固定費改善の次に投資を始めたい人</strong></li>
+    <li><strong>証券口座選びで長く悩みたくない人</strong></li>
+    <li><strong>まずは1社で動き出したい人</strong></li>
+  </ul>
+</div>
+
+<h2>DMM株を候補に入れる理由</h2>
+<ul>
+  <li>承認済み案件なので導線を一本化しやすい</li>
+  <li>固定費改善の流れから「次の一手」として紹介しやすい</li>
+  <li>証券口座を後回しにして止まる人に対して、判断材料を絞りやすい</li>
+</ul>
+<p>最初の口座は、完璧な比較よりも「今の自分が動けるか」で選ぶ方が前に進みやすい。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Decision Point</div>
+  <p class="copy-stat-copy">比較で止まるより、候補を1つ決めて次へ進む</p>
+  <p class="copy-stat-value">1口座 <span>に絞る</span></p>
+  <p class="copy-stat-note">入口で悩みすぎない方が、実際には進みやすい</p>
+</div>
+
+<h2>向いていない人もいる</h2>
+<p>いま生活防衛資金が不安定な人や、固定費改善前の人はまだ早い。投資の前に、先に毎月の出入りを整えた方がいい。投資は「余ったお金の置き場」だからだ。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>DMM株は、固定費改善後に投資を始める人の候補として見やすい</li>
+    <li>最初の口座は、最強比較より「今動けるか」で選ぶ方が前に進む</li>
+    <li>次は申込前チェックを見て、作る前の不安だけ先につぶせばいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">口座開設前に確認する項目だけ先につぶして、迷いを残さず進める。</p>
+  <a href="/posts/dmm-kabu-check-before-apply" class="copy-link-button">DMM株の申込前チェックを見る</a>
+</div>
+`;
+
+const investmentPreApplyContent = `
+<div class="copy-callout">
+  <p>証券口座は、比較記事を読んだあとで止まりやすい。<br>
+  「いま作って大丈夫か」「どの資金で始めるか」「固定費改善が先じゃないか」。ここで止まる人が多い。だから最後は、<strong>申込前に見る項目を絞って行動に変える</strong>のが正解です。</p>
+</div>
+
+<h2>結論：申込前は3つだけ確認する</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Before Apply</p>
+  <ul class="copy-feature-list">
+    <li><strong>余剰資金があるか</strong>。固定費改善後に残るお金で始める</li>
+    <li><strong>生活防衛資金を崩さないか</strong>。日常資金と混ぜない</li>
+    <li><strong>最初の目的を絞る</strong>。いきなり広げず、証券口座を作るところまででいい</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Apply Check</div>
+  <p class="copy-stat-copy">投資前に必要なのは、知識量より資金の分離</p>
+  <p class="copy-stat-value">3項目 <span>で足りる</span></p>
+  <p class="copy-stat-note">不安を増やすより、止まる理由を減らす</p>
+</div>
+
+<h2>固定費改善がまだなら、そっちが先</h2>
+<p>投資は毎月の余剰資金が見えてからの方がいい。通信費や光熱費、支払い導線がまだ整っていないなら、口座開設より先にそこを直した方が続きやすい。</p>
+
+<h2>DMM株を開く前に意識すること</h2>
+<ul>
+  <li>生活費口座と投資用のお金を分ける</li>
+  <li>最初から大きく動かそうとしない</li>
+  <li>口座を作ること自体を最初のゴールにする</li>
+</ul>
+<p>この3つで十分だ。最初の壁は「何を買うか」より「口座を開くかどうか」にある。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>申込前は、余剰資金・生活防衛資金・最初の目的の3つだけ見ればいい</li>
+    <li>固定費改善がまだなら、投資より先に支出導線を整える</li>
+    <li>準備ができているなら、口座開設を最初のゴールにすれば十分</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">固定費改善の次の置き場を作るなら、まずは証券口座を1つ開いて前に進める。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">DMM株の詳細を見る</a>
+</div>
+`;
+
 export const posts: Post[] = [
+  {
+    slug: "koteihi-go-invest-start-guide",
+    title:
+      "固定費を下げた後に何をする？浮いたお金で証券口座を作る順番を整理",
+    date: "2026-03-16",
+    category: "投資",
+    excerpt:
+      "固定費改善で浮いたお金は、消費に戻すより先に置き場を決めた方がいい。証券口座を作る順番と、投資を始めるタイミングを整理。",
+    content: investmentEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "dmm-kabu-fit-guide",
+    title:
+      "DMM株はどんな人向け？固定費改善の次に証券口座を作る判断軸を整理",
+    date: "2026-03-16",
+    category: "投資",
+    excerpt:
+      "DMM株が最強かではなく、いまの自分が口座開設候補として持つべきかを判断するためのガイド。固定費改善後の次の一手として整理。",
+    content: investmentComparisonContent,
+    articleType: "比較記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "dmm-kabu-check-before-apply",
+    title:
+      "DMM株の申込前に確認すること。固定費改善後に証券口座を作る前の最終チェック",
+    date: "2026-03-16",
+    category: "投資",
+    excerpt:
+      "証券口座は比較のあとで止まりやすい。余剰資金、生活防衛資金、最初の目的の3つだけ確認して、DMM株の口座開設前の不安を減らす。",
+    content: investmentPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 30,
+  },
   {
     slug: "denki-gas-start-guide",
     title:

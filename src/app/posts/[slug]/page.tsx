@@ -10,6 +10,7 @@ import { getPostBySlug, getRelatedPosts, posts } from "@/lib/posts";
 import {
   formatDate,
   getQuickReadItems,
+  getRelevantRankingRanks,
   homePageContent,
 } from "@/lib/site-content";
 
@@ -227,7 +228,7 @@ export default async function PostPage({ params }: PageProps) {
 
         <TopicJourneyPanel post={post} className="reveal reveal-delay" />
 
-        <ArticleCTABanner relevantRanks={[1, 2]} />
+        <ArticleCTABanner relevantRanks={getRelevantRankingRanks(post)} />
 
         {relatedPosts.length > 0 ? (
           <section className="space-y-5">

@@ -14,6 +14,7 @@ const categoryDotColor: Record<string, string> = {
   固定費削減: "bg-[var(--forest)]",
   格安SIM: "bg-[#3a7abf]",
   "電力・ガス": "bg-[#7a9e3a]",
+  投資: "bg-[#9c6a1d]",
   保険: "bg-[#8a5abf]",
   節約術: "bg-[#bf8a2a]",
 };

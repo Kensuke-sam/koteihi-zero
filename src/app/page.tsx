@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "固定費を減らしてお金を増やす研究所",
   description:
-    "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。",
+    "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。",
 };
 
 export default function Home() {
@@ -45,13 +45,13 @@ export default function Home() {
       name: "固定費ゼロ研究所",
       url: "https://koteihi-zero.com",
       description:
-        "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。",
+        "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。",
       inLanguage: "ja-JP",
     },
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "最初に手をつける固定費 TOP 3",
+      name: rankingContent.title,
       itemListElement: rankingContent.items.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,

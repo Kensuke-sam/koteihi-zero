@@ -21,7 +21,7 @@ const serif = Zen_Old_Mincho({
 const BASE_URL = "https://koteihi-zero.com";
 const SITE_NAME = "固定費ゼロ研究所";
 const SITE_DESCRIPTION =
-  "固定費を減らしてお金を増やす研究所。クレジットカード活用・固定費削減の実践情報をお届けします。";
+  "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

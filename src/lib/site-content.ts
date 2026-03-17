@@ -25,7 +25,7 @@ export const homePageContent = {
   hero: {
     kicker: "Household Cost Rebuild",
     title: ["固定費は、", "我慢ではなく", "設計で減らす。"],
-    body: "スマホ代、サブスク、クレジットカード、支払い方法。生活レベルを落とさずに毎月のキャッシュを残すための見直しを、派手な煽りではなく実務寄りに整理しています。",
+    body: "スマホ代、サブスク、クレジットカード、支払い方法、そして固定費改善後の投資まで。生活レベルを落とさずに毎月のキャッシュを残し、次の置き場まで整える見直しを、派手な煽りではなく実務寄りに整理しています。",
   },
   focus: {
     kicker: "Focus This Month",
@@ -97,7 +97,7 @@ export function getOverview(posts: Post[]) {
     {
       value: String(posts.length).padStart(2, "0"),
       label: "公開記事",
-      note: "固定費とカード運用の実践ログ",
+      note: "固定費改善から投資導線までの実践ログ",
     },
     {
       value: String(categories.length).padStart(2, "0"),
@@ -119,62 +119,75 @@ export const rankingContent: {
   items: RankingItem[];
 } = {
   kicker: "Priority Order",
-  title: "最初に手をつける固定費 TOP 3",
-  body: "申し込みより先に、どこから直すと効率がいいかを順位で整理しました。",
+  title: "今月の優先導線 TOP 3",
+  body: "検索流入だけで終わらせず、比較と申込前までつなげやすい導線を優先順に整理しました。",
   items: [
     {
       rank: 1,
-      tag: "支払い導線",
-      name: "固定費をクレカ1枚にまとめる",
-      provider: "明細を一本化する基本設計",
-      keyBenefit: "管理しづらい固定費を、まず見える状態に戻す",
-      annualValue: "1本化",
-      annualValueLabel: "最初の一手",
-      annualValueNote: "ポイント還元より先に、支払い導線を整える",
+      tag: "高単価光熱費",
+      name: "電気・ガスの申込前チェックまで進める",
+      provider: "ガス屋の窓口 / 電気比較の高単価導線",
+      keyBenefit: "比較後に離脱しやすい光熱費導線を、最後の行動まで押し切る",
+      annualValue: "高単価",
+      annualValueLabel: "申込前で回収",
+      annualValueNote: "電気・ガスは比較の次に申込前チェックを置くと強い",
       features: [
-        "口座振替のまま放置している固定費を洗い出せる",
-        "家計簿アプリと連携しやすくなる",
-        "一度変えると効果が毎月続く",
+        "光熱費の比較後に止まりやすい不安をつぶせる",
+        "ガス屋の窓口や電気案件へ自然につながる",
+        "高単価テーマを記事群として回しやすい",
       ],
-      ctaLabel: "見直し方を見る",
-      ctaHref: "/posts/kozafurikae-yamero-koteihi-cleca",
+      ctaLabel: "申込前記事を見る",
+      ctaHref: "/posts/denki-gas-check-before-switch",
     },
     {
       rank: 2,
-      tag: "カード選び",
-      name: "大学生向けクレカを3枚に絞る",
-      provider: "年会費無料で運用しやすい候補だけ",
-      keyBenefit: "スペックだけで選んで失敗するリスクを減らす",
-      annualValue: "3枚比較",
-      annualValueLabel: "候補を絞る",
-      annualValueNote: "迷ったまま作りすぎないための比較軸",
+      tag: "通信費",
+      name: "一人暮らしネット回線を比較して決める",
+      provider: "BIGLOBE WiMAX +5G / Fon光 / eo光",
+      keyBenefit: "通信費の比較で止まりやすい人を、具体的な候補まで送れる",
+      annualValue: "比較導線",
+      annualValueLabel: "通信費を回収",
+      annualValueNote: "高単価の光回線・WiMAX導線を内部記事で受ける",
       features: [
-        "大学生が持ちやすい年会費無料カードだけに限定",
-        "向いている人を分けて判断できる",
-        "固定費支払いと相性のいい使い方がわかる",
+        "工事あり/なしの判断で読者を止めにくい",
+        "WiMAX・光回線の比較記事として使いやすい",
+        "通信費テーマ内で入口から申込前までつなげやすい",
       ],
       ctaLabel: "比較記事を見る",
-      ctaHref: "/posts/daigakusei-credit-card-3sen",
+      ctaHref: "/posts/hitori-gurashi-net-hikaku",
     },
     {
       rank: 3,
-      tag: "実践ログ",
-      name: "記事一覧から自分の固定費を洗い出す",
-      provider: "カテゴリごとに順番に読む",
-      keyBenefit: "通信費・カード・固定費削減をまとめて追える",
-      annualValue: "一覧導線",
-      annualValueLabel: "次に読む場所",
-      annualValueNote: "気になるテーマから1本ずつ着手する",
+      tag: "投資導線",
+      name: "固定費改善の次にDMM株を検討する",
+      provider: "DMM株 / 証券口座の入口導線",
+      keyBenefit: "固定費改善後のお金の置き場として、投資導線を追加できる",
+      annualValue: "後段回収",
+      annualValueLabel: "投資レーン",
+      annualValueNote: "固定費改善の次の一手としてDMM株へ送る",
       features: [
-        "公開中の記事をまとめて確認できる",
-        "今の自分に近いテーマから読み始めやすい",
-        "新着記事が増えても入口が変わらない",
+        "余剰資金が見えた読者を次のテーマへ送れる",
+        "投資カテゴリの入口・比較・申込前をまとめて回せる",
+        "証券案件を独立レーンとして育てられる",
       ],
-      ctaLabel: "記事一覧を見る",
-      ctaHref: "/#archive",
+      ctaLabel: "投資導線を見る",
+      ctaHref: "/posts/koteihi-go-invest-start-guide",
     },
   ],
 };
+
+export function getRelevantRankingRanks(post: Post): number[] {
+  switch (post.moneyTopic) {
+    case "通信費":
+      return [2, 1];
+    case "電力・ガス":
+      return [1, 2];
+    case "投資":
+      return [3, 1];
+    default:
+      return [1, 2];
+  }
+}
 
 /** 日本語読了時間の目安（500文字/分） */
 export function getReadingTime(content: string): number {

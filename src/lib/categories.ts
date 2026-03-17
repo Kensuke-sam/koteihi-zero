@@ -35,6 +35,18 @@ export const categories: CategoryDefinition[] = [
       "電気代・ガス代などの固定費を見直すための比較・整理用カテゴリです。",
   },
   {
+    slug: "investment",
+    label: "投資",
+    description:
+      "固定費改善で浮いたお金の使い道として、証券口座や投資の始め方を整理するカテゴリです。",
+  },
+  {
+    slug: "subscription",
+    label: "サブスク",
+    description:
+      "動画・音楽・ツールなどの月額課金を見直して、固定費を軽くするための記事をまとめています。",
+  },
+  {
     slug: "insurance",
     label: "保険",
     description:
@@ -54,6 +66,8 @@ const labelToSlugMap: Record<string, string> = {
   固定費削減: "fixed-cost",
   格安SIM: "sim",
   "電力・ガス": "utilities",
+  サブスク: "subscription",
+  投資: "investment",
   保険: "insurance",
   節約術: "saving-tips",
 };

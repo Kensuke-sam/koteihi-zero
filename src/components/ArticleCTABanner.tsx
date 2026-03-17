@@ -47,9 +47,9 @@ function CompactCard({ item }: { item: RankingItem }) {
 export default function ArticleCTABanner({
   relevantRanks = [1, 2],
 }: ArticleCTABannerProps) {
-  const items = rankingContent.items.filter((item) =>
-    relevantRanks.includes(item.rank),
-  );
+  const items = relevantRanks
+    .map((rank) => rankingContent.items.find((item) => item.rank === rank))
+    .filter((item): item is RankingItem => Boolean(item));
   const hasAffiliateItems = items.some((item) => item.isAffiliate);
 
   return (
