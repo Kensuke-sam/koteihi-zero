@@ -181,6 +181,86 @@ const affiliateOffers: AffiliateOffer[] = [
     isExternal: true,
     isAffiliate: true,
   },
+  {
+    id: "dmm-fx",
+    tag: "FX口座",
+    name: "DMM FXで余剰資金の運用先を開く",
+    provider: "DMM FX",
+    keyBenefit:
+      "1件40,000円の最高単価案件。固定費改善後の資金運用に興味がある読者を逃さない。",
+    annualValue: "40,000円",
+    annualValueLabel: "成果報酬",
+    annualValueNote: "全案件中で最高単価",
+    features: [
+      "1件の成約で月間目標の大部分をカバーできる",
+      "投資入口記事からの延長で自然に訴求できる",
+      "口座開設だけでなく取引条件ありだが単価が圧倒的",
+    ],
+    ctaLabel: "DMM FXの詳細を見る",
+    ctaHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7VECQA+1WP2+6F9M9",
+    isExternal: true,
+    isAffiliate: true,
+  },
+  {
+    id: "docomo-denki",
+    tag: "電気見直し",
+    name: "ドコモでんきで電気代を切り替える",
+    provider: "ドコモでんき",
+    keyBenefit:
+      "ドコモユーザーならポイント還元が強く、既存キャリアと組み合わせて訴求しやすい。",
+    annualValue: "4,000円",
+    annualValueLabel: "成果報酬",
+    annualValueNote: "電力比較の補助案件",
+    features: [
+      "ドコモユーザーへの直接的な訴求が可能",
+      "電力比較記事の選択肢を増やせる",
+      "dポイント還元で若い層にも刺さりやすい",
+    ],
+    ctaLabel: "ドコモでんきを見る",
+    ctaHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7RTR3M+50+83SRAP",
+    isExternal: true,
+    isAffiliate: true,
+  },
+  {
+    id: "fon-hikari",
+    tag: "光回線",
+    name: "Fon光で自宅ネットを安くする",
+    provider: "Fon光",
+    keyBenefit:
+      "月額料金の安さが強みで、通信費を全体的に下げたい読者に提案しやすい。",
+    annualValue: "6,380円",
+    annualValueLabel: "成果報酬",
+    annualValueNote: "光回線の高単価補助案件",
+    features: [
+      "eo光のエリア外読者の受け皿になる",
+      "通信費比較記事の選択肢を広げられる",
+      "光回線レーンの導線を複線化できる",
+    ],
+    ctaLabel: "Fon光の詳細を見る",
+    ctaHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7T0MB6+548I+609HT",
+    isExternal: true,
+    isAffiliate: true,
+  },
+  {
+    id: "elpio-denki",
+    tag: "電気見直し",
+    name: "エルピオでんきで電気代を見直す",
+    provider: "エルピオでんき",
+    keyBenefit:
+      "基本料金・従量料金ともに安く、単身世帯からファミリーまで幅広く訴求できる。",
+    annualValue: "3,000円",
+    annualValueLabel: "成果報酬",
+    annualValueNote: "電力比較の補助案件",
+    features: [
+      "料金の安さをストレートに訴求できる",
+      "電力比較記事の選択肢として使いやすい",
+      "一人暮らし向け記事と相性がいい",
+    ],
+    ctaLabel: "エルピオでんきを見る",
+    ctaHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+8BH22A+4AXS+60OXD",
+    isExternal: true,
+    isAffiliate: true,
+  },
 ];
 
 const offerIdsByPostSlug: Record<string, string[]> = {
@@ -189,14 +269,14 @@ const offerIdsByPostSlug: Record<string, string[]> = {
   "denki-gas-check-before-switch": ["gas-window", "arcana-energy"],
   "tsushinhi-minaoshi-start-guide": ["eo-hikari", "biglobe-wimax"],
   "kakuyasu-sim-dti-bbexcite-guide": ["bb-excite-mobile", "dti-sim"],
-  "hitori-gurashi-net-hikaku": ["eo-hikari", "biglobe-wimax"],
-  "tsushinhi-check-before-switch": ["biglobe-wimax", "eo-hikari"],
+  "hitori-gurashi-net-hikaku": ["eo-hikari", "biglobe-wimax", "fon-hikari"],
+  "tsushinhi-check-before-switch": ["biglobe-wimax", "eo-hikari", "fon-hikari"],
   "credit-card-start-guide": ["epos-card"],
   "daigakusei-credit-card-3sen": ["epos-card"],
   "credit-card-check-before-apply": ["epos-card"],
-  "koteihi-go-invest-start-guide": ["dmm-kabu"],
-  "dmm-kabu-fit-guide": ["dmm-kabu"],
-  "dmm-kabu-check-before-apply": ["dmm-kabu"],
+  "koteihi-go-invest-start-guide": ["dmm-fx", "dmm-kabu"],
+  "dmm-kabu-fit-guide": ["dmm-fx", "dmm-kabu"],
+  "dmm-kabu-check-before-apply": ["dmm-fx", "dmm-kabu"],
   "kozafurikae-yamero-koteihi-cleca": ["epos-card", "eo-hikari"],
 };
 
@@ -204,11 +284,11 @@ const offerIdsByCategoryLabel: Record<string, string[]> = {
   クレジットカード: ["epos-card"],
   固定費削減: ["eo-hikari", "biglobe-wimax", "epos-card"],
   格安SIM: ["bb-excite-mobile", "dti-sim"],
-  "電力・ガス": ["gas-window", "arcana-energy"],
-  投資: ["dmm-kabu"],
+  "電力・ガス": ["gas-window", "arcana-energy", "docomo-denki", "elpio-denki"],
+  投資: ["dmm-fx", "dmm-kabu"],
 };
 
-const homeRankingIds = ["gas-window", "eo-hikari", "dmm-kabu"];
+const homeRankingIds = ["dmm-fx", "gas-window", "eo-hikari"];
 
 function findOfferById(id: string): AffiliateOffer | undefined {
   return affiliateOffers.find((offer) => offer.id === id);

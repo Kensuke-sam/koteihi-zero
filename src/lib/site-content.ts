@@ -106,8 +106,8 @@ export const rankingContent: {
   items: RankingItem[];
 } = {
   kicker: "Offer Ranking",
-  title: "今月のおすすめ案件 TOP 3",
-  body: "単価と動かしやすさの両面で、今月優先して送客したい案件だけを出しています。",
+  title: "高単価おすすめ案件 TOP 3",
+  body: "成果単価と成約のしやすさで選んだ、今月の推し案件です。1件の成約で大きく動きます。",
   items: getHomeRankingOffers(),
 };
 

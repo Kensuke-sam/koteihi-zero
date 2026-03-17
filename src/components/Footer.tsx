@@ -1,10 +1,14 @@
 import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
+import { getHomeRankingOffers } from "@/lib/offers";
 
 export default function Footer() {
+  const topOffers = getHomeRankingOffers().slice(0, 3);
+
   return (
     <footer className="mt-16 border-t border-[var(--line-strong)]">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
-        <div className="grid gap-8 sm:grid-cols-[1fr_auto]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto_auto]">
           <div className="max-w-xl">
             <p className="section-kicker">Lean Monthly Life</p>
             <Link
@@ -28,6 +32,39 @@ export default function Footer() {
             </div>
           </div>
 
+          <div className="flex flex-col items-start gap-3">
+            <p className="text-xs font-black uppercase tracking-[0.14em] text-[var(--accent)]">
+              注目案件
+            </p>
+            {topOffers.map((offer) => (
+              <TrackedLink
+                key={offer.id}
+                href={offer.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer nofollow sponsored"
+                className="group flex items-center gap-2 text-sm font-bold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
+                tracking={{
+                  area: "home_ranking",
+                  label: offer.ctaLabel,
+                  offerId: offer.id,
+                  offerName: offer.name,
+                  rank: offer.rank,
+                  variant: "secondary",
+                  destination: offer.ctaHref,
+                }}
+              >
+                <span className="text-xs font-black text-[var(--accent)]">
+                  {offer.rank}位
+                </span>
+                {offer.provider}
+                <span className="text-xs text-[var(--ink-subtle)]">
+                  ({offer.annualValue})
+                </span>
+              </TrackedLink>
+            ))}
+            <span className="pr-disclosure">PR</span>
+          </div>
+
           <div className="flex flex-col items-start gap-4 sm:items-end">
             <nav className="flex flex-col items-start gap-2 sm:items-end">
               <Link
@@ -37,16 +74,22 @@ export default function Footer() {
                 ★ おすすめランキング
               </Link>
               <Link
-                href="/policy"
+                href="/#quick-start"
                 className="text-sm font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
               >
-                運用方針
+                最初に読む記事
               </Link>
               <Link
                 href="/#archive"
                 className="text-sm font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
               >
                 記事一覧
+              </Link>
+              <Link
+                href="/policy"
+                className="text-sm font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
+              >
+                運用方針
               </Link>
               <Link
                 href="/privacy"

@@ -1,0 +1,79 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import TrackedLink from "@/components/TrackedLink";
+
+type StickyBottomCTAProps = {
+  ctaLabel: string;
+  ctaHref: string;
+  providerName: string;
+  isAffiliate: boolean;
+  postSlug: string;
+  articleType: string;
+  categoryLabel: string;
+};
+
+export default function StickyBottomCTA({
+  ctaLabel,
+  ctaHref,
+  providerName,
+  isAffiliate,
+  postSlug,
+  articleType,
+  categoryLabel,
+}: StickyBottomCTAProps) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      setVisible(window.scrollY > 600);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  if (!visible) {
+    return null;
+  }
+
+  const linkProps = isAffiliate
+    ? {
+        target: "_blank",
+        rel: "noopener noreferrer nofollow sponsored",
+      }
+    : {};
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--line-strong)] bg-[rgba(255,250,242,0.97)] shadow-[0_-8px_28px_-12px_rgba(24,35,25,0.18)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <div className="hidden min-w-0 sm:block">
+          <p className="truncate text-sm font-bold text-[var(--ink)]">
+            {providerName}
+          </p>
+          <p className="text-xs text-[var(--ink-subtle)]">
+            {isAffiliate ? "PR" : ""} {articleType === "申込前記事" ? "今すぐ確認" : "詳細を見る"}
+          </p>
+        </div>
+        <TrackedLink
+          href={ctaHref}
+          className="affiliate-cta-button affiliate-cta-button--accent w-full shrink-0 sm:w-auto"
+          target={linkProps.target}
+          rel={linkProps.rel}
+          tracking={{
+            area: "post_primary_cta",
+            label: ctaLabel,
+            postSlug,
+            articleType,
+            categoryLabel,
+            variant: "primary",
+            destination: ctaHref,
+          }}
+        >
+          {ctaLabel}
+          <span className="ml-2">&#x2192;</span>
+        </TrackedLink>
+      </div>
+    </div>
+  );
+}

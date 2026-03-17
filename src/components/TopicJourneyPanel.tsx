@@ -1,9 +1,11 @@
 import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 import {
   getArticleStepLabel,
   getTopicJourney,
   type Post,
 } from "@/lib/posts";
+import { getPrimaryOfferForPost } from "@/lib/offers";
 
 type TopicJourneyPanelProps = {
   post: Post;
@@ -15,6 +17,7 @@ export default function TopicJourneyPanel({
   className,
 }: TopicJourneyPanelProps) {
   const journeyPosts = getTopicJourney(post);
+  const primaryOffer = getPrimaryOfferForPost(post);
   const panelClassName = [
     "paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8",
     className,
@@ -82,6 +85,45 @@ export default function TopicJourneyPanel({
           );
         })}
       </div>
+
+      {primaryOffer ? (
+        <div className="mt-6 rounded-[1.5rem] border border-[rgba(165,75,42,0.18)] bg-gradient-to-r from-[rgba(165,75,42,0.06)] to-[rgba(39,70,58,0.06)] px-5 py-5 sm:px-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent)]">
+                  Take Action
+                </p>
+                <span className="pr-badge">PR</span>
+              </div>
+              <p className="mt-2 text-base font-black leading-tight text-[var(--ink)]">
+                {primaryOffer.name}
+              </p>
+              <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">
+                {primaryOffer.keyBenefit}
+              </p>
+            </div>
+            <TrackedLink
+              href={primaryOffer.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
+              tracking={{
+                area: "post_primary_cta",
+                label: primaryOffer.ctaLabel,
+                offerId: primaryOffer.id,
+                offerName: primaryOffer.name,
+                postSlug: post.slug,
+                variant: "primary",
+                destination: primaryOffer.ctaHref,
+              }}
+            >
+              {primaryOffer.ctaLabel}
+              <span className="ml-2">&#x2192;</span>
+            </TrackedLink>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

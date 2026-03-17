@@ -22,6 +22,7 @@ export type PostAction = {
   label: string;
   href: string;
   description: string;
+  providerName?: string;
   external?: boolean;
   affiliate?: boolean;
 };
@@ -1710,6 +1711,7 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     label: "BIGLOBE WiMAX +5Gを見る",
     href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I",
     description: "住む期間や工事の有無が固まっているなら、このまま申込候補を開く。",
+    providerName: "BIGLOBE WiMAX +5G",
     external: true,
     affiliate: true,
   },
@@ -1717,6 +1719,7 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     label: "ガス屋の窓口を開く",
     href: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM",
     description: "まだ迷うなら、比較窓口を1つだけ開いて条件確認から進める。",
+    providerName: "ガス屋の窓口",
     external: true,
     affiliate: true,
   },
@@ -1724,13 +1727,15 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     label: "エポスカードを見る",
     href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+BMJR1U+38L8+BXQOH",
     description: "固定費用の1枚目を今決めるなら、年会費無料で持ちやすい候補から進める。",
+    providerName: "エポスカード",
     external: true,
     affiliate: true,
   },
   投資: {
-    label: "DMM株の詳細を見る",
-    href: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3",
-    description: "固定費改善後の置き場を作るなら、証券口座を1つ開いて止まらない状態にする。",
+    label: "DMM FXの詳細を見る",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7VECQA+1WP2+6F9M9",
+    description: "固定費改善後の余剰資金を運用するなら、まず口座を開いて動ける状態にする。",
+    providerName: "DMM FX",
     external: true,
     affiliate: true,
   },
@@ -1821,6 +1826,7 @@ export function getPostPrimaryAction(post: Post): PostAction | undefined {
       label: primaryOffer.ctaLabel,
       href: primaryOffer.ctaHref,
       description: primaryOffer.keyBenefit,
+      providerName: primaryOffer.provider,
       external: primaryOffer.isExternal,
       affiliate: primaryOffer.isAffiliate,
     };

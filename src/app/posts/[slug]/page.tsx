@@ -5,7 +5,10 @@ import TrackedLink from "@/components/TrackedLink";
 import { getCategoryPath, getCategorySlug } from "@/lib/categories";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import PostCard from "@/components/PostCard";
+import PostOfferPanel from "@/components/PostOfferPanel";
+import StickyBottomCTA from "@/components/StickyBottomCTA";
 import TopicJourneyPanel from "@/components/TopicJourneyPanel";
+import { getFeaturedOffersForPost } from "@/lib/offers";
 import {
   getPostBySlug,
   getPostPrimaryAction,
@@ -76,6 +79,7 @@ export default async function PostPage({ params }: PageProps) {
   }
 
   const relatedPosts = getRelatedPosts(post, 2);
+  const postOffers = getFeaturedOffersForPost(post, 3);
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
   const primaryAction = getPostPrimaryAction(post);
   const primaryActionLinkProps = primaryAction?.external
@@ -303,6 +307,21 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </article>
 
+        <PostOfferPanel
+          offers={postOffers}
+          postSlug={post.slug}
+          heading={
+            post.articleType === "申込前記事"
+              ? "確認が済んだら、ここから進める。"
+              : "この記事のおすすめ案件"
+          }
+          subheading={
+            post.articleType === "申込前記事"
+              ? "不安が解消できたら、そのまま条件確認に進めます。"
+              : "比較・検討が済んだら、ここから条件を確認できます。"
+          }
+        />
+
         {post.articleType !== "申込前記事" ? (
           <TopicJourneyPanel post={post} className="reveal reveal-delay" />
         ) : null}
@@ -337,7 +356,7 @@ export default async function PostPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <div className="flex items-center justify-center pt-2 pb-4">
+        <div className="flex items-center justify-center pt-2 pb-16">
           <Link
             href="/#archive"
             className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)] transition hover:text-[var(--accent-deep)]"
@@ -347,6 +366,18 @@ export default async function PostPage({ params }: PageProps) {
           </Link>
         </div>
       </div>
+
+      {primaryAction?.affiliate ? (
+        <StickyBottomCTA
+          ctaLabel={primaryAction.label}
+          ctaHref={primaryAction.href}
+          providerName={primaryAction.providerName ?? primaryAction.label}
+          isAffiliate
+          postSlug={post.slug}
+          articleType={post.articleType}
+          categoryLabel={post.category}
+        />
+      ) : null}
     </>
   );
 }
