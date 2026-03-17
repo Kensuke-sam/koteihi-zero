@@ -71,7 +71,7 @@ const studentCreditCardContent = `
 <p>3枚とも年会費が永年無料。大学生でも維持コストゼロで持てる。迷ったらまず三井住友カード（NL）を作っておけば間違いない。</p>
 
 <div class="my-8 flex flex-col md:flex-row gap-4 items-center justify-center">
-  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
+  <div class="flex-1 w-full bg-[var(--paper-strong)] border border-[var(--line)] rounded-2xl p-5 text-center relative overflow-hidden group">
     <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
     <div class="text-[var(--accent)] mb-3 relative">
       <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
@@ -85,9 +85,9 @@ const studentCreditCardContent = `
   <div class="text-[var(--ink-muted)]/50 md:hidden">
     <svg class="w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
   </div>
-  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
-    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
-    <div class="text-emerald-500 mb-3 relative">
+  <div class="flex-1 w-full bg-[var(--paper-strong)] border border-[var(--line)] rounded-2xl p-5 text-center relative overflow-hidden group">
+    <div class="absolute inset-0 bg-gradient-to-br from-[var(--forest)]/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+    <div class="text-[var(--forest)] mb-3 relative">
       <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
     </div>
     <div class="font-bold text-[var(--ink)] relative text-sm sm:text-base">2枚目: エポス</div>
@@ -99,9 +99,9 @@ const studentCreditCardContent = `
   <div class="text-[var(--ink-muted)]/50 md:hidden">
     <svg class="w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
   </div>
-  <div class="flex-1 w-full bg-white dark:bg-[rgba(255,255,255,0.03)] border border-[var(--ink-border)] rounded-2xl p-5 text-center relative overflow-hidden group">
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
-    <div class="text-blue-500 mb-3 relative">
+  <div class="flex-1 w-full bg-[var(--paper-strong)] border border-[var(--line)] rounded-2xl p-5 text-center relative overflow-hidden group">
+    <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+    <div class="text-[var(--accent)] mb-3 relative">
       <svg class="w-8 h-8 mx-auto stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
     </div>
     <div class="font-bold text-[var(--ink)] relative text-sm sm:text-base">3枚目: 三井ショッピング</div>
@@ -250,13 +250,13 @@ const fixedCostCardContent = `
 </div>
 <p>「たった6,000円でしょ」と思ったあなた、甘い。<strong>5年間で3万円、10年間で6万円</strong>の差が生まれます。完全に勝ち確な話です。</p>
 
-<div class="my-8 space-y-5 p-6 bg-[rgba(0,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)] rounded-[1.5rem] border border-[var(--ink-border)]">
+<div class="my-8 space-y-5 p-6 bg-[rgba(255,250,242,0.6)] rounded-[1.5rem] border border-[var(--line)]">
   <div class="text-xs font-bold text-[var(--ink-muted)] uppercase tracking-wider mb-2">Point Growth (月5万 × 1%)</div>
   
   <div class="flex flex-col gap-2">
     <div class="flex items-center gap-4 text-sm">
       <div class="w-16 font-bold text-[var(--ink)] shrink-0">1年後</div>
-      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-3 overflow-hidden">
+      <div class="relative flex-1 bg-[rgba(20,32,21,0.06)] rounded-full h-3 overflow-hidden">
         <div class="absolute top-0 left-0 bottom-0 bg-[var(--accent)] rounded-full w-[10%] opacity-60"></div>
       </div>
       <div class="w-16 text-right font-bold text-[var(--ink-muted)]">6,000 pt</div>
@@ -264,7 +264,7 @@ const fixedCostCardContent = `
     
     <div class="flex items-center gap-4 text-sm mt-2">
       <div class="w-16 font-bold text-[var(--ink)] shrink-0">5年後</div>
-      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-3 overflow-hidden">
+      <div class="relative flex-1 bg-[rgba(20,32,21,0.06)] rounded-full h-3 overflow-hidden">
         <div class="absolute top-0 left-0 bottom-0 bg-[var(--accent)] rounded-full w-[50%] opacity-80"></div>
       </div>
       <div class="w-16 text-right font-bold text-[var(--ink-muted)]">30,000 pt</div>
@@ -272,7 +272,7 @@ const fixedCostCardContent = `
 
     <div class="flex items-center gap-4 text-sm mt-2">
       <div class="w-16 font-bold text-[var(--ink)] shrink-0">10年後</div>
-      <div class="relative flex-1 bg-[rgba(0,0,0,0.05)] dark:bg-[rgba(255,255,255,0.05)] rounded-full h-4 overflow-hidden shadow-inner">
+      <div class="relative flex-1 bg-[rgba(20,32,21,0.06)] rounded-full h-4 overflow-hidden shadow-inner">
         <div class="absolute inset-0 bg-gradient-to-r from-[var(--accent)] to-orange-500 rounded-full w-[100%]"></div>
       </div>
       <div class="w-16 text-right font-bold text-orange-500">60,000 pt</div>
@@ -340,7 +340,7 @@ const communicationEntryContent = `
 <h2>結論：通信費は「スマホ」から見直して、そのあと自宅ネットを見る</h2>
 <p>順番が重要だ。いきなり全部見直そうとすると面倒になる。まずは毎月の請求が分かりやすいスマホ代から着手し、そのあと必要なら自宅ネット代に進む。これが一番失敗しにくい。</p>
 
-<div class="my-8 flex p-6 rounded-[2rem] border border-[var(--ink-border)] bg-gradient-to-br from-[var(--surface-color,white)] to-[rgba(0,0,0,0.02)] dark:to-[rgba(255,255,255,0.02)]">
+<div class="my-8 flex p-6 rounded-[2rem] border border-[var(--line)] bg-gradient-to-br from-[var(--paper-strong)] to-[rgba(255,250,242,0.5)]">
   <div class="flex-1 flex flex-col items-center relative text-center">
     <div class="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-lg mb-3 shadow-md shadow-[var(--accent)]/20 z-10">1</div>
     <div class="text-sm font-bold text-[var(--ink)]">スマホ代</div>
@@ -353,7 +353,7 @@ const communicationEntryContent = `
   </div>
   
   <div class="flex-1 flex flex-col items-center relative text-center">
-    <div class="w-12 h-12 rounded-full bg-[var(--ink-surface)] border-2 border-[var(--ink-border)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3 z-10 bg-white dark:bg-[#111]">2</div>
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3 z-10 bg-[var(--paper-strong)]">2</div>
     <div class="text-sm font-bold text-[var(--ink)]">自宅ネット代</div>
     <div class="text-xs text-[var(--ink-muted)] mt-1 max-w-[120px]">WiMAX / 光回線<br/>(BIGLOBE / Fon)</div>
   </div>
@@ -484,10 +484,10 @@ const budgetSimComparisonContent = `
 <p>スマホ代の節約で大事なのは、最安値を当てることではない。<strong>「毎月どのくらい使うか」に対して、払いすぎない料金体系を選ぶこと</strong>だ。これが一番ブレにくい。</p>
 
 <div class="my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-  <div class="p-6 rounded-2xl border border-[var(--ink-border)] relative overflow-hidden group">
-    <div class="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+  <div class="p-6 rounded-2xl border border-[var(--line)] relative overflow-hidden group">
+    <div class="absolute inset-0 bg-[var(--accent)]/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
     <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
+      <div class="w-10 h-10 rounded-full bg-[var(--accent-soft)] flex items-center justify-center text-[var(--accent)] shrink-0">
         <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
       </div>
       <div>
@@ -496,12 +496,12 @@ const budgetSimComparisonContent = `
       </div>
     </div>
     <div class="space-y-2">
-      <div class="h-2 bg-blue-500/20 rounded-full overflow-hidden w-full"><div class="h-full bg-blue-500 w-[80%] rounded-full"></div></div>
+      <div class="h-2 bg-[var(--accent-soft)] rounded-full overflow-hidden w-full"><div class="h-full bg-[var(--accent)] w-[80%] rounded-full"></div></div>
       <p class="text-[11px] text-[var(--ink-muted)] text-right">月額の見通しの立てやすさ</p>
     </div>
   </div>
 
-  <div class="p-6 rounded-2xl border border-[var(--ink-border)] relative overflow-hidden group">
+  <div class="p-6 rounded-2xl border border-[var(--line)] relative overflow-hidden group">
     <div class="absolute inset-0 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
     <div class="flex items-center gap-3 mb-4">
       <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500 shrink-0">
@@ -632,32 +632,28 @@ const homeInternetContent = `
 </div>
 <p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
 
-<div class="my-8 p-6 rounded-[2rem] border border-[var(--ink-border)] bg-[rgba(255,255,255,0.4)] dark:bg-[rgba(255,255,255,0.04)]">
-  <div class="text-center mb-6">
-    <div class="text-base font-extrabold tracking-[0.01em] text-[var(--ink)] sm:text-lg">工事待ち・手間 をなくしたい？</div>
-  </div>
-  
-  <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 relative z-10">
-    <div class="flex flex-col items-center">
-      <div class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 text-sm font-extrabold mb-3 shadow-sm border border-blue-200 dark:border-blue-800">Yes (早く使いたい)</div>
-      <div class="w-[2px] h-6 bg-blue-200 dark:bg-blue-800 mb-2"></div>
-      <div class="px-5 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-blue-300 dark:border-blue-800 text-base font-extrabold shadow-sm whitespace-nowrap text-[var(--ink)]">
-        BIGLOBE WiMAX +5G
-      </div>
-      <div class="mt-2 text-xs font-semibold tracking-[0.01em] text-[var(--ink-soft)]">コンセントに挿すだけ</div>
+<div class="my-8 rounded-[1.75rem] border border-[var(--line)] bg-[var(--paper)] px-6 py-7 sm:px-8">
+  <p class="text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">工事待ち・手間をなくしたい？</p>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
+      <span class="rounded-full border border-[rgba(165,75,42,0.25)] bg-[var(--accent-soft)] px-4 py-1.5 text-sm font-extrabold text-[var(--accent)]">Yes — 早く使いたい</span>
+      <span class="my-3 h-6 w-[2px] bg-[rgba(165,75,42,0.2)]"></span>
+      <span class="rounded-2xl border border-[rgba(165,75,42,0.2)] bg-[var(--paper-strong)] px-5 py-3 text-base font-extrabold text-[var(--ink)]">BIGLOBE WiMAX +5G</span>
+      <span class="mt-2 text-xs font-bold text-[var(--ink-subtle)]">コンセントに挿すだけ</span>
     </div>
-    
-    <div class="flex flex-col items-center mt-6 md:mt-0">
-      <div class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 text-sm font-extrabold mb-3 shadow-sm border border-emerald-200 dark:border-emerald-800">No (安定性を重視・長く住む)</div>
-      <div class="w-[2px] h-6 bg-emerald-200 dark:bg-emerald-800 mb-2"></div>
+
+    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
+      <span class="rounded-full border border-[rgba(39,70,58,0.25)] bg-[var(--forest-soft)] px-4 py-1.5 text-sm font-extrabold text-[var(--forest)]">No — 安定性重視・長く住む</span>
+      <span class="my-3 h-6 w-[2px] bg-[rgba(39,70,58,0.2)]"></span>
       <div class="flex gap-3">
-        <div class="px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-emerald-300 dark:border-emerald-800 text-base font-extrabold shadow-sm flex flex-col items-center text-[var(--ink)]">
-          <span>Fon光</span>
-          <span class="mt-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">首都圏など</span>
+        <div class="flex flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)]">Fon光</span>
+          <span class="mt-1.5 rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold text-[var(--forest)]">首都圏など</span>
         </div>
-        <div class="px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#151515] border border-emerald-300 dark:border-emerald-800 text-base font-extrabold shadow-sm flex flex-col items-center text-[var(--ink)]">
-          <span>eo光</span>
-          <span class="mt-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">関西圏</span>
+        <div class="flex flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)]">eo光</span>
+          <span class="mt-1.5 rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold text-[var(--forest)]">関西圏</span>
         </div>
       </div>
     </div>
@@ -846,13 +842,13 @@ const utilitySwitchGuideContent = `
 </div>
 
 <div class="my-8 p-1 sm:p-5">
-  <div class="max-w-md mx-auto relative px-4 py-6 border border-[var(--ink-border)] rounded-[2rem] bg-white dark:bg-[var(--ink-surface)] shadow-sm">
-    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white dark:bg-[var(--ink-surface)] px-3 text-xs font-bold text-[var(--ink-muted)] border border-[var(--ink-border)] rounded-full">比較の入口マップ</div>
+  <div class="max-w-md mx-auto relative px-4 py-6 border border-[var(--line)] rounded-[2rem] bg-[var(--paper-strong)] shadow-sm">
+    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[var(--paper-strong)] px-3 text-xs font-bold text-[var(--ink-muted)] border border-[var(--line)] rounded-full">比較の入口マップ</div>
     
     <div class="space-y-4 pt-2 text-sm">
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/40 text-red-500 dark:text-red-400 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
           </div>
           <div class="flex-1 font-bold">ドコモ経済圏か？</div>
@@ -860,11 +856,11 @@ const utilitySwitchGuideContent = `
         </div>
       </div>
 
-      <div class="w-px h-6 bg-[var(--ink-border)] ml-4"></div>
+      <div class="w-px h-6 bg-[var(--line)] ml-4"></div>
 
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[var(--forest-soft)] text-[var(--forest)] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
           </div>
           <div class="flex-1 font-bold">電気だけの見直しか？</div>
@@ -872,11 +868,11 @@ const utilitySwitchGuideContent = `
         </div>
       </div>
 
-      <div class="w-px h-6 bg-[var(--ink-border)] ml-4"></div>
+      <div class="w-px h-6 bg-[var(--line)] ml-4"></div>
 
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
           </div>
           <div class="flex-1 font-bold">ガスから見直すか？</div>
