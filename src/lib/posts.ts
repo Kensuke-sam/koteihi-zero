@@ -1332,8 +1332,8 @@ const investmentEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">DMM株が向いている人と、いま作るべきかどうかを次で判断する。</p>
-  <a href="/posts/dmm-kabu-fit-guide" class="copy-link-button">DMM株の判断ガイドを見る</a>
+  <p class="copy-cta-title">余剰資金の運用先として、まずDMM FXの条件を確認する。</p>
+  <a href="/posts/dmm-fx-fit-guide" class="copy-link-button">DMM FXの判断ガイドを見る</a>
 </div>
 `;
 
@@ -1438,6 +1438,199 @@ const investmentPreApplyContent = `
   <p class="copy-cta-kicker">Take Action</p>
   <p class="copy-cta-title">固定費改善の次の置き場を作るなら、まずは証券口座を1つ開いて前に進める。</p>
   <a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">DMM株の詳細を見る</a>
+</div>
+`;
+
+const dmmFxFitGuideContent = `
+<div class="copy-callout">
+  <p>固定費を見直して余剰資金ができた。貯金に回すだけでは増えない。<br>
+  <strong>FX口座を持つことで、余剰資金の運用先を1つ増やせる。</strong>DMM FXが自分に合うかどうか、判断軸だけに絞って整理します。</p>
+</div>
+
+<h2 id="kekuron">結論：余剰資金の運用先を検討するなら、DMM FXは条件を確認しやすい候補</h2>
+<p>FX口座は選択肢が多いが、最初から全社比較しても前に進みにくい。DMM FXは取引条件が見やすく、余剰資金の運用先として条件確認しやすい。</p>
+
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Good Fit</p>
+  <ul class="copy-feature-list">
+    <li><strong>固定費を改善して余剰資金ができた人</strong></li>
+    <li><strong>貯金だけでなく、運用先の選択肢を持ちたい人</strong></li>
+    <li><strong>取引条件を確認してから判断したい人</strong></li>
+    <li><strong>まず1社で条件を見て、比較の基準を作りたい人</strong></li>
+  </ul>
+</div>
+
+<h2 id="reason">DMM FXを候補に入れる理由</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>判断軸</th>
+        <th>DMM FXの特徴</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>始めやすさ</strong></td>
+        <td>口座開設の申込自体は短時間で進めやすい</td>
+      </tr>
+      <tr>
+        <td><strong>条件の見やすさ</strong></td>
+        <td>取引条件が整理されていて、公式で確認しやすい</td>
+      </tr>
+      <tr>
+        <td><strong>余剰資金との相性</strong></td>
+        <td>固定費改善後の資金を運用に回したい人に向く</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="flow">固定費改善からFX口座開設までの流れ</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Step Flow</p>
+  <ul class="copy-feature-list">
+    <li><strong>Step 1：固定費を下げる</strong>。通信費・電気ガス・サブスクを見直す</li>
+    <li><strong>Step 2：余剰資金を確認する</strong>。月いくら浮いたか把握する</li>
+    <li><strong>Step 3：生活防衛資金を分ける</strong>。運用に回していい金額を決める</li>
+    <li><strong>Step 4：FX口座を開設する</strong>。まず条件確認→口座を作る</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Fixed Cost Effect</div>
+  <p class="copy-stat-copy">固定費を月2万円削減 → 年間24万円の余剰資金</p>
+  <p class="copy-stat-value">24万円 <span>/ 年</span></p>
+  <p class="copy-stat-note">この余剰資金の運用先を持つかどうかで、5年後の差が大きい</p>
+</div>
+
+<h2 id="not-fit">向いていない人もいる</h2>
+<ul>
+  <li>固定費改善がまだ終わっていない人（先に支出を整える方がいい）</li>
+  <li>生活防衛資金が不十分な人（投資より先に貯金を確保する）</li>
+  <li>余剰資金が月1万円未満の人（もう少し固定費を削ってからの方がいい）</li>
+</ul>
+<p>FXは余剰資金の運用先であって、生活費の捻出手段ではない。順番を間違えると続きにくい。</p>
+
+<h2 id="matome">まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>DMM FXは、余剰資金の運用先として条件を確認しやすい候補</li>
+    <li>固定費改善で浮いたお金の「次の置き場」として検討する流れが自然</li>
+    <li>口座開設前の最終チェックは次の記事で確認できる</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">DMM FXの口座開設前に確認する項目を整理して、迷いを残さず進める。</p>
+  <a href="/posts/dmm-fx-check-before-apply" class="copy-link-button">DMM FXの申込前チェックを見る</a>
+</div>
+`;
+
+const dmmFxCheckBeforeApplyContent = `
+<div class="copy-callout">
+  <p>FX口座は、比較記事を読んだあとで止まりやすい。<br>
+  「いま開設して大丈夫か」「どの資金で始めるか」「そもそもFXは自分に合うのか」。<strong>ここで止まる人が多い。だから、申込前に見る項目を3つに絞る</strong>のが正解です。</p>
+</div>
+
+<h2 id="kekuron">結論：申込前は3つだけ確認すれば十分</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Before Apply</p>
+  <ul class="copy-feature-list">
+    <li><strong>余剰資金があるか</strong>。固定費改善後に残るお金で始める。生活費から出さない</li>
+    <li><strong>生活防衛資金と分離できるか</strong>。最低3ヶ月分の生活費は別口座に確保する</li>
+    <li><strong>最初の目的を1つに絞る</strong>。いきなり稼ごうとせず、口座を開いて仕組みを理解するところから</li>
+  </ul>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Decision Check</div>
+  <p class="copy-stat-copy">不安を増やすより、止まる理由を減らす</p>
+  <p class="copy-stat-value">3項目 <span>だけ確認</span></p>
+  <p class="copy-stat-note">完璧に理解してから始める必要はない</p>
+</div>
+
+<h2 id="yojou">余剰資金の確認方法</h2>
+<p>固定費を見直した結果、毎月いくら浮いたかを確認する。</p>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>見直し項目</th>
+        <th>月の削減額（目安）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>格安SIMへ切り替え</td>
+        <td>約5,000円</td>
+      </tr>
+      <tr>
+        <td>電気ガスの見直し</td>
+        <td>約1,500円</td>
+      </tr>
+      <tr>
+        <td>サブスク整理</td>
+        <td>約2,000円</td>
+      </tr>
+      <tr>
+        <td>保険の見直し</td>
+        <td>約3,000円</td>
+      </tr>
+      <tr>
+        <td>クレカ集約による還元</td>
+        <td>約500円</td>
+      </tr>
+      <tr>
+        <td><strong>合計</strong></td>
+        <td><strong>約12,000円/月</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>この余剰資金のうち、運用に回せる金額を決める。全額を投資に回す必要はない。</p>
+
+<h2 id="bunri">生活防衛資金の分離</h2>
+<ul>
+  <li>生活費の3〜6ヶ月分を、投資用とは別の口座に確保しておく</li>
+  <li>投資に回すのは「なくなっても生活に影響しない金額」だけ</li>
+  <li>この分離ができていれば、FXを始めても生活が不安定にならない</li>
+</ul>
+
+<h2 id="mokuteki">最初の目的を絞る</h2>
+<p>FX口座を開いたからといって、すぐに大きく動かす必要はない。</p>
+<ul>
+  <li>まずは口座を開設して、取引画面に慣れる</li>
+  <li>デモトレードや少額取引で仕組みを理解する</li>
+  <li>自分のペースで判断できるようになってから本格的に使う</li>
+</ul>
+
+<h2 id="dmm-fx">DMM FXを選ぶ前に意識すること</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Final Check</p>
+  <ul class="copy-feature-list">
+    <li><strong>口座開設は無料</strong>。作ること自体にリスクはない</li>
+    <li><strong>条件は公式で確認できる</strong>。申し込む前に取引条件を見れる</li>
+    <li><strong>やるかどうかは条件を見てから決めればいい</strong>。口座を持つだけで始まりではない</li>
+  </ul>
+</div>
+
+<h2 id="matome">まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>FX口座の申込前は、余剰資金・生活防衛資金・最初の目的の3つだけ見ればいい</li>
+    <li>固定費改善で月1.2万円浮いたら、そのうちの一部を運用に回す選択肢が生まれる</li>
+    <li>口座開設自体は無料。条件を確認してから判断すればいい</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">固定費改善のあとの余剰資金に、運用先の選択肢を1つ加える。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7VECQA+1WP2+6F9M9" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">DMM FXの詳細を見る</a>
 </div>
 `;
 
@@ -2677,6 +2870,32 @@ export const posts: Post[] = [
     content: subscriptionPreApplyContent,
     articleType: "申込前記事",
     moneyTopic: "サブスク",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "dmm-fx-fit-guide",
+    title:
+      "DMM FXはどんな人向け？固定費改善後の余剰資金でFX口座を検討する判断軸",
+    date: "2026-03-18",
+    category: "投資",
+    excerpt:
+      "DMM FXが最強かではなく、固定費改善後の余剰資金の運用先として検討すべきかを判断するガイド。条件確認のしやすさと、始めるタイミングを整理。",
+    content: dmmFxFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "dmm-fx-check-before-apply",
+    title:
+      "DMM FXの申込前に確認すること。余剰資金・生活防衛資金・最初の目的の3つだけ見る",
+    date: "2026-03-18",
+    category: "投資",
+    excerpt:
+      "FX口座は比較のあとで止まりやすい。余剰資金、生活防衛資金、最初の目的の3つだけ確認して、DMM FXの口座開設前の不安を減らす。",
+    content: dmmFxCheckBeforeApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "投資",
     refreshCycleDays: 30,
   },
   {

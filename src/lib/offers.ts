@@ -285,6 +285,8 @@ export const offerIdsByPostSlug: Record<string, string[]> = {
   "epos-card-fit-guide": ["epos-card"],
   "credit-card-check-before-apply": ["epos-card"],
   "koteihi-go-invest-start-guide": ["dmm-fx", "dmm-kabu"],
+  "dmm-fx-fit-guide": ["dmm-fx", "dmm-kabu"],
+  "dmm-fx-check-before-apply": ["dmm-fx", "dmm-kabu"],
   "dmm-kabu-fit-guide": ["dmm-fx", "dmm-kabu"],
   "dmm-kabu-check-before-apply": ["dmm-fx", "dmm-kabu"],
   "kozafurikae-yamero-koteihi-cleca": ["epos-card", "eo-hikari"],
@@ -307,9 +309,9 @@ export const offerIdsByCategoryLabel: Record<string, string[]> = {
   節約術: ["gas-window", "eo-hikari", "epos-card"],
 };
 
-export const homeRankingIds = ["dmm-fx", "gas-window", "eo-hikari"];
-export const homeStickyOfferId = "gas-window";
-export const homeSprintOfferIds = ["gas-window", "biglobe-wimax", "epos-card"];
+export const homeRankingIds = ["dmm-fx", "gas-window", "dmm-kabu"];
+export const homeStickyOfferId = "dmm-fx";
+export const homeSprintOfferIds = ["dmm-fx", "gas-window", "eo-hikari"];
 
 function findOfferById(id: string): AffiliateOffer | undefined {
   return affiliateOffers.find((offer) => offer.id === id);
