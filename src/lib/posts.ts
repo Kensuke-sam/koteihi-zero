@@ -637,23 +637,23 @@ const homeInternetContent = `
 
   <div class="mt-6 grid gap-5 sm:grid-cols-2">
     <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
-      <span class="rounded-full border border-[rgba(165,75,42,0.25)] bg-[var(--accent-soft)] px-4 py-1.5 text-sm font-extrabold text-[var(--accent)]">Yes — 早く使いたい</span>
+      <span class="rounded-full border border-[rgba(165,75,42,0.3)] bg-[rgba(165,75,42,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--accent-deep)]">Yes（早く使いたい）</span>
       <span class="my-3 h-6 w-[2px] bg-[rgba(165,75,42,0.2)]"></span>
-      <span class="rounded-2xl border border-[rgba(165,75,42,0.2)] bg-[var(--paper-strong)] px-5 py-3 text-base font-extrabold text-[var(--ink)]">BIGLOBE WiMAX +5G</span>
-      <span class="mt-2 text-xs font-bold text-[var(--ink-subtle)]">コンセントに挿すだけ</span>
+      <span class="rounded-2xl border border-[rgba(165,75,42,0.2)] bg-[var(--paper-strong)] px-5 py-3 text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">BIGLOBE WiMAX +5G</span>
+      <span class="mt-2 text-sm font-bold text-[var(--ink-soft)]">コンセントに挿すだけ</span>
     </div>
 
     <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
-      <span class="rounded-full border border-[rgba(39,70,58,0.25)] bg-[var(--forest-soft)] px-4 py-1.5 text-sm font-extrabold text-[var(--forest)]">No — 安定性重視・長く住む</span>
+      <span class="rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">No（安定性を重視・長く住む）</span>
       <span class="my-3 h-6 w-[2px] bg-[rgba(39,70,58,0.2)]"></span>
-      <div class="flex gap-3">
-        <div class="flex flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
-          <span class="text-base font-extrabold text-[var(--ink)]">Fon光</span>
-          <span class="mt-1.5 rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold text-[var(--forest)]">首都圏など</span>
+      <div class="flex w-full flex-col gap-3 sm:flex-row">
+        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">Fon光</span>
+          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">首都圏など</span>
         </div>
-        <div class="flex flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
-          <span class="text-base font-extrabold text-[var(--ink)]">eo光</span>
-          <span class="mt-1.5 rounded-full bg-[var(--forest-soft)] px-3 py-1 text-xs font-bold text-[var(--forest)]">関西圏</span>
+        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">eo光</span>
+          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">関西圏</span>
         </div>
       </div>
     </div>
