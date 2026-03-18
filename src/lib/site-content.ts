@@ -106,8 +106,8 @@ export const rankingContent: {
   items: RankingItem[];
 } = {
   kicker: "Quick Ranking",
-  title: "まず確認したいおすすめ候補 TOP 3",
-  body: "条件を見比べやすく、固定費の見直しと相性がいい候補を先にまとめています。",
+  title: "固定費改善のあとに使いやすい候補 TOP 3",
+  body: "固定費を減らして浮いたお金の次の使い道まで含めて、条件確認しやすい候補を並べています。",
   items: getHomeRankingOffers(),
 };
 
