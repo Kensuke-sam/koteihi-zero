@@ -60,6 +60,17 @@ const savingsCategories: SavingsCategory[] = [
     offerId: "",
     offerName: "",
   },
+  {
+    id: "insurance",
+    label: "保険",
+    currentAvg: 8000,
+    afterAvg: 2000,
+    unit: "円/月",
+    offerLabel: "見直し記事を見る",
+    offerHref: "/posts/hoken-minaoshi-start-guide",
+    offerId: "",
+    offerName: "",
+  },
 ];
 
 function formatYen(amount: number): string {

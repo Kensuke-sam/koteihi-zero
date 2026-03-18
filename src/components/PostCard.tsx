@@ -13,6 +13,7 @@ type PostCardProps = {
   className?: string;
   compact?: boolean;
   tone?: "accent" | "forest";
+  variant?: "default" | "archive";
 };
 
 const categoryDotColor: Record<string, string> = {
@@ -30,6 +31,7 @@ export default function PostCard({
   className,
   compact = false,
   tone = "accent",
+  variant = "default",
 }: PostCardProps) {
   const readingTime = getReadingTime(post.content);
   const dotColor = categoryDotColor[post.category] ?? "bg-[var(--ink-subtle)]";
@@ -43,9 +45,12 @@ export default function PostCard({
       : post.articleType === "比較記事"
         ? "比較を見る"
         : "申込前チェックを見る";
+  const isArchive = variant === "archive";
 
   const rootClassName = [
-    "paper-panel group flex h-full flex-col rounded-[1.75rem] px-6 py-6 transition hover:-translate-y-0.5 sm:px-7",
+    isArchive
+      ? "paper-panel group flex h-full flex-col rounded-[1.4rem] px-5 py-5 transition hover:-translate-y-0.5 sm:px-6"
+      : "paper-panel group flex h-full flex-col rounded-[1.75rem] px-6 py-6 transition hover:-translate-y-0.5 sm:px-7",
     className,
   ]
     .filter(Boolean)
@@ -61,6 +66,58 @@ export default function PostCard({
 
   const linkClassName =
     tone === "forest" ? "text-[var(--forest)]" : "text-[var(--accent)]";
+
+  if (isArchive) {
+    return (
+      <article className={rootClassName}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-block h-2 w-2 flex-shrink-0 rounded-full ${dotColor}`}
+          />
+          <div className={badgeClassName}>{post.category}</div>
+          <div className={typeBadgeClassName}>{post.articleType}</div>
+          <div className="ml-auto flex flex-wrap items-center gap-2 text-[0.74rem] font-bold text-[var(--ink-subtle)]">
+            <span>{formatDate(post.date)}</span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2 py-0.5">
+              約{readingTime}分
+            </span>
+          </div>
+        </div>
+
+        <h3 className="mt-4 text-xl font-black leading-tight text-[var(--ink)] sm:text-[1.35rem]">
+          <Link
+            href={`/posts/${post.slug}`}
+            className="transition hover:text-[var(--accent)]"
+          >
+            {post.title}
+          </Link>
+        </h3>
+
+        <p className="mt-3 text-sm leading-7 text-[var(--ink-muted)]">
+          {post.excerpt}
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(20,32,21,0.08)] pt-4">
+          <div className="flex flex-wrap items-center gap-2 text-[0.78rem] font-bold text-[var(--ink-subtle)]">
+            <span className="rounded-full bg-[rgba(20,32,21,0.05)] px-3 py-1">
+              {post.moneyTopic}
+            </span>
+            <span className="rounded-full bg-[rgba(20,32,21,0.05)] px-3 py-1">
+              {post.refreshCycleDays}日ごとに見直し
+            </span>
+          </div>
+
+          <Link
+            href={`/posts/${post.slug}`}
+            className={`inline-flex items-center gap-2 text-sm font-bold ${linkClassName}`}
+          >
+            {actionLabel}
+            <span className="transition group-hover:translate-x-1">→</span>
+          </Link>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className={rootClassName}>

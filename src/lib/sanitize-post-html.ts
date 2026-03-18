@@ -17,6 +17,89 @@ function normalizeAnchorRel(rel?: string) {
   return Array.from(new Set(tokens)).join(" ");
 }
 
+export type TocItem = {
+  id: string;
+  text: string;
+};
+
+function getHeadingRegex() {
+  return /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi;
+}
+
+function stripHtmlTags(value: string) {
+  return value.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+
+function createHeadingSlug(text: string) {
+  const slug = text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60);
+
+  return slug || "section";
+}
+
+function createUniqueHeadingId(baseId: string, usedIds: Set<string>) {
+  let uniqueId = baseId;
+  let suffix = 2;
+
+  while (usedIds.has(uniqueId)) {
+    uniqueId = `${baseId}-${suffix}`;
+    suffix += 1;
+  }
+
+  usedIds.add(uniqueId);
+  return uniqueId;
+}
+
+export function extractTableOfContents(html: string): TocItem[] {
+  const items: TocItem[] = [];
+  const usedIds = new Set<string>();
+  const regex = getHeadingRegex();
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(html)) !== null) {
+    const text = stripHtmlTags(match[2]);
+
+    if (!text) {
+      continue;
+    }
+
+    const existingId = match[1].match(/\sid=(["'])(.*?)\1/i)?.[2]?.trim();
+    const id = createUniqueHeadingId(
+      existingId || createHeadingSlug(text),
+      usedIds,
+    );
+
+    items.push({ id, text });
+  }
+
+  return items;
+}
+
+export function injectHeadingIds(html: string, toc: TocItem[]): string {
+  let index = 0;
+  const regex = getHeadingRegex();
+
+  return html.replace(regex, (fullMatch, attributes: string, innerHtml: string) => {
+    const item = toc[index++];
+
+    if (!item) {
+      return fullMatch;
+    }
+
+    const normalizedAttributes = attributes
+      .replace(/\sid=(["']).*?\1/i, "")
+      .trim();
+    const nextAttributes = normalizedAttributes ? ` ${normalizedAttributes}` : "";
+
+    return `<h2 id="${item.id}"${nextAttributes}>${innerHtml}</h2>`;
+  });
+}
+
 export function sanitizePostHtml(content: string) {
   return sanitizeHtml(content, {
     allowedTags: [

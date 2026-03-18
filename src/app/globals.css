@@ -246,6 +246,7 @@ a {
     font-weight: 700;
     line-height: 1.45;
     color: var(--ink);
+    scroll-margin-top: 6rem;
 }
 
 .rich-copy h3 {

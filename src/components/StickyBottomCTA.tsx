@@ -64,6 +64,7 @@ export default function StickyBottomCTA({
           : "pointer-events-none translate-y-full opacity-0"
       }`}
       aria-hidden={!visible}
+      inert={!visible}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="hidden min-w-0 sm:block">

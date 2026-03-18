@@ -17,7 +17,9 @@ export type Post = {
     | "電力・ガス"
     | "クレジットカード"
     | "投資"
-    | "サブスク";
+    | "サブスク"
+    | "保険"
+    | "節約術";
   refreshCycleDays: number;
 };
 
@@ -214,41 +216,51 @@ const studentCreditCardContent = `
 
 const fixedCostCardContent = `
 <div class="copy-callout">
-  <p>毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？<br>
-  口座から何となく消えていく支払い、いくら払っているか即答できますか？正直に言う。<strong>口座振替のまま放置しているのは、損している。</strong><br>
-  クレカ1枚にまとめるだけで、何もしなくても毎年ポイントがザクザク貯まり、家計管理まで楽になる。今すぐやるべき「仕組みの話」をします。</p>
+  <p>固定費を見直したいなら、最初にやるべきことは「どこを削るか」を考えることではない。<br>
+  まずは<strong>支払い方法を整えて、毎月の固定費を見える状態にする</strong>ことが先だ。スマホ代やサブスクをクレジットカードにまとめると、明細が集まり、ポイント還元も受けやすくなる。この記事では、口座振替のままより管理しやすい理由と、切り替えるときの考え方を整理する。</p>
 </div>
 
-<h2>口座振替で払い続けるのは正直ナシ</h2>
-<p>スマホ代、サブスク、光回線、ジム、電気代。毎月かかる「固定費」って、気づいたら何となく引き落とされてますよね。でも、<strong>口座振替って実は超デメリットだらけ</strong>なんです。</p>
+<h2>結論：固定費は「減らす前に見える化」すると判断しやすい</h2>
 <div class="copy-box copy-box--accent">
-  <p class="copy-eyebrow">Demerit / 口座振替のデメリット</p>
+  <p class="copy-eyebrow">What Changes / 先に変わること</p>
   <ul class="copy-feature-list">
-    <li><strong>ポイントが1円も貯まらない</strong>。支払うだけで何も返ってこない完全な「タダ払い」</li>
-    <li><strong>いくら払っているか把握しにくい</strong>。銀行明細を見ても何の引き落としか分かりにくい</li>
-    <li><strong>家計簿アプリとの連携が弱い</strong>。カテゴリ分類や自動集計の精度が落ちる</li>
+    <li><strong>支払い先がまとまる</strong>。固定費がカード明細に集まり、毎月の確認がしやすくなる</li>
+    <li><strong>還元を取りこぼしにくい</strong>。同じ支払いでも、カード払いならポイント対象になりやすい</li>
+    <li><strong>次の見直しにつながる</strong>。不要な月額課金や高い固定費を見つけやすくなる</li>
   </ul>
 </div>
-<p>つまり、<strong>「払っているのに何も得していない」状態</strong>が毎月続いているわけです。これ、地味にデカい損失。</p>
+<p>固定費改善は、我慢ではなく設計の問題だ。支払い先を散らしたままだと、何にいくら払っているかが見えにくい。クレジットカードに寄せると、毎月の固定費が1本の明細にまとまり、次に削るべき項目も判断しやすくなる。</p>
 
-<h2>クレカ払いに変えるだけで3つ得する</h2>
+<h2>口座振替のままだと見直しが進みにくい理由</h2>
+<p>口座振替が悪いわけではないが、固定費を管理するうえでは不便が残りやすい。特に、複数のサービスを使っている人ほど「いつの間にか払っている状態」になりやすい。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Why It Gets Hard / 見直しにくくなる理由</p>
+  <ul class="copy-feature-list">
+    <li><strong>銀行明細だけでは内容が追いにくい</strong>。請求元の名前だけでは、何の固定費か分かりにくいことがある</li>
+    <li><strong>サービスごとに確認先が分かれる</strong>。スマホ、サブスク、光回線でマイページがバラバラになりやすい</li>
+    <li><strong>支払い方法の整理が後回しになる</strong>。放置していると、見直しの優先順位をつけにくい</li>
+  </ul>
+</div>
+<p>その結果、料金そのものを下げる前の段階で止まりやすい。固定費を軽くしたいなら、まずは「把握できる状態」を作る方が進めやすい。</p>
+
+<h2>クレカ払いにまとめると得られる3つのメリット</h2>
 <div class="copy-box copy-box--forest">
   <p class="copy-eyebrow">Merit / クレジットカード払いのメリット</p>
   <ul class="copy-feature-list">
-    <li><strong>ポイント還元がもらえる</strong>。支払い額に応じてポイントが自動で貯まる。何もしなくていい</li>
-    <li><strong>支払いが一元管理できる</strong>。カード明細1本で「今月いくら固定費に使ったか」が一目瞭然</li>
-    <li><strong>家計簿アプリと自動連携</strong>。マネーフォワードやZaimと連携すれば支出の自動カテゴリ分類が完璧になる</li>
+    <li><strong>ポイント還元を受けやすい</strong>。毎月の固定費を同じカードに寄せると、利用額に応じてポイントが貯まりやすい</li>
+    <li><strong>明細が見やすい</strong>。固定費の合計や内訳を、カードアプリやWeb明細で追いやすい</li>
+    <li><strong>家計簿アプリと連携しやすい</strong>。自動連携を使うと、月ごとの支出確認がかなり楽になる</li>
   </ul>
 </div>
-<p>特に家計簿アプリとの相性は最高で、クレカ払いにまとめるだけで<strong>「お金の見える化」が自動で完成</strong>します。手入力ゼロ、管理ゼロ。</p>
+<p>特に固定費は毎月の支払いが繰り返されるので、一度まとめると管理の手間が減りやすい。ポイントはおまけではあるが、同じ支払いでも受け取れる差が生まれる。</p>
 
 <div class="copy-stat-card">
   <div class="copy-stat-label">Point Simulation</div>
   <p class="copy-stat-copy">月5万円の固定費 × 還元率1% × 12ヶ月</p>
   <p class="copy-stat-value">6,000 <span>円 / 年</span></p>
-  <p class="copy-stat-note">還元率1.5%なら年9,000円 ／ 2%なら12,000円以上</p>
+  <p class="copy-stat-note">実際の還元率や対象可否はカード・支払い先ごとに異なる</p>
 </div>
-<p>「たった6,000円でしょ」と思ったあなた、甘い。<strong>5年間で3万円、10年間で6万円</strong>の差が生まれます。完全に勝ち確な話です。</p>
+<p>たとえば月5万円の固定費がカード払いにまとまれば、還元率1%で年間6,000円分が目安になる。派手な金額ではなくても、毎年の差として積み上がるのは無視しにくい。</p>
 
 <div class="my-8 space-y-5 p-6 bg-[rgba(255,250,242,0.6)] rounded-[1.5rem] border border-[var(--line)]">
   <div class="text-xs font-bold text-[var(--ink-muted)] uppercase tracking-wider mb-2">Point Growth (月5万 × 1%)</div>
@@ -280,54 +292,39 @@ const fixedCostCardContent = `
   </div>
 </div>
 
-<h2>クレカ払いにすべき固定費リスト</h2>
-<p>以下の固定費は、ほぼすべてクレジットカード払いに変更できます。</p>
-<div class="copy-icon-grid">
-  <div class="copy-icon-card">
-    <span class="copy-icon">📱</span>
-    <span class="copy-icon-label">スマホ料金</span>
-  </div>
-  <div class="copy-icon-card">
-    <span class="copy-icon">🎬</span>
-    <span class="copy-icon-label">サブスク</span>
-  </div>
-  <div class="copy-icon-card">
-    <span class="copy-icon">🌐</span>
-    <span class="copy-icon-label">光回線</span>
-  </div>
-  <div class="copy-icon-card">
-    <span class="copy-icon">💪</span>
-    <span class="copy-icon-label">ジム会費</span>
-  </div>
-  <div class="copy-icon-card">
-    <span class="copy-icon">⚡</span>
-    <span class="copy-icon-label">電気代</span>
-  </div>
-  <div class="copy-icon-card">
-    <span class="copy-icon">🎵</span>
-    <span class="copy-icon-label">音楽サービス</span>
-  </div>
-</div>
-<p>これらを全部クレカ払いに変えると、<strong>毎月の支払いがカード明細1本に集約</strong>されます。電力会社やジムはクレカ払い不可な場合もあるので、マイページから「支払い方法」を確認してみてください。変更自体は5分もあれば終わります。</p>
+<h2>クレカ払いにまとめやすい固定費</h2>
+<p>固定費の中でも、次のような項目はカード払いに切り替えやすい。</p>
+<ul>
+  <li>スマホ料金</li>
+  <li>動画・音楽などのサブスク</li>
+  <li>光回線やモバイルWi-Fi</li>
+  <li>ジムや習い事の月会費</li>
+  <li>電気・ガスなどの光熱費</li>
+</ul>
+<p>まずは件数が多いものから変えると、明細が整理されやすい。なお、事業者によっては口座振替のみだったり、カード払いの条件が異なったりするので、切り替え前に各サービスの支払い方法を確認しておきたい。</p>
 
-<h2>節約は「削る」より「仕組みを変える」が正解</h2>
-<p>節約って聞くと「好きなものを諦める」みたいなイメージありませんか？でも、<strong>固定費の節約で一番コスパが良いのは「仕組みを変えること」</strong>です。</p>
-<p>口座振替をクレカ払いに変えても、払う金額は同じ。生活レベルは何も落とさなくていい。それでも<strong>年間数千円から数万円分のポイントが勝手に貯まる</strong>。こういう「やるだけでずっと得する仕組み」を先に整えるのが、20代の固定費戦略の正解です。</p>
+<h2>切り替える前に確認しておきたいこと</h2>
+<ol>
+  <li><strong>年会費無料のカードを使うか</strong><br>固定費用の1枚目は、維持コストがないカードの方が運用しやすい。</li>
+  <li><strong>まとめる支払い先を決めておくか</strong><br>スマホ、サブスク、光回線など、どこまで寄せるか先に決めておくと切り替え漏れを防げる。</li>
+  <li><strong>リボ払いや分割設定になっていないか</strong><br>申し込み後の初期設定も含めて、支払い方法は必ず確認しておきたい。</li>
+</ol>
+<p>ここまで整理できたら、次は「どのカードにまとめるか」を決める段階に入る。固定費用カードは、還元率だけでなく年会費と管理のしやすさで選ぶ方が失敗しにくい。</p>
 
 <div class="copy-box copy-box--summary">
   <p class="copy-eyebrow">Summary / まとめ</p>
   <ul class="copy-summary-list">
-    <li>口座振替はポイントゼロ＋管理しにくい。今すぐやめる理由がある</li>
-    <li>クレカ払いにまとめるだけでポイント還元・支払い管理・家計簿連携の3得</li>
-    <li>月5万円の固定費なら還元率1%で年6,000円、5年間で3万円以上の差</li>
-    <li>固定費は「削る」より「仕組みを変える」のが圧倒的に賢い</li>
+    <li>固定費は、金額を削る前に支払い方法を整えると見直しやすい</li>
+    <li>クレカ払いにまとめると、明細管理とポイント還元の両方を取りやすい</li>
+    <li>切り替えやすいのは、スマホ代、サブスク、通信回線、月会費、光熱費</li>
+    <li>次は年会費無料と管理のしやすさを軸に、固定費用の1枚を決めればいい</li>
   </ul>
 </div>
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">で、どのクレカが一番おトクなの？<br>大学生向けに3枚を本気で比較しました。</p>
-  <a href="/posts/daigakusei-credit-card-3sen" class="copy-link-button">大学生におすすめのクレジットカード3選を見る</a>
+  <p class="copy-cta-title">固定費をまとめるカードは、還元率だけで決めない。<br>最初の1枚の選び方を先に整理する。</p>
+  <a href="/posts/credit-card-start-guide" class="copy-link-button">固定費用クレカの選び方を見る</a>
 </div>
 `;
 
@@ -399,7 +396,7 @@ const communicationEntryContent = `
 
 <h2>その次に、自宅ネット代を見る</h2>
 <p>一人暮らしなら、自宅ネット代も意外と重い。しかも「工事ありの光回線」と「工事なしのホームルーターやWiMAX」で正解が分かれる。だからスマホ代の次にここを見ると効率がいい。</p>
-<p>引っ越し予定があるか、在宅時間が長いか、動画視聴や仕事で安定回線が要るか。この条件で判断すれば迷いにくい。</p>
+<p>引っ越し予定があるか、在宅時間が長いか、動画視聴や仕事で安定回線が要るか。この条件で判断すれば迷いにくい。そもそも自宅にWi-Fiが必要かどうか迷っている人は、<a href="/posts/wifi-vs-tethering-jitaku-guide">テザリングで十分か判断する基準</a>を先に見るといい。</p>
 
 <h2>通信費見直しの進め方はこの順番でいい</h2>
 <div class="copy-table">
@@ -1294,7 +1291,7 @@ const investmentEntryContent = `
 </div>
 
 <h2>結論：投資は「固定費を下げたあと」に始めると続きやすい</h2>
-<p>いきなり投資から入ると、毎月のキャッシュが不安定で続かない。逆に固定費を軽くしたあとなら、余剰資金の流れが見えやすくなる。だから順番が大事だ。</p>
+<p>いきなり投資から入ると、毎月のキャッシュが不安定で続かない。逆に固定費を軽くしたあとなら、余剰資金の流れが見えやすくなる。だから順番が大事だ。まだ固定費の見直しが済んでいない人は、先に<a href="/posts/koteihi-minaoshi-zenmap">固定費見直しの全体マップ</a>から確認した方がいい。</p>
 
 <div class="copy-box copy-box--accent">
   <p class="copy-eyebrow">Why Now</p>
@@ -1666,6 +1663,7 @@ const subscriptionPreApplyContent = `
   <li>データや特典の残り方</li>
 </ol>
 <p>この3つを見てから止めれば、損せず固定費を軽くしやすい。次は、残した固定費をどのクレジットカードでまとめるかを決める段階に入る。</p>
+<p>サブスクの次に見直す価値があるのが保険だ。20代なら不要な保険を削るだけで月数千円浮くケースも多い。<a href="/posts/hoken-minaoshi-start-guide">保険の見直しガイド</a>も参考にしてほしい。</p>
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Step</p>
   <p class="copy-cta-title">残す固定費が決まったら、支払い先を1枚にまとめて管理しやすくする。</p>
@@ -1826,7 +1824,783 @@ const eposCardFitGuideContent = `
 </div>
 `;
 
+const wifiTetheringGuideContent = `
+<div class="copy-callout">
+  <p>一人暮らしを始めたとき、自宅にWi-Fiを引くかどうかで迷う人は多い。<br>
+  テザリングで十分なのか、光回線やWiMAXを契約すべきなのか。<strong>答えは「使い方」で決まる。</strong>月額0円か月額3,000〜5,000円かの差は、判断基準さえ持てば迷わない。</p>
+</div>
+
+<h2>結論：3つの基準で判断する</h2>
+<p>自宅にWi-Fiが必要かどうかは、次の3点だけ見ればいい。</p>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Decision Criteria</p>
+  <ul class="copy-feature-list">
+    <li><strong>月の通信量が20GBを超えるか</strong>。超えるなら自宅回線を入れた方がトータルで安くなりやすい</li>
+    <li><strong>在宅時間が1日4時間以上あるか</strong>。動画・リモートワーク・オンライン授業があるなら回線が安定する方がストレスが減る</li>
+    <li><strong>今の住居に1年以上住む予定か</strong>。短期なら工事なし回線かテザリング、長期なら光回線が合う</li>
+  </ul>
+</div>
+
+<h2>テザリングで十分な人</h2>
+<p>以下に当てはまるなら、自宅Wi-Fiは不要だ。スマホのテザリングかスマホの大容量プランだけで足りる。</p>
+<ul>
+  <li>外出が多く、自宅にいる時間が短い</li>
+  <li>動画はスマホで見る程度。4K動画やゲームはしない</li>
+  <li>月の通信量が15GB以下で収まっている</li>
+  <li>引っ越しの予定があり、回線契約が面倒</li>
+</ul>
+<p>この場合、格安SIMの大容量プランに切り替えるだけで通信費全体を月2,000〜3,000円に抑えられる。</p>
+
+<h2>自宅Wi-Fiを入れた方がいい人</h2>
+<p>逆に以下のケースは、テザリングだと不安定さやコストが逆転しやすい。</p>
+<ul>
+  <li>リモートワークやオンライン授業が週3日以上ある</li>
+  <li>YouTube・Netflix・Amazon Primeを毎日視聴する</li>
+  <li>スマホの通信量が月30GBを超えている</li>
+  <li>同居人がいてネットを共有する必要がある</li>
+</ul>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Cost Comparison</div>
+  <p class="copy-stat-copy">大容量スマホプラン vs 格安SIM＋自宅回線</p>
+  <p class="copy-stat-value">月 1,000〜3,000 <span>円差になることも</span></p>
+  <p class="copy-stat-note">通信量が多い人ほど、分けた方が安くなりやすい</p>
+</div>
+
+<h2>自宅回線を入れるなら「工事あり」か「工事なし」か</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>条件</th>
+        <th>工事あり（光回線）</th>
+        <th>工事なし（WiMAX等）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>住む期間</td>
+        <td>1年以上が前提</td>
+        <td>半年〜でもOK</td>
+      </tr>
+      <tr>
+        <td>速度の安定性</td>
+        <td>高い</td>
+        <td>場所による</td>
+      </tr>
+      <tr>
+        <td>月額目安</td>
+        <td>3,500〜5,000円</td>
+        <td>3,000〜4,500円</td>
+      </tr>
+      <tr>
+        <td>初期コスト</td>
+        <td>工事費あり（実質無料も多い）</td>
+        <td>端末代のみ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>1年以上住むなら光回線の方が安定して長期コストも有利。引っ越しが近いなら工事なし回線の方が合う。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>月20GB以下・在宅時間が短い → テザリングで十分</li>
+    <li>月30GB超・在宅時間が長い → 自宅Wi-Fiを入れた方がいい</li>
+    <li>1年以上住むなら光回線、短期ならWiMAXが合う</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">自宅ネットを入れると決めたら、次は候補を絞る。BIGLOBE WiMAX・Fon光・eo光の違いを見る。</p>
+  <a href="/posts/hitori-gurashi-net-hikaku" class="copy-link-button">自宅ネットの比較記事を見る</a>
+</div>
+`;
+
+const hokenEntryContent = `
+<div class="copy-callout">
+  <p>保険って、社会人になったタイミングで「とりあえず入っておいた方がいい」と言われがち。<br>
+  でも20代で保険に入りすぎている人は、<strong>毎月数千円〜1万円を「安心料」として払い続けている</strong>状態になりやすい。本当に必要かどうかは、自分の状況を3つだけ確認すれば判断できる。</p>
+</div>
+
+<h2>結論：20代が保険を見直すときに確認する3つのポイント</h2>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Check Points</p>
+  <ul class="copy-feature-list">
+    <li><strong>①公的保障でカバーされる範囲を知る</strong>。健康保険・高額療養費制度だけで医療費の大部分はカバーできる</li>
+    <li><strong>②貯蓄で備えられるかを見る</strong>。生活防衛資金が3ヶ月分あれば、保険なしでも短期リスクは吸収しやすい</li>
+    <li><strong>③扶養家族がいるかを確認する</strong>。独身で扶養なしなら、死亡保障はほぼ不要</li>
+  </ul>
+</div>
+
+<h2>20代が保険で損しやすいパターン</h2>
+<p>保険の見直しが必要な人には、よくあるパターンがある。</p>
+<ul>
+  <li>社会人1年目に親や先輩にすすめられて入った保険をそのまま放置している</li>
+  <li>医療保険・がん保険・生命保険を全部かけている（月15,000円超）</li>
+  <li>貯蓄型保険に入っていて、利回りの低さに気づいていない</li>
+  <li>「若いうちに入った方が安い」と聞いて内容を見ずに契約した</li>
+</ul>
+<p><strong>保険は「万が一のとき自力で対処できないリスク」にだけかければいい。</strong>それ以外は貯蓄で備えた方が合理的だ。</p>
+
+<h2>公的保障だけでカバーできる範囲は意外と広い</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>リスク</th>
+        <th>公的保障</th>
+        <th>自己負担の目安</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>入院・手術</td>
+        <td>高額療養費制度で月8〜9万円が上限</td>
+        <td>差額ベッド代・食事代のみ</td>
+      </tr>
+      <tr>
+        <td>病気で働けない</td>
+        <td>傷病手当金（給与の約2/3、最長1年半）</td>
+        <td>残り1/3を貯蓄で補う</td>
+      </tr>
+      <tr>
+        <td>障害が残った</td>
+        <td>障害年金</td>
+        <td>等級による</td>
+      </tr>
+      <tr>
+        <td>死亡</td>
+        <td>遺族年金</td>
+        <td>扶養家族の有無で判断</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>20代独身なら、高額療養費制度と傷病手当金だけで大半のリスクはカバーできる。追加で民間保険が必要になるケースは限られる。</p>
+
+<h2>それでも保険が必要なケース</h2>
+<p>すべての人に保険が不要というわけではない。以下に当てはまるなら検討する価値がある。</p>
+<ul>
+  <li>扶養家族がいる（配偶者・子供）→ 掛け捨ての死亡保障</li>
+  <li>自営業・フリーランスで傷病手当金がない → 就業不能保険</li>
+  <li>貯蓄が生活費3ヶ月分未満 → 最低限の医療保険</li>
+</ul>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>20代独身なら、公的保障＋貯蓄でほとんどのリスクはカバーできる</li>
+    <li>保険は「自力で対処できないリスク」にだけかける</li>
+    <li>入りすぎている保険があれば、次の記事で「入る/入らない」の判断軸を確認する</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">保険が必要かどうか迷うなら、入るべき人と不要な人の判断軸を次で整理する。</p>
+  <a href="/posts/hoken-wakate-hitsuyou-fuyo" class="copy-link-button">保険の判断軸を見る</a>
+</div>
+`;
+
+const hokenComparisonContent = `
+<div class="copy-callout">
+  <p>「20代で保険は必要か？」という問い自体が間違っている。<br>
+  正しくは<strong>「自分の状況で、どのリスクに保険が必要か」</strong>を切り分けること。全部入るのも全部やめるのも極端すぎる。ここでは、入るべきケースと不要なケースを状況別に整理する。</p>
+</div>
+
+<h2>判断の基本：リスクを4つに分けて考える</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>リスク</th>
+        <th>独身・会社員</th>
+        <th>独身・フリーランス</th>
+        <th>既婚・扶養あり</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>医療費</strong></td>
+        <td>不要（高額療養費で足りる）</td>
+        <td>最低限あり</td>
+        <td>最低限あり</td>
+      </tr>
+      <tr>
+        <td><strong>就業不能</strong></td>
+        <td>不要（傷病手当金あり）</td>
+        <td>必要</td>
+        <td>必要</td>
+      </tr>
+      <tr>
+        <td><strong>死亡</strong></td>
+        <td>不要</td>
+        <td>不要</td>
+        <td>必要</td>
+      </tr>
+      <tr>
+        <td><strong>がん</strong></td>
+        <td>貯蓄次第</td>
+        <td>検討の余地あり</td>
+        <td>検討の余地あり</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>保険が不要な人の特徴</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Unnecessary Pattern</p>
+  <ul class="copy-feature-list">
+    <li><strong>20代独身・会社員</strong>。健康保険＋傷病手当金でほぼカバーできる</li>
+    <li><strong>生活防衛資金が3〜6ヶ月分ある</strong>。短期の入院や療養は貯蓄で吸収できる</li>
+    <li><strong>扶養家族がいない</strong>。死亡保障が不要なので、生命保険は過剰になりやすい</li>
+  </ul>
+</div>
+<p>このパターンに当てはまる人は、<strong>保険料を貯蓄に回した方が合理的</strong>だ。月5,000円の保険料を投資に回せば、10年で60万円＋運用益になる。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Insurance vs Savings</div>
+  <p class="copy-stat-copy">月5,000円の保険料 × 12ヶ月 × 10年</p>
+  <p class="copy-stat-value">600,000 <span>円</span></p>
+  <p class="copy-stat-note">保険を使わなければ、この金額は戻ってこない（掛け捨ての場合）</p>
+</div>
+
+<h2>保険が必要な人の特徴</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Necessary Pattern</p>
+  <ul class="copy-feature-list">
+    <li><strong>自営業・フリーランス</strong>。傷病手当金がないため、就業不能保険は検討に値する</li>
+    <li><strong>扶養家族がいる</strong>。自分に万が一があったとき、家族の生活費を確保する必要がある</li>
+    <li><strong>貯蓄が生活費3ヶ月分未満</strong>。急な出費に対応できないなら、最低限の医療保険はバッファになる</li>
+  </ul>
+</div>
+
+<h2>入るならこの基準で選ぶ</h2>
+<p>保険が必要と判断したら、以下の基準で選ぶと失敗しにくい。</p>
+<ul>
+  <li><strong>掛け捨て</strong>を選ぶ。貯蓄型は利回りが低く、保険と貯蓄を分けた方が合理的</li>
+  <li><strong>保障は最低限</strong>にする。特約を付けすぎない。必要なリスクだけに絞る</li>
+  <li><strong>月額は収入の5%以内</strong>が目安。手取り20万なら月1万円以下</li>
+  <li><strong>定期的に見直す</strong>。ライフステージが変わったら保障内容も変える</li>
+</ul>
+
+<h2>やめるべき保険の見分け方</h2>
+<ul>
+  <li>内容を説明できない保険 → 理解していないものにお金を払う必要はない</li>
+  <li>月額が1万円を超えている → 20代独身には過剰な可能性が高い</li>
+  <li>貯蓄型・終身型で解約返戻金が元本割れしている → 損切りの判断が必要</li>
+</ul>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>20代独身・会社員なら、保険はほぼ不要。公的保障＋貯蓄で足りる</li>
+    <li>フリーランスや扶養家族がいる人は、就業不能・死亡保障を検討する</li>
+    <li>入るなら掛け捨て・最低限・月額は収入の5%以内</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">保険相談に行くなら、行く前に確認すべきことを先に整理しておく。</p>
+  <a href="/posts/hoken-soudan-check-before" class="copy-link-button">保険相談前チェックを見る</a>
+</div>
+`;
+
+const hokenPreApplyContent = `
+<div class="copy-callout">
+  <p>保険の見直しを決めたら、次のステップは「相談」に行くこと。<br>
+  でも、<strong>何も準備せずに保険相談に行くと、すすめられるまま契約しやすい</strong>。相談前に3つだけ確認しておけば、不要な契約を避けられる。</p>
+</div>
+
+<h2>保険相談の前に確認する3つのこと</h2>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Before You Go</p>
+  <ul class="copy-feature-list">
+    <li><strong>①今入っている保険の内容を把握する</strong>。証券番号、保障内容、月額、特約の有無を一覧にしておく</li>
+    <li><strong>②自分に必要な保障を決めておく</strong>。「医療費」「就業不能」「死亡保障」のどれが必要か、前の記事で判断済みにしておく</li>
+    <li><strong>③予算の上限を決めておく</strong>。月額いくらまで出せるかを先に決めないと、提案されるがまま高くなる</li>
+  </ul>
+</div>
+
+<h2>無料相談で注意すべきこと</h2>
+<p>保険の無料相談は便利だが、相談窓口のビジネスモデルを理解しておく必要がある。</p>
+<ul>
+  <li><strong>相談員は保険を契約してもらうことで報酬を得ている</strong>。中立に見えても、契約につなげるインセンティブがある</li>
+  <li><strong>「とりあえず入っておいた方がいい」は要注意</strong>。具体的な根拠がない提案は断っていい</li>
+  <li><strong>その場で決めない</strong>。「持ち帰って検討します」が最強のフレーズ</li>
+</ul>
+
+<h2>相談で聞くべき質問リスト</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>質問</th>
+        <th>目的</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>この保障は公的保障でカバーできませんか？</td>
+        <td>不要な保障を省く</td>
+      </tr>
+      <tr>
+        <td>特約を外したら月額いくら下がりますか？</td>
+        <td>過剰な特約を削る</td>
+      </tr>
+      <tr>
+        <td>掛け捨てと貯蓄型の差額はいくらですか？</td>
+        <td>コスト比較の材料にする</td>
+      </tr>
+      <tr>
+        <td>この保険を解約したとき、返戻金はいくらですか？</td>
+        <td>解約コストを把握する</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>解約を決めたときの手順</h2>
+<p>既存の保険を解約する場合は、以下の順番で進める。</p>
+<ol>
+  <li><strong>新しい保障を先に確保する</strong>。無保険期間を作らない</li>
+  <li><strong>解約返戻金と残りの払込期間を確認する</strong>。元本割れの損失額を把握する</li>
+  <li><strong>解約手続きを行う</strong>。書面での手続きが必要な場合が多い</li>
+</ol>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>保険相談の前に、今の保険内容・必要な保障・予算上限の3つを決めておく</li>
+    <li>無料相談では「その場で決めない」を徹底する</li>
+    <li>解約するときは新しい保障を先に確保してから進める</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">保険の見直しで浮いたお金は、固定費全体の見直しに使う。まずは通信費から着手する。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを見る</a>
+</div>
+`;
+
+const koteihiZenmapContent = `
+<div class="copy-callout">
+  <p>「固定費を見直したいけど、何から手をつければいい？」<br>
+  スマホ代、光熱費、サブスク、保険。全部やろうとすると面倒で止まる。<strong>正解は、効果が大きくてハードルが低いものから順にやること。</strong>この記事では、固定費の見直しを1枚のマップにして、どこから始めればいいかを整理する。</p>
+</div>
+
+<h2>固定費見直しの優先順位マップ</h2>
+<p>見直しの効果と手間のバランスで、以下の順番がおすすめだ。</p>
+
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>優先度</th>
+        <th>項目</th>
+        <th>削減幅の目安</th>
+        <th>手間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1位</strong></td>
+        <td>スマホ代（格安SIM）</td>
+        <td>月3,000〜5,000円</td>
+        <td>低い</td>
+      </tr>
+      <tr>
+        <td><strong>2位</strong></td>
+        <td>サブスク（不要な月額課金）</td>
+        <td>月1,000〜3,000円</td>
+        <td>低い</td>
+      </tr>
+      <tr>
+        <td><strong>3位</strong></td>
+        <td>電気・ガス</td>
+        <td>月1,000〜3,000円</td>
+        <td>中程度</td>
+      </tr>
+      <tr>
+        <td><strong>4位</strong></td>
+        <td>自宅ネット代</td>
+        <td>月1,000〜2,000円</td>
+        <td>中程度</td>
+      </tr>
+      <tr>
+        <td><strong>5位</strong></td>
+        <td>保険</td>
+        <td>月3,000〜10,000円</td>
+        <td>高い</td>
+      </tr>
+      <tr>
+        <td><strong>6位</strong></td>
+        <td>支払い方法（クレカ化）</td>
+        <td>年3,000〜6,000円（ポイント還元）</td>
+        <td>低い</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Total Impact</div>
+  <p class="copy-stat-copy">すべて見直した場合の年間削減幅</p>
+  <p class="copy-stat-value">100,000〜300,000 <span>円 / 年</span></p>
+  <p class="copy-stat-note">上位3つだけでも年6〜13万円の効果が見込める</p>
+</div>
+
+<h2>まず手をつけるべきはスマホ代</h2>
+<p>通信費は、見直しのハードルが一番低い割に効果が出やすい。大手キャリアから格安SIMに切り替えるだけで、月3,000〜5,000円は下がるケースが多い。手続きもオンラインで完結しやすい。</p>
+<p>スマホ代が下がると「次も見直してみよう」というモチベーションが生まれる。だからここを最初にやる。</p>
+
+<h2>次にサブスクを棚卸しする</h2>
+<p>動画、音楽、買い物系、ツール系。月額500〜2,000円のサブスクは、積み重なると月5,000円を超えていることもある。使っていないものを解約するだけで即座に効果が出る。</p>
+
+<h2>電気・ガスは比較サイトを使えば簡単</h2>
+<p>電力・ガスの切り替えは「面倒そう」というイメージが先行するが、実際は比較サイトで条件を入れるだけで候補が出る。工事不要・立ち会い不要のケースがほとんどだ。</p>
+
+<h2>保険は最後に見直す</h2>
+<p>保険の見直しは判断に知識が必要で、手間もかかる。だから他の固定費を先に片付けてから取り組む方が効率的だ。特に20代独身なら、公的保障でカバーできる範囲が広いので、不要な保険を減らすだけで大きな効果が出る。</p>
+
+<h2>見直しの進め方</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Step by Step</p>
+  <ul class="copy-feature-list">
+    <li><strong>Week 1</strong>：スマホ代を確認して格安SIMの候補を2つ出す</li>
+    <li><strong>Week 2</strong>：サブスクを全部書き出して、使っていないものを解約する</li>
+    <li><strong>Week 3</strong>：電気・ガスの比較サイトで今の料金と比べてみる</li>
+    <li><strong>Week 4</strong>：保険の証券を出して、本当に必要か判断する</li>
+  </ul>
+</div>
+<p>1ヶ月で全部やる必要はない。まずはスマホ代だけでも見直せば、毎月の固定費が確実に軽くなる。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>固定費の見直しは「スマホ代 → サブスク → 電気ガス → 保険」の順が効率的</li>
+    <li>全部やれば年10〜30万円の削減も可能</li>
+    <li>まずは効果が出やすいスマホ代から始めるのが正解</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">まずは通信費から。スマホ代と自宅ネット代を見直す順番を確認する。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Check Before Apply</p>
+  <p class="copy-cta-title">全項目のやり残しをチェックして、毎月の支出を確定させる。</p>
+  <a href="/posts/koteihi-checklist-before-apply" class="copy-link-button">実行チェックリストを見る</a>
+</div>
+`;
+
+const kakeiboAppGuideContent = `
+<div class="copy-callout">
+  <p>固定費を見直したあと、それを維持するには「見える化」が必要だ。<br>
+  でも家計簿を毎日つけるのは続かない。<strong>自動で記録してくれる家計管理アプリを1つ入れるだけで、固定費の管理は仕組み化できる。</strong></p>
+</div>
+
+<h2>家計管理アプリを選ぶ基準は3つだけ</h2>
+
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Selection Criteria</p>
+  <ul class="copy-feature-list">
+    <li><strong>銀行・クレカとの自動連携</strong>。手入力なしで支出が記録される</li>
+    <li><strong>カテゴリ自動分類</strong>。固定費と変動費が自動で分かれる</li>
+    <li><strong>無料で基本機能が使える</strong>。有料プランは必要になってからでいい</li>
+  </ul>
+</div>
+
+<h2>主要な家計管理アプリの比較</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>アプリ</th>
+        <th>自動連携</th>
+        <th>無料プラン</th>
+        <th>特徴</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>マネーフォワード ME</strong></td>
+        <td>銀行・クレカ・証券</td>
+        <td>連携4件まで無料</td>
+        <td>連携数が多く、投資口座も見える</td>
+      </tr>
+      <tr>
+        <td><strong>Zaim</strong></td>
+        <td>銀行・クレカ</td>
+        <td>基本機能は無料</td>
+        <td>レシート読み取りが強い</td>
+      </tr>
+      <tr>
+        <td><strong>OsidOri</strong></td>
+        <td>銀行・クレカ</td>
+        <td>基本機能は無料</td>
+        <td>カップル・夫婦での共有管理に向く</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>一人暮らしならマネーフォワード MEが第一候補</h2>
+<p>固定費の見える化が目的なら、銀行口座とクレジットカードの自動連携が最も充実しているマネーフォワード MEが使いやすい。</p>
+<ul>
+  <li>クレカの利用明細が自動でカテゴリ分類される</li>
+  <li>固定費の月次推移がグラフで見える</li>
+  <li>証券口座も連携すれば資産全体を把握できる</li>
+</ul>
+<p>無料プランは連携4件まで。メインバンク＋クレカ1枚＋証券口座で3件使うので、まずはこれで始めて、足りなくなったら有料を検討すればいい。</p>
+
+<h2>現金派ならZaimの方が合う</h2>
+<p>現金での買い物が多い人は、レシート読み取り機能が強いZaimの方が使いやすい。スマホでレシートを撮るだけで金額とカテゴリが自動入力される。</p>
+
+<h2>家計管理アプリの効果を最大化するコツ</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Tips</p>
+  <ul class="copy-feature-list">
+    <li><strong>固定費はクレカ払いにまとめる</strong>。自動連携の精度が上がり、手入力ゼロで完結する</li>
+    <li><strong>月末に5分だけ見直す</strong>。毎日見る必要はない。月1回、固定費の増減だけチェックすればいい</li>
+    <li><strong>カテゴリを細かくしすぎない</strong>。「固定費」「食費」「その他」くらいで十分</li>
+  </ul>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>家計管理アプリは自動連携・自動分類・無料で選ぶ</li>
+    <li>一人暮らしのクレカ派 → マネーフォワード ME</li>
+    <li>現金派 → Zaim</li>
+    <li>固定費をクレカにまとめると、管理が自動化できる</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">家計管理アプリの効果を最大化するなら、固定費をクレカ1枚にまとめるのが先。</p>
+  <a href="/posts/credit-card-start-guide" class="copy-link-button">固定費用クレカの選び方を見る</a>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Final Check</p>
+  <p class="copy-cta-title">固定費の見直しが全部終わったか、チェックリストで確認する。</p>
+  <a href="/posts/koteihi-checklist-before-apply" class="copy-link-button">実行チェックリストを見る</a>
+</div>
+`;
+
+const setsuyakuChecklistContent = `
+<div class="copy-callout">
+  <p>固定費の見直し方は分かった。比較もした。<strong>あとは「やり残し」をゼロにして、毎月の支出を確定させるだけだ。</strong><br>
+  この記事は、通信費・サブスク・電気ガス・保険・クレカの見直しを1つずつチェックして、今日中に終わらせるための実行リストになっている。</p>
+</div>
+
+<h2>見直し完了チェックリスト</h2>
+<p>上から順にチェックする。まだ手をつけていない項目があれば、そこから始める。</p>
+
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>完了の目安</th>
+        <th>まだの場合</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>スマホ代</strong></td>
+        <td>格安SIMに切替済み or 乗り換え手続き中</td>
+        <td>月3,000〜5,000円の削減余地あり</td>
+      </tr>
+      <tr>
+        <td><strong>サブスク</strong></td>
+        <td>不要な月額課金を解約済み</td>
+        <td>明細を見て即解約できるものから片付ける</td>
+      </tr>
+      <tr>
+        <td><strong>電気・ガス</strong></td>
+        <td>比較サイトで確認 or 切替済み</td>
+        <td>比較窓口を1つ開くだけで条件が分かる</td>
+      </tr>
+      <tr>
+        <td><strong>保険</strong></td>
+        <td>不要な保険を解約 or 保障内容を確認済み</td>
+        <td>20代独身なら公的保障でほぼ足りる</td>
+      </tr>
+      <tr>
+        <td><strong>支払い方法</strong></td>
+        <td>固定費をクレカ1枚にまとめ済み</td>
+        <td>還元率1%でも年3,000〜6,000円の差になる</td>
+      </tr>
+      <tr>
+        <td><strong>家計管理</strong></td>
+        <td>アプリで自動記録を開始済み</td>
+        <td>見直した結果を維持するために見える化する</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>スマホ代：まだ大手キャリアなら最優先</h2>
+<p>月額6,000〜8,000円を払っているなら、格安SIMへの乗り換えだけで月3,000〜5,000円浮く。年間で36,000〜60,000円。手続きはオンラインで完結する。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Action</p>
+  <p>格安SIMの候補を決めたら、<strong>そのまま申し込みまで進める</strong>。「あとでやろう」が一番の敵だ。</p>
+</div>
+
+<h2>サブスク：3ヶ月使っていないものは今日解約</h2>
+<p>クレカの明細を開いて、月額課金されているサービスを全部書き出す。最後に使った日が3ヶ月以上前のものは解約する。迷ったら一旦やめる。必要になったらまた契約すればいい。</p>
+
+<h2>電気・ガス：比較して安ければ切り替える</h2>
+<p>ガス屋の窓口のような比較サービスで今の料金と比べるだけでいい。工事不要で切り替えられるケースがほとんどだ。月1,000〜3,000円の削減でも年間12,000〜36,000円になる。</p>
+
+<h2>保険：20代独身なら最低限でいい</h2>
+<p>社会保険でカバーされる範囲は想像以上に広い。高額療養費制度、傷病手当金、遺族年金。これらを確認したうえで、本当に足りない部分だけ民間保険で補う。月8,000円の保険料を2,000円に減らせれば、年間72,000円の削減になる。</p>
+
+<h2>支払い方法：クレカ1枚にまとめて自動化</h2>
+<p>固定費を1枚のクレジットカードに集約する。還元率1%でも年間3,000〜6,000円のポイントが貯まる。さらに明細が1ヶ所にまとまるので、家計管理アプリとの連携で支出が自動記録される。</p>
+
+<h2>全部終わったら家計管理アプリで「維持」する</h2>
+<p>見直しは一度やれば終わりだが、維持しないと元に戻る。マネーフォワード MEやZaimでクレカ明細を自動取得すれば、月末に5分チェックするだけで固定費の増減を把握できる。</p>
+
+<h2>見直し完了後の年間削減効果</h2>
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Annual Savings</div>
+  <p class="copy-stat-copy">すべて完了した場合の年間削減幅</p>
+  <p class="copy-stat-value">120,000〜300,000 <span>円 / 年</span></p>
+  <p class="copy-stat-note">スマホ代とサブスクだけでも年5〜10万円の効果が出る</p>
+</div>
+
+<h2>まとめ：チェックリストを上から潰すだけ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>スマホ代 → サブスク → 電気ガス → 保険 → クレカ → 家計管理の順に確認</li>
+    <li>やり残しがある項目から今日着手する</li>
+    <li>見直しが終わったら家計管理アプリで仕組み化して維持する</li>
+    <li>全項目完了で年間12〜30万円の固定費削減が実現する</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Take Action</p>
+  <p class="copy-cta-title">まだスマホ代を見直していないなら、ここから最初の一歩を踏み出す。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
+</div>
+`;
+
 export const posts: Post[] = [
+  {
+    slug: "koteihi-checklist-before-apply",
+    title:
+      "固定費の見直し実行チェックリスト — やり残しゼロで毎月の支出を確定させる",
+    date: "2026-03-18",
+    category: "節約術",
+    excerpt:
+      "固定費の見直しが全部終わったか、1項目ずつチェック。スマホ代・サブスク・電気ガス・保険・クレカ・家計管理の完了確認と、残りの行動を整理する。",
+    content: setsuyakuChecklistContent,
+    articleType: "申込前記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "kakeibo-app-kouritu-guide",
+    title:
+      "家計管理アプリはどれを使う？固定費の見える化に向く無料ツールを比較",
+    date: "2026-03-18",
+    category: "節約術",
+    excerpt:
+      "固定費を見直したあとは、管理を仕組み化する。マネーフォワード ME、Zaim、OsidOriの3つを比較して、固定費の見える化に向くアプリを整理。",
+    content: kakeiboAppGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "koteihi-minaoshi-zenmap",
+    title:
+      "固定費の見直しは何から？スマホ・光熱費・サブスク・保険の優先順位を整理",
+    date: "2026-03-18",
+    category: "節約術",
+    excerpt:
+      "固定費の見直しを全体マップにして整理。スマホ代、サブスク、電気ガス、保険の優先順位と、年間10〜30万円の削減効果を確認。",
+    content: koteihiZenmapContent,
+    articleType: "入口記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "hoken-soudan-check-before",
+    title:
+      "保険相談に行く前に確認すること。無料相談で損しないための3つのチェック",
+    date: "2026-03-18",
+    category: "保険",
+    excerpt:
+      "保険の無料相談は便利だが、何も準備せずに行くとすすめられるまま契約しやすい。相談前に確認すべき3つのポイントを整理。",
+    content: hokenPreApplyContent,
+    articleType: "申込前記事",
+    moneyTopic: "保険",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "hoken-wakate-hitsuyou-fuyo",
+    title:
+      "20代に保険は必要？入るべき人と不要な人の判断軸を整理",
+    date: "2026-03-18",
+    category: "保険",
+    excerpt:
+      "保険が全員に必要なわけではない。独身会社員、フリーランス、既婚者の状況別に、入るべきケースと不要なケースを切り分けて整理。",
+    content: hokenComparisonContent,
+    articleType: "比較記事",
+    moneyTopic: "保険",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "hoken-minaoshi-start-guide",
+    title:
+      "保険の見直しは何から始める？20代が最初に確認すべき3つのポイント",
+    date: "2026-03-18",
+    category: "保険",
+    excerpt:
+      "20代で保険に入りすぎている人は、毎月数千円〜1万円を安心料として払い続けている状態。公的保障・貯蓄・扶養の3点を確認すれば、必要な保険が見えてくる。",
+    content: hokenEntryContent,
+    articleType: "入口記事",
+    moneyTopic: "保険",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "wifi-vs-tethering-jitaku-guide",
+    title:
+      "自宅にWi-Fiは必要？テザリングで十分か判断する3つの基準",
+    date: "2026-03-18",
+    category: "固定費削減",
+    excerpt:
+      "一人暮らしで自宅Wi-Fiを引くべきか迷う人向け。通信量、在宅時間、住む期間の3つの基準で、テザリングか自宅回線かを判断する。",
+    content: wifiTetheringGuideContent,
+    articleType: "入口記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 45,
+  },
   {
     slug: "eo-hikari-fit-guide",
     title:
@@ -2075,11 +2849,12 @@ export const posts: Post[] = [
   },
   {
     slug: "kozafurikae-yamero-koteihi-cleca",
-    title: "【口座振替やめろ】固定費をクレカ1枚にまとめるだけで年間3万円浮く",
+    title:
+      "固定費はクレカ払いにまとめるべき？口座振替のままより管理しやすい理由",
     date: "2026-03-05",
     category: "固定費削減",
     excerpt:
-      "毎月きっちり引き落とされる固定費、ちゃんと「管理」できてますか？口座から何となく消えていく支払い、いくら払っているか即答できますか？クレカ1枚にまとめるだけで年間数万円のポイントが貯まる仕組みを解説。",
+      "固定費を見直すなら、まず支払い方法を整えるのが近道。スマホ代やサブスクをクレカにまとめるメリット、切り替えやすい固定費、次に決めるべきカード選びの軸を整理。",
     content: fixedCostCardContent,
     articleType: "入口記事",
     moneyTopic: "支払い導線",
@@ -2163,6 +2938,8 @@ const homeTopicPriority: Post["moneyTopic"][] = [
   "電力・ガス",
   "クレジットカード",
   "投資",
+  "保険",
+  "節約術",
 ];
 
 const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = {
@@ -2202,6 +2979,16 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     label: "固定費用クレカの選び方を見る",
     href: "/posts/credit-card-start-guide",
     description: "残した月額課金を1枚にまとめて、明細管理とポイント回収を同時に進める。",
+  },
+  保険: {
+    label: "通信費の見直しを始める",
+    href: "/posts/tsushinhi-minaoshi-start-guide",
+    description: "保険の見直しで浮いたお金を活かすなら、通信費から順に固定費全体を軽くする。",
+  },
+  節約術: {
+    label: "通信費の見直しを始める",
+    href: "/posts/tsushinhi-minaoshi-start-guide",
+    description: "全体マップを確認したら、まずは効果が出やすい通信費から始める。",
   },
 };
 
@@ -2278,15 +3065,37 @@ export function getNextJourneyPost(currentPost: Post): Post | undefined {
     return undefined;
   }
 
-  return journeyPosts[currentIndex + 1];
+  const currentStage = articleTypePriority[currentPost.articleType];
+  const nextStagePost = journeyPosts.find(
+    (post, index) =>
+      index > currentIndex &&
+      articleTypePriority[post.articleType] > currentStage,
+  );
+
+  return nextStagePost ?? journeyPosts[currentIndex + 1];
+}
+
+export function getAdjacentPosts(
+  currentPost: Post,
+): { prev: Post | undefined; next: Post | undefined } {
+  const journeyPosts = getTopicJourney(currentPost);
+  const idx = journeyPosts.findIndex((p) => p.slug === currentPost.slug);
+
+  return {
+    prev: idx > 0 ? journeyPosts[idx - 1] : undefined,
+    next: idx >= 0 && idx < journeyPosts.length - 1
+      ? journeyPosts[idx + 1]
+      : undefined,
+  };
 }
 
 export function getPostPrimaryAction(post: Post): PostAction | undefined {
   if (post.slug === "kozafurikae-yamero-koteihi-cleca") {
     return {
-      label: "クレジットカード比較を見る",
-      href: "/posts/daigakusei-credit-card-3sen",
-      description: "固定費用のカード候補を3枚まで絞って、そのまま次の判断に進む。",
+      label: "固定費用クレカの選び方を見る",
+      href: "/posts/credit-card-start-guide",
+      description:
+        "年会費無料と管理のしやすさを軸に、最初の1枚の決め方を確認する。",
     };
   }
 

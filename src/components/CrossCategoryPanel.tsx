@@ -109,6 +109,38 @@ const crossCategorySteps: Record<string, CrossCategoryStep[]> = {
       linkLabel: "電気・ガスの見直しを見る",
     },
   ],
+  保険: [
+    {
+      label: "通信費から見直す",
+      description:
+        "保険で浮いたお金を活かすなら、次は通信費を見直すと月数千円の追加削減が見込める。",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
+    },
+    {
+      label: "支払いをクレカにまとめる",
+      description:
+        "残った固定費をクレカ1枚にまとめて、明細管理とポイント回収を同時に進める。",
+      linkHref: "/posts/credit-card-start-guide",
+      linkLabel: "固定費用のクレカを選ぶ",
+    },
+  ],
+  節約術: [
+    {
+      label: "通信費から見直す",
+      description:
+        "固定費の全体像を把握したら、まずは効果が大きい通信費から着手する。",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
+    },
+    {
+      label: "電気・ガスも見直す",
+      description:
+        "通信費の次は電気代・ガス代。比較サイトで条件を入れるだけで候補が出る。",
+      linkHref: "/posts/denki-gas-start-guide",
+      linkLabel: "電気・ガスの見直しを見る",
+    },
+  ],
 };
 
 type CrossCategoryPanelProps = {

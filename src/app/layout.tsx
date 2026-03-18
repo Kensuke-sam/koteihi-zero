@@ -30,7 +30,7 @@ const serif = Zen_Old_Mincho({
 });
 
 const SITE_DESCRIPTION =
-  "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。";
+  "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。";
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.replace(
   /[^a-zA-Z0-9-]/g,
   "",

@@ -27,16 +27,32 @@ import {
 export const metadata: Metadata = {
   title: "固定費を減らしてお金を増やす研究所",
   description:
-    "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。",
+    "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。",
 };
 
 export default function Home() {
   const featuredPost = getFeaturedPost();
-  const quickStartPosts = getPriorityEntryPosts();
+  const quickStartPosts = getPriorityEntryPosts(6);
   const revenuePriorityPosts = sortPostsForRevenueFlow(posts).slice(0, 4);
-  const guidedArchivePosts = sortPostsForReadingFlow(posts).slice(0, 6);
-  const latestPosts = posts.slice(0, 6);
+  const guidedArchivePosts = sortPostsForReadingFlow(posts);
+  const latestPosts = posts.slice(0, 8);
   const overview = getOverview(posts);
+  const archiveStats = [
+    {
+      label: "全記事",
+      value: `${String(posts.length).padStart(2, "0")}本`,
+    },
+    {
+      label: "入口記事",
+      value: `${String(
+        posts.filter((post) => post.articleType === "入口記事").length,
+      ).padStart(2, "0")}本`,
+    },
+    {
+      label: "最終更新",
+      value: formatDate(latestPosts[0]?.date ?? posts[0]?.date ?? ""),
+    },
+  ];
   const categoryHubs = categories
     .filter((category) => category.slug !== "all")
     .map((category) => {
@@ -56,7 +72,7 @@ export default function Home() {
       name: SITE_NAME,
       url: BASE_URL,
       description:
-        "固定費を減らしてお金を増やす研究所。固定費削減、通信費、クレジットカード、投資の実践情報をお届けします。",
+        "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。",
       inLanguage: "ja-JP",
     },
     {
@@ -357,61 +373,115 @@ export default function Home() {
       />
 
       <section id="archive" className="space-y-5 scroll-mt-28">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="section-kicker">{homePageContent.archive.kicker}</p>
-            <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
-              {homePageContent.archive.title}
-            </h2>
+        <div className="paper-panel overflow-hidden rounded-[2rem] px-6 py-7 sm:px-8 sm:py-8">
+          <div className="absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_top_right,rgba(165,75,42,0.14),transparent_48%),radial-gradient(circle_at_top_left,rgba(39,70,58,0.12),transparent_42%)]" />
+          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="section-kicker">{homePageContent.archive.kicker}</p>
+              <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+                {homePageContent.archive.title}
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
+                {homePageContent.archive.body}
+              </p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3 lg:min-w-[29rem]">
+              {archiveStats.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-[1.25rem] border border-[rgba(20,32,21,0.08)] bg-[rgba(255,250,242,0.8)] px-4 py-4"
+                >
+                  <p className="text-[0.75rem] font-black uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 text-lg font-black text-[var(--ink)]">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
-            {homePageContent.archive.body}
-          </p>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-2">
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <section className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
-            <p className="section-kicker">Reading Flow</p>
-            <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
-              入口から読む
-            </h3>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
-              最初の理解から比較、申込前まで順に追いやすい並びです。記事タイプで迷う人は、こちらから入れば止まりにくいです。
-            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="section-kicker">Reading Flow</p>
+                <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+                  入口から順に追う
+                </h3>
+              </div>
+              <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+                理解から比較、申込前まで止まりにくい並びにしています。何から読むか迷うときは、ここから入れば十分です。
+              </p>
+            </div>
 
-            <div className="mt-6 grid gap-4">
+            <div className="mt-6 grid gap-3">
               {guidedArchivePosts.map((post, index) => (
                 <PostCard
                   key={post.slug}
                   post={post}
-                  compact
+                  variant="archive"
                   tone="forest"
-                  className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
+                  className={`reveal ${index % 2 === 1 ? "lg:translate-y-2" : ""}`}
                 />
               ))}
             </div>
           </section>
 
-          <section className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
-            <p className="section-kicker">Latest Updates</p>
-            <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
-              更新順で見る
-            </h3>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)]">
-              直近で手を入れた記事から見たいときはこちらです。更新日ベースで追いたい人向けに、新しい順のまま残しています。
-            </p>
+          <div className="grid gap-5">
+            <section className="paper-panel rounded-[1.75rem] px-6 py-7 sm:px-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="section-kicker">Latest Updates</p>
+                  <h3 className="display-face mt-3 text-2xl font-semibold leading-tight text-[var(--ink)]">
+                    更新順で見る
+                  </h3>
+                </div>
+                <p className="max-w-md text-sm leading-7 text-[var(--ink-muted)]">
+                  新しく直した記事から追いたい人向けに、更新日の新しい順でも残しています。
+                </p>
+              </div>
 
-            <div className="mt-6 grid gap-4">
-              {latestPosts.map((post, index) => (
-                <PostCard
-                  key={post.slug}
-                  post={post}
-                  compact
-                  className={`reveal ${index % 2 === 1 ? "lg:translate-y-4" : ""}`}
-                />
-              ))}
-            </div>
-          </section>
+              <div className="mt-6 grid gap-3">
+                {latestPosts.map((post, index) => (
+                  <PostCard
+                    key={post.slug}
+                    post={post}
+                    variant="archive"
+                    className={`reveal ${index % 2 === 1 ? "lg:translate-y-2" : ""}`}
+                  />
+                ))}
+              </div>
+            </section>
+
+            <section className="ink-panel rounded-[1.75rem] px-6 py-6 sm:px-8">
+              <p className="ink-kicker">Browse By Topic</p>
+              <h3 className="display-face mt-3 text-2xl leading-tight text-[var(--ink-inverse)]">
+                先にテーマから絞る
+              </h3>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-[rgba(255,246,234,0.84)]">
+                支払い導線、通信費、電気ガス、保険。読みたい切り口が決まっているなら、カテゴリから入った方が一覧が散らかりません。
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                {categoryHubs.map((category) => (
+                  <Link
+                    key={category.slug}
+                    href={getCategoryPath(category.slug)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,246,234,0.16)] bg-[rgba(255,246,234,0.08)] px-4 py-2 text-sm font-bold text-[var(--ink-inverse)] transition hover:bg-[rgba(255,246,234,0.14)]"
+                  >
+                    <span>{category.label}</span>
+                    <span className="text-[rgba(255,246,234,0.72)]">
+                      {String(category.count).padStart(2, "0")}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </section>
       </div>

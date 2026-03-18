@@ -18,6 +18,7 @@ import {
   getOfferSalesContext,
 } from "@/lib/offers";
 import {
+  getAdjacentPosts,
   getPostBySlug,
   getPostPrimaryAction,
   getRelatedPosts,
@@ -29,7 +30,15 @@ import {
   homePageContent,
 } from "@/lib/site-content";
 import { BASE_URL, SITE_NAME } from "@/lib/constants";
-import { sanitizePostHtml } from "@/lib/sanitize-post-html";
+import {
+  extractTableOfContents,
+  injectHeadingIds,
+  sanitizePostHtml,
+} from "@/lib/sanitize-post-html";
+import BackToTop from "@/components/BackToTop";
+import ReadingProgressBar from "@/components/ReadingProgressBar";
+import ShareButtons from "@/components/ShareButtons";
+import TableOfContents from "@/components/TableOfContents";
 
 type PageProps = {
   params: Promise<{
@@ -120,8 +129,11 @@ export default async function PostPage({ params }: PageProps) {
           emphasis: directOfferContext?.decisionWindow,
         }
       : undefined;
+  const { prev: prevPost, next: nextPost } = getAdjacentPosts(post);
   const faqItems = getFAQForPost(post.slug);
-  const sanitizedContent = sanitizePostHtml(post.content);
+  const toc = extractTableOfContents(post.content);
+  const contentWithIds = injectHeadingIds(post.content, toc);
+  const sanitizedContent = sanitizePostHtml(contentWithIds);
   const primaryActionLinkProps = primaryAction?.external
     ? {
         target: "_blank",
@@ -141,6 +153,9 @@ export default async function PostPage({ params }: PageProps) {
     ? `${primaryAction?.description} 先に条件確認だけ済ませるなら、${directOfferContext.decisionWindow}です。`
     : primaryAction?.description;
 
+  const plainText = post.content.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
+  const readingMinutes = Math.max(1, Math.round(plainText.length / 600));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -158,6 +173,8 @@ export default async function PostPage({ params }: PageProps) {
         name: post.category,
       },
     ],
+    wordCount: plainText.length,
+    timeRequired: `PT${readingMinutes}M`,
     datePublished: post.date,
     dateModified: post.date,
     isAccessibleForFree: true,
@@ -239,6 +256,8 @@ export default async function PostPage({ params }: PageProps) {
         />
       ) : null}
 
+      <ReadingProgressBar />
+
       <div className="space-y-6 sm:space-y-8">
         <nav aria-label="パンくずリスト">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--ink-subtle)]">
@@ -280,8 +299,8 @@ export default async function PostPage({ params }: PageProps) {
 
         <section className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
           <div className="ink-panel reveal rounded-[2rem] px-6 py-7 sm:px-8 sm:py-10">
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.52fr)] lg:items-center">
-              <div>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(220px,18rem)] lg:items-end">
+              <div className="lg:col-span-2">
                 <p className="ink-kicker">Editorial Note</p>
                 <div className="ink-meta mt-6 flex flex-wrap items-center gap-3 text-xs font-bold">
                   <Link
@@ -290,21 +309,28 @@ export default async function PostPage({ params }: PageProps) {
                   >
                     {post.category}
                   </Link>
+                  <span className="rounded-full border border-[rgba(255,246,234,0.22)] px-2.5 py-0.5 text-[0.68rem]">
+                    {post.articleType}
+                  </span>
                   <span>{formatDate(post.date)}</span>
+                  <span className="opacity-40">|</span>
+                  <span>約{readingMinutes}分で読める</span>
                 </div>
-                <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.2] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
+                <h1 className="display-face mt-6 text-3xl font-semibold leading-[1.24] [text-wrap:pretty] text-[var(--ink-inverse)] sm:text-4xl lg:text-[2.8rem]">
                   {post.title}
                 </h1>
-                <p className="ink-copy mt-5 max-w-3xl text-sm leading-8 sm:text-base">
-                  {post.excerpt}
-                </p>
               </div>
+
+              <p className="ink-copy max-w-3xl text-sm leading-8 sm:text-base">
+                {post.excerpt}
+              </p>
 
               <EditorialVisual
                 category={post.category}
                 articleType={post.articleType}
                 variant="feature"
                 dark
+                className="lg:justify-self-end lg:w-full lg:max-w-[18rem]"
               />
             </div>
           </div>
@@ -409,14 +435,22 @@ export default async function PostPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <article className="paper-panel reveal reveal-delay rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
+        <article
+          data-reading-root
+          className="paper-panel reveal reveal-delay rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12 lg:px-14"
+        >
           <div className="mx-auto max-w-3xl">
+            <TableOfContents items={toc} />
             <div
               className="rich-copy mt-2"
               dangerouslySetInnerHTML={{ __html: sanitizedContent }}
             />
           </div>
         </article>
+
+        <div className="flex justify-end px-2">
+          <ShareButtons title={post.title} slug={post.slug} />
+        </div>
 
         {directOffer ? (
           <OfferMomentumPanel
@@ -480,6 +514,42 @@ export default async function PostPage({ params }: PageProps) {
           </section>
         ) : null}
 
+        {(prevPost || nextPost) ? (
+          <nav
+            aria-label="前後の記事"
+            className="grid gap-4 sm:grid-cols-2"
+          >
+            {prevPost ? (
+              <Link
+                href={`/posts/${prevPost.slug}`}
+                className="paper-panel group rounded-[1.5rem] px-5 py-5 transition hover:-translate-y-0.5"
+              >
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+                  ← 前の記事
+                </p>
+                <p className="mt-2 text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                  {prevPost.title}
+                </p>
+              </Link>
+            ) : (
+              <div />
+            )}
+            {nextPost ? (
+              <Link
+                href={`/posts/${nextPost.slug}`}
+                className="paper-panel group rounded-[1.5rem] px-5 py-5 text-right transition hover:-translate-y-0.5"
+              >
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+                  次の記事 →
+                </p>
+                <p className="mt-2 text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                  {nextPost.title}
+                </p>
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
+
         <div className="flex items-center justify-center pt-2 pb-16">
           <Link
             href="/#archive"
@@ -506,6 +576,8 @@ export default async function PostPage({ params }: PageProps) {
           categoryLabel={post.category}
         />
       ) : null}
+
+      <BackToTop />
     </>
   );
 }

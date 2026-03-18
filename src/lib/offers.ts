@@ -288,6 +288,13 @@ export const offerIdsByPostSlug: Record<string, string[]> = {
   "dmm-kabu-fit-guide": ["dmm-fx", "dmm-kabu"],
   "dmm-kabu-check-before-apply": ["dmm-fx", "dmm-kabu"],
   "kozafurikae-yamero-koteihi-cleca": ["epos-card", "eo-hikari"],
+  "wifi-vs-tethering-jitaku-guide": ["biglobe-wimax", "eo-hikari"],
+  "hoken-minaoshi-start-guide": ["epos-card"],
+  "hoken-wakate-hitsuyou-fuyo": ["epos-card"],
+  "hoken-soudan-check-before": ["epos-card"],
+  "koteihi-minaoshi-zenmap": ["gas-window", "eo-hikari", "epos-card"],
+  "koteihi-checklist-before-apply": ["gas-window", "eo-hikari", "epos-card"],
+  "kakeibo-app-kouritu-guide": ["epos-card"],
 };
 
 export const offerIdsByCategoryLabel: Record<string, string[]> = {
@@ -296,6 +303,8 @@ export const offerIdsByCategoryLabel: Record<string, string[]> = {
   格安SIM: ["bb-excite-mobile", "dti-sim"],
   "電力・ガス": ["gas-window", "arcana-energy", "docomo-denki", "elpio-denki"],
   投資: ["dmm-fx", "dmm-kabu"],
+  保険: ["epos-card"],
+  節約術: ["gas-window", "eo-hikari", "epos-card"],
 };
 
 export const homeRankingIds = ["dmm-fx", "gas-window", "eo-hikari"];

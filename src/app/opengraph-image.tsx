@@ -140,7 +140,7 @@ export default function OpenGraphImage() {
                 maxWidth: 980,
               }}
             >
-              クレジットカード・固定費削減・支払い導線の最適化を、
+              通信費・電気ガス・保険・クレジットカードの見直しを、
               煽りではなく実務ベースで整理するメディア。
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function OpenGraphImage() {
               gap: 14,
             }}
           >
-            {["固定費削減", "クレジットカード", "家計改善"].map((label) => (
+            {["固定費削減", "通信費", "保険", "クレジットカード"].map((label) => (
               <div
                 key={label}
                 style={{
