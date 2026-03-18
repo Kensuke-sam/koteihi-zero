@@ -41,14 +41,19 @@ export default function Header() {
         </nav>
       </div>
 
-      <div className="border-t border-[var(--line)] bg-[rgba(255,250,242,0.7)]">
-        <div className="mx-auto max-w-6xl overflow-x-auto px-5 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-1 py-2">
+      <div className="header-category-strip border-t border-[var(--line)] bg-[rgba(255,250,242,0.7)]">
+        <div className="header-category-fade header-category-fade--left sm:hidden" />
+        <div className="header-category-fade header-category-fade--right sm:hidden" />
+        <div className="header-category-scroller mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div
+            className="header-category-row flex min-w-max items-center gap-1"
+            aria-label="カテゴリナビゲーション"
+          >
             {categoryNavItems.map((cat) => (
               <Link
                 key={cat.label}
                 href={cat.href}
-                className="category-pill whitespace-nowrap"
+                className="category-pill snap-start whitespace-nowrap"
               >
                 {cat.label}
               </Link>

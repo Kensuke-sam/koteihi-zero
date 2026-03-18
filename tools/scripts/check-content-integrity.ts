@@ -80,6 +80,8 @@ const moneyTopics = [
   "クレジットカード",
   "投資",
   "サブスク",
+  "保険",
+  "節約術",
 ] as const;
 
 function isValidIsoDate(value: string) {

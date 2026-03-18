@@ -36,12 +36,12 @@ const categoryThemes: Record<string, VisualTheme> = {
     tags: ["還元導線", "支払い統合", "候補比較"],
   },
   固定費削減: {
-    label: "固定費再設計",
+    label: "固定費見直し",
     accent: "#A54B2A",
     accentSoft: "rgba(165, 75, 42, 0.16)",
     secondary: "#27463A",
     secondarySoft: "rgba(39, 70, 58, 0.18)",
-    tags: ["口座振替見直し", "毎月の支出", "先に構造変更"],
+    tags: ["支払い先整理", "月額を把握", "先に仕組み化"],
   },
   格安SIM: {
     label: "通信費最適化",
@@ -94,9 +94,9 @@ const categoryThemes: Record<string, VisualTheme> = {
 };
 
 const articleTypeLabelMap = {
-  入口記事: "START",
-  比較記事: "COMPARE",
-  申込前記事: "CHECK",
+  入口記事: "入口",
+  比較記事: "比較",
+  申込前記事: "申込前",
 } as const;
 
 const variantClassMap = {
@@ -114,8 +114,20 @@ export default function EditorialVisual({
   className,
 }: EditorialVisualProps) {
   const theme = category ? categoryThemes[category] ?? defaultTheme : defaultTheme;
-  const articleTypeLabel = articleType ? articleTypeLabelMap[articleType] : "FLOW";
+  const articleTypeLabel = articleType ? articleTypeLabelMap[articleType] : "導線";
   const tags = variant === "card" ? theme.tags.slice(0, 2) : theme.tags;
+  const labelChipClassName =
+    variant === "card"
+      ? "px-2.5 py-1 text-[0.6rem] tracking-[0.12em]"
+      : "px-3 py-1 text-[0.68rem] tracking-[0.14em]";
+  const articleChipClassName =
+    variant === "card"
+      ? "px-2.5 py-1 text-[0.6rem] tracking-[0.12em]"
+      : "px-3 py-1 text-[0.66rem] tracking-[0.18em]";
+  const tagChipClassName =
+    variant === "card"
+      ? "px-2.5 py-1 text-[0.62rem]"
+      : "px-3 py-1 text-[0.68rem]";
 
   const style = {
     "--visual-accent": theme.accent,
@@ -151,13 +163,17 @@ export default function EditorialVisual({
       <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(var(--visual-grid)_1px,transparent_1px),linear-gradient(90deg,var(--visual-grid)_1px,transparent_1px)] [background-size:32px_32px]" />
 
       <div className="absolute left-4 top-4 flex items-center gap-2">
-        <span className="rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] px-3 py-1 text-[0.68rem] font-black tracking-[0.14em] text-[var(--visual-chip-text)]">
+        <span
+          className={`max-w-[calc(100%-7.5rem)] whitespace-nowrap rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] font-black text-[var(--visual-chip-text)] ${labelChipClassName}`}
+        >
           {theme.label}
         </span>
       </div>
 
       <div className="absolute right-4 top-4">
-        <span className="rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] px-3 py-1 text-[0.66rem] font-black tracking-[0.18em] text-[var(--visual-chip-text)]">
+        <span
+          className={`whitespace-nowrap rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] font-black text-[var(--visual-chip-text)] ${articleChipClassName}`}
+        >
           {articleTypeLabel}
         </span>
       </div>
@@ -248,7 +264,7 @@ export default function EditorialVisual({
         {tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] px-3 py-1 text-[0.68rem] font-bold text-[var(--visual-chip-text)]"
+            className={`whitespace-nowrap rounded-full border border-[var(--visual-line)] bg-[var(--visual-chip-bg)] font-bold text-[var(--visual-chip-text)] ${tagChipClassName}`}
           >
             {tag}
           </span>
