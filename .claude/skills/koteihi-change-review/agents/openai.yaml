@@ -1,7 +1,0 @@
-interface:
-  display_name: "変更レビュー"
-  short_description: "差分を技術面と記事運用面の両方からコミット前に確認する"
-  default_prompt: "Use $koteihi-change-review to review the current diff in this repo before commit or push."
-
-policy:
-  allow_implicit_invocation: true

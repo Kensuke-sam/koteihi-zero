@@ -17,9 +17,7 @@
 ## ディレクトリ構成
 
 ```
-.claude/
-  settings.local.json
-  skills/          ← AIワークフロー（スキル）
+skills/            ← AIワークフロー（スキル）
 docs/
   architecture.md  ← アーキテクチャ設計
   decisions/       ← 意思決定記録

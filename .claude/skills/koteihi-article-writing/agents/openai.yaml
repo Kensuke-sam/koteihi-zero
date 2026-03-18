@@ -1,7 +1,0 @@
-interface:
-  display_name: "記事本文作成"
-  short_description: "固定費ゼロの記事本文とHTML導線を既存形式で下書きする"
-  default_prompt: "Use $koteihi-article-writing to draft a 固定費ゼロ article with titles, body copy, and a final CTA."
-
-policy:
-  allow_implicit_invocation: true

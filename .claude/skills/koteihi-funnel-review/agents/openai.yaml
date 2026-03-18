@@ -1,7 +1,0 @@
-interface:
-  display_name: "導線レビュー"
-  short_description: "記事群の内部リンクと入口比較申込前の穴を優先順で洗う"
-  default_prompt: "Use $koteihi-funnel-review to inspect this repo for missing funnel steps, weak CTAs, and isolated articles."
-
-policy:
-  allow_implicit_invocation: true
