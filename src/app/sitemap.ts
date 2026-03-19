@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${BASE_URL}/start`,
+      lastModified: new Date(latestSiteUpdate),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/privacy`,
       lastModified: new Date(PRIVACY_UPDATED_AT),
       changeFrequency: "yearly",

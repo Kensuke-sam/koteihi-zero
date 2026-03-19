@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import {
+  ATTRIBUTION_STORAGE_KEY,
+  type CampaignAttribution,
+} from "@/lib/campaign-attribution";
 
 type TrackingPayload = {
   area:
@@ -12,7 +16,10 @@ type TrackingPayload = {
     | "post_sticky_offer"
     | "post_primary_cta"
     | "category_offer"
-    | "offer_banner";
+    | "offer_banner"
+    | "start_hero_offer"
+    | "start_route_offer"
+    | "start_route_article";
   label: string;
   destination: string;
   offerId?: string;
@@ -22,6 +29,14 @@ type TrackingPayload = {
   articleType?: string;
   rank?: number;
   variant?: "primary" | "secondary" | "sticky";
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
+  utmTerm?: string;
+  referrerHost?: string;
+  landingPath?: string;
+  firstSeenAt?: string;
 };
 
 type TrackedLinkProps = {
@@ -38,14 +53,29 @@ type AnalyticsWindow = Window & {
   gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
 };
 
+function readStoredAttribution(): CampaignAttribution | undefined {
+  if (typeof window === "undefined") {
+    return undefined;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as CampaignAttribution) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function sendTrackingEvent(payload: TrackingPayload) {
   if (typeof window === "undefined") {
     return;
   }
 
   const analyticsWindow = window as AnalyticsWindow;
+  const attribution = readStoredAttribution();
   const eventPayload = {
     ...payload,
+    ...attribution,
     path: window.location.pathname,
     timestamp: new Date().toISOString(),
   };

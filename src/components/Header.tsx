@@ -29,6 +29,9 @@ export default function Header() {
         </div>
 
         <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <Link href="/start" className="nav-pill">
+            5分で始める
+          </Link>
           <Link href="/#ranking" className="nav-pill ranking-nav-pill">
             ★ おすすめ案件
           </Link>

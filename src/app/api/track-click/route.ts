@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 type TrackClickPayload = {
+  eventName?: string;
   area?: string;
   label?: string;
   destination?: string;
@@ -13,6 +14,14 @@ type TrackClickPayload = {
   variant?: string;
   path?: string;
   timestamp?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
+  utmTerm?: string;
+  referrerHost?: string;
+  landingPath?: string;
+  firstSeenAt?: string;
 };
 
 export async function POST(request: Request) {
@@ -36,7 +45,7 @@ export async function POST(request: Request) {
 
   console.info(
     JSON.stringify({
-      type: "affiliate_click",
+      type: payload.eventName ?? "affiliate_click",
       ...payload,
     }),
   );
