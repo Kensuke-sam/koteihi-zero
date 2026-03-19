@@ -804,29 +804,25 @@ const homeInternetContent = `
 <p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
 
 <div class="my-8 rounded-[1.75rem] border border-[var(--line)] bg-[var(--paper)] px-6 py-7 sm:px-8">
-  <p class="text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">工事待ち・手間をなくしたい？</p>
+  <p class="text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">ネット回線選びは、この3つで決めればいい</p>
 
-  <div class="mt-6 grid gap-5 sm:grid-cols-2">
-    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
-      <span class="rounded-full border border-[rgba(165,75,42,0.3)] bg-[rgba(165,75,42,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--accent-deep)]">Yes（早く使いたい）</span>
-      <span class="my-3 h-6 w-[2px] bg-[rgba(165,75,42,0.2)]"></span>
-      <span class="rounded-2xl border border-[rgba(165,75,42,0.2)] bg-[var(--paper-strong)] px-5 py-3 text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">BIGLOBE WiMAX +5G</span>
-      <span class="mt-2 text-sm font-bold text-[var(--ink-soft)]">コンセントに挿すだけ</span>
+  <div class="mt-6 grid gap-4 lg:grid-cols-3">
+    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
+      <span class="w-fit rounded-full border border-[rgba(165,75,42,0.3)] bg-[rgba(165,75,42,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--accent-deep)]">早く使いたい</span>
+      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">BIGLOBE WiMAX +5G</span>
+      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">工事不要。コンセントに挿すだけで始めやすい。</p>
     </div>
 
-    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
-      <span class="rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">No（安定性を重視・長く住む）</span>
-      <span class="my-3 h-6 w-[2px] bg-[rgba(39,70,58,0.2)]"></span>
-      <div class="flex w-full flex-col gap-3 sm:flex-row">
-        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
-          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">Fon光</span>
-          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">首都圏など</span>
-        </div>
-        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
-          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">eo光</span>
-          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">関西圏</span>
-        </div>
-      </div>
+    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
+      <span class="w-fit rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">安定性を重視する</span>
+      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">Fon光</span>
+      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">首都圏など。長く住む予定なら候補に入れやすい。</p>
+    </div>
+
+    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
+      <span class="w-fit rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">関西で長く住む</span>
+      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">eo光</span>
+      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">関西圏。安定性を重視して自宅回線を固めたい人向け。</p>
     </div>
   </div>
 </div>
