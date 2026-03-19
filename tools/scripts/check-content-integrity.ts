@@ -453,6 +453,7 @@ async function validate(): Promise<ValidationResult> {
 
   const expectedStaticRoutes = new Set<string>([
     "/",
+    "/start",
     "/privacy",
     "/#archive",
     ...posts.map((post) => `/posts/${post.slug}`),
@@ -728,6 +729,7 @@ async function validate(): Promise<ValidationResult> {
   const sitemapPaths = new Set(sitemapFactory().map((entry) => toPath(entry.url)));
   const expectedSitemapPaths = new Set<string>([
     "/",
+    "/start",
     "/privacy",
     ...posts.map((post) => `/posts/${post.slug}`),
     ...[...expectedCategorySlugs].map((slug) => getCategoryPath(slug)),
