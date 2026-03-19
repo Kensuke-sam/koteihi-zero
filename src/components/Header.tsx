@@ -32,11 +32,14 @@ export default function Header() {
           <Link href="/start" className="nav-pill">
             5分で始める
           </Link>
-          <Link href="/#ranking" className="nav-pill ranking-nav-pill">
-            ★ おすすめ案件
+          <Link href="/#intent-map" className="nav-pill">
+            悩み別に探す
           </Link>
-          <Link href="/#quick-start" className="nav-pill">
-            最初に読む
+          <Link href="/#market-signals" className="nav-pill">
+            市場動向
+          </Link>
+          <Link href="/#ranking" className="nav-pill ranking-nav-pill">
+            ★ 比較候補
           </Link>
           <Link href="/#archive" className="nav-pill">
             記事一覧

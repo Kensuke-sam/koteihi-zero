@@ -79,6 +79,7 @@ function sendTrackingEvent(payload: TrackingPayload) {
     path: window.location.pathname,
     timestamp: new Date().toISOString(),
   };
+  const requestBody = JSON.stringify(eventPayload);
 
   analyticsWindow.dataLayer?.push({
     event: "affiliate_click",
@@ -87,12 +88,23 @@ function sendTrackingEvent(payload: TrackingPayload) {
 
   analyticsWindow.gtag?.("event", "affiliate_click", eventPayload);
 
+  if (
+    typeof navigator !== "undefined" &&
+    typeof navigator.sendBeacon === "function"
+  ) {
+    const body = new Blob([requestBody], { type: "application/json" });
+
+    if (navigator.sendBeacon("/api/track-click", body)) {
+      return;
+    }
+  }
+
   void fetch("/api/track-click", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(eventPayload),
+    body: requestBody,
     keepalive: true,
   }).catch(() => {
     return undefined;

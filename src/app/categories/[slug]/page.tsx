@@ -80,23 +80,37 @@ export async function generateMetadata({
     };
   }
 
+  const topicKeywords = Array.from(
+    new Set(categoryPosts.flatMap((post) => [post.moneyTopic, post.articleType])),
+  );
+  const categoryTitle = `${category.label}の見直し・比較ガイド`;
+  const categoryDescription = `${category.description} 最新${categoryPosts.length}本を、入口記事・比較記事・申込前記事までつなげて整理しています。`;
+
   return {
-    title: `${category.label}の記事一覧`,
-    description: category.description,
+    title: categoryTitle,
+    description: categoryDescription,
+    keywords: [
+      category.label,
+      `${category.label} 見直し`,
+      `${category.label} 比較`,
+      ...topicKeywords,
+      "固定費",
+      "節約",
+    ],
     alternates: {
       canonical: `${BASE_URL}${getCategoryPath(slug)}`,
     },
     openGraph: {
       type: "website",
       url: `${BASE_URL}${getCategoryPath(slug)}`,
-      title: `${category.label}の記事一覧`,
-      description: category.description,
+      title: `${categoryTitle} | ${SITE_NAME}`,
+      description: categoryDescription,
       locale: "ja_JP",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${category.label}の記事一覧`,
-      description: category.description,
+      title: `${categoryTitle} | ${SITE_NAME}`,
+      description: categoryDescription,
     },
   };
 }
