@@ -15,8 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${BASE_URL}/posts/${post.slug}`,
     lastModified: new Date(post.date),
-    changeFrequency: "monthly",
-    priority: 0.8,
+    changeFrequency: post.articleType === "申込前記事" ? "weekly" : "monthly",
+    priority:
+      post.articleType === "申込前記事"
+        ? 0.9
+        : post.articleType === "比較記事"
+          ? 0.85
+          : 0.8,
   }));
   const usedCategoryLabels = new Set(posts.map((post) => post.category));
   const categoryEntries: MetadataRoute.Sitemap = categories

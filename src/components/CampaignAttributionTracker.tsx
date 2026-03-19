@@ -6,6 +6,7 @@ import {
   ATTRIBUTION_STORAGE_KEY,
   buildCampaignAttribution,
   hasAttribution,
+  readPersistedAttribution,
   type CampaignAttribution,
 } from "@/lib/campaign-attribution";
 
@@ -14,25 +15,12 @@ type AnalyticsWindow = Window & {
   gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
 };
 
-function readStoredAttribution(): CampaignAttribution | undefined {
-  if (typeof window === "undefined") {
-    return undefined;
-  }
-
-  try {
-    const raw = window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as CampaignAttribution) : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 function persistAttribution(snapshot: CampaignAttribution) {
   if (typeof window === "undefined") {
     return;
   }
 
-  const existing = readStoredAttribution();
+  const existing = readPersistedAttribution();
   const hasExplicitCampaign = Boolean(
     snapshot.utmSource ||
       snapshot.utmCampaign ||

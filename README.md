@@ -58,6 +58,8 @@ graph TD
 
 AIが記事を書く際は、**この案件を優先して紹介すること**。
 
+追加でA8netから取りにいく候補は [`docs/a8net-needed-offers.md`](docs/a8net-needed-offers.md) で管理する。
+
 ---
 
 ## AFFILIATE_LINKS

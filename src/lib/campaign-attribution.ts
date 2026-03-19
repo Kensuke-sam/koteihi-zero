@@ -1,4 +1,5 @@
 export const ATTRIBUTION_STORAGE_KEY = "koteihi_zero_attribution_v1";
+export const ATTRIBUTION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30日
 
 export type StartFocus =
   | "utilities"
@@ -19,13 +20,42 @@ export type CampaignAttribution = {
 };
 
 function sanitizeValue(value: string | null | undefined): string | undefined {
-  const normalized = value?.trim();
+  const normalized = value?.trim().replace(/[\x00-\x1F\x7F]/g, "");
 
   if (!normalized) {
     return undefined;
   }
 
   return normalized.slice(0, 180);
+}
+
+export function readPersistedAttribution(): CampaignAttribution | undefined {
+  if (typeof window === "undefined") {
+    return undefined;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+
+    if (!raw) {
+      return undefined;
+    }
+
+    const parsed = JSON.parse(raw) as CampaignAttribution;
+
+    if (parsed.firstSeenAt) {
+      const age = Date.now() - new Date(parsed.firstSeenAt).getTime();
+
+      if (age > ATTRIBUTION_TTL_MS) {
+        window.localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+        return undefined;
+      }
+    }
+
+    return parsed;
+  } catch {
+    return undefined;
+  }
 }
 
 function getReferrerHost(referrer?: string): string | undefined {

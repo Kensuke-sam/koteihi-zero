@@ -23,6 +23,7 @@ import {
   getPostPrimaryAction,
   getRelatedPosts,
   posts,
+  shouldPrioritizeJourneyAction,
 } from "@/lib/posts";
 import {
   formatDate,
@@ -100,8 +101,12 @@ export default async function PostPage({ params }: PageProps) {
   const directOffer = postOffers[0];
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
   const primaryAction = getPostPrimaryAction(post);
+  const prioritizeJourneyAction = shouldPrioritizeJourneyAction(post);
   const showDirectOfferAlongsidePrimary = Boolean(
-    primaryAction && !primaryAction.affiliate && directOffer,
+    primaryAction &&
+      !primaryAction.affiliate &&
+      directOffer &&
+      !prioritizeJourneyAction,
   );
   const directOfferContext = directOffer
     ? getOfferSalesContext(directOffer)
@@ -117,18 +122,28 @@ export default async function PostPage({ params }: PageProps) {
         emphasis: postOffers[0]
           ? getOfferSalesContext(postOffers[0]).decisionWindow
           : undefined,
+        isAffiliate: true,
       }
-    : directOffer
+    : primaryAction && prioritizeJourneyAction
       ? {
-          label: directOffer.ctaLabel,
-          href: directOffer.ctaHref,
-          providerName: directOffer.provider,
-          offerId: directOffer.id,
-          offerName: directOffer.name,
-          supportingCopy: directOffer.keyBenefit,
-          emphasis: directOfferContext?.decisionWindow,
+          label: primaryAction.label,
+          href: primaryAction.href,
+          providerName: "次のステップ",
+          supportingCopy: primaryAction.description,
+          isAffiliate: false,
         }
-      : undefined;
+      : directOffer
+        ? {
+            label: directOffer.ctaLabel,
+            href: directOffer.ctaHref,
+            providerName: directOffer.provider,
+            offerId: directOffer.id,
+            offerName: directOffer.name,
+            supportingCopy: directOffer.keyBenefit,
+            emphasis: directOfferContext?.decisionWindow,
+            isAffiliate: true,
+          }
+        : undefined;
   const { prev: prevPost, next: nextPost } = getAdjacentPosts(post);
   const faqItems = getFAQForPost(post.slug);
   const toc = extractTableOfContents(post.content);
@@ -154,7 +169,11 @@ export default async function PostPage({ params }: PageProps) {
     : primaryAction?.description;
 
   const plainText = post.content.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
-  const readingMinutes = Math.max(1, Math.round(plainText.length / 600));
+  const readingMinutes = Math.max(1, Math.round(plainText.length / 400));
+
+  function safeJsonLd(data: object): string {
+    return JSON.stringify(data).replace(/<\//g, "<\\/");
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -243,16 +262,16 @@ export default async function PostPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       {faqJsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
         />
       ) : null}
 
@@ -570,7 +589,7 @@ export default async function PostPage({ params }: PageProps) {
           emphasis={stickyOffer.emphasis}
           offerId={stickyOffer.offerId}
           offerName={stickyOffer.offerName}
-          isAffiliate
+          isAffiliate={stickyOffer.isAffiliate}
           postSlug={post.slug}
           articleType={post.articleType}
           categoryLabel={post.category}

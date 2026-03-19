@@ -440,8 +440,182 @@ const communicationEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">スマホ代を下げるなら、次はDTI SIMとBB.exciteモバイルの違いを見て候補を絞る。</p>
-  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの比較記事を見る</a>
+  <p class="copy-cta-title">スマホ代を下げるなら、まずは楽天モバイル・Y!mobile・UQ mobile の違いから見て候補を絞る。</p>
+  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">定番3社の比較記事を見る</a>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Budget Option</p>
+  <p class="copy-cta-title">とにかく月額を軽くしたいなら、DTI SIM と BB.excite モバイルの安さ重視比較も確認する。</p>
+  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの節約比較を見る</a>
+</div>
+`;
+
+const majorSimComparisonContent = `
+<div class="copy-callout">
+  <p>「格安SIMに乗り換えたいけど、結局どこがいいか分からない」<br>
+  その迷いなら、まずは <strong>楽天モバイル</strong>、<strong>Y!mobile</strong>、<strong>UQ mobile</strong> の3社で十分です。2026年3月19日時点では、この3社が「使い放題」「割引込みの安さ」「バランス型」の代表になっています。<strong>最安値探しより先に、自分の使い方に合う型を選ぶ</strong>方が失敗しにくいです。</p>
+</div>
+
+<h2>結論：この3社は「安い順」ではなく、向いている人が違う</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>サービス</th>
+        <th>向いている人</th>
+        <th>強み</th>
+        <th>注意点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>楽天モバイル</strong></td>
+        <td>20GB超使う / 通話が多い</td>
+        <td>使った量で料金が変わり、20GB超は月3,278円。Rakuten Linkで国内通話無料</td>
+        <td>エリア相性は事前確認が必要</td>
+      </tr>
+      <tr>
+        <td><strong>Y!mobile</strong></td>
+        <td>家族割・光セット割を使える / 店舗サポートが欲しい</td>
+        <td>シンプル3 S/M/L で 5GB・30GB・35GB。割引が入ると実質負担がかなり下がる</td>
+        <td>単回線だと割高に見えやすい</td>
+      </tr>
+      <tr>
+        <td><strong>UQ mobile</strong></td>
+        <td>速度と料金のバランスを重視する</td>
+        <td>トクトクプラン2 は 5GB/30GB、コミコミプランバリューは 35GB + 10分通話込み</td>
+        <td>無制限ではないので大容量派は要確認</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>つまり、<strong>データ無制限寄りなら楽天、割引前提ならY!mobile、単回線でもバランスを取りやすいのがUQ mobile</strong> という見方でかなり整理できます。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">As of 2026-03-19</div>
+  <p class="copy-stat-copy">料金や通話特典の骨格だけ先に押さえる</p>
+  <p class="copy-stat-value">3社比較 <span>で十分</span></p>
+  <p class="copy-stat-note">細かいキャンペーンは変わりやすいので、最後は公式確認が前提</p>
+</div>
+
+<h2>2026年3月時点のざっくり料金イメージ</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>サービス</th>
+        <th>データ容量</th>
+        <th>月額目安（税込）</th>
+        <th>通話の特徴</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>楽天モバイル</strong></td>
+        <td>3GBまで / 20GBまで / 20GB超</td>
+        <td>1,078円 / 2,178円 / 3,278円</td>
+        <td>Rakuten Link 利用で国内通話無料</td>
+      </tr>
+      <tr>
+        <td><strong>Y!mobile</strong></td>
+        <td>5GB / 30GB / 35GB</td>
+        <td>3,058円 / 4,158円 / 5,258円</td>
+        <td>L は 1回10分以内の国内通話込み。割引適用時の下がり幅が大きい</td>
+      </tr>
+      <tr>
+        <td><strong>UQ mobile</strong></td>
+        <td>5GBまで / 30GBまで / 35GB</td>
+        <td>1,628円 / 2,728円 / 3,828円</td>
+        <td>コミコミプランバリューは1回10分以内の国内通話込み</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>楽天モバイルは「使った分で変動」、Y!mobile は「割引前提で強い」、UQ mobile は「容量と料金が読みやすい」という違いがあります。ここを理解すると、比較で迷いにくくなります。</p>
+
+<h2>楽天モバイルが向いている人</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Rakuten Fit</p>
+  <ul class="copy-feature-list">
+    <li><strong>20GBを超える月が多い</strong>。無制限寄りで使いたい</li>
+    <li><strong>通話が多い</strong>。Rakuten Link を使う前提で通話代を抑えたい</li>
+    <li><strong>固定回線を持たずにスマホ中心で回したい</strong></li>
+  </ul>
+</div>
+<p>通信量の上下が大きい人でも、楽天モバイルは料金が階段式なので整理しやすいです。とくに通話料まで含めて圧縮したい人にはかなり相性がいい。ただし、<strong>自宅や通勤先の電波相性は先に見るべき</strong>です。</p>
+<p>公式情報は <a href="https://network.mobile.rakuten.co.jp/terms/pdf/rakuten_mobile_voice_sim_pricelist.pdf?20241210=" target="_blank" rel="noopener noreferrer">楽天モバイル料金表</a> と <a href="https://network.mobile.rakuten.co.jp/service/rakuten-link/" target="_blank" rel="noopener noreferrer">Rakuten Link</a> を確認しておくとズレにくいです。</p>
+
+<h2>Y!mobile が向いている人</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Y!mobile Fit</p>
+  <ul class="copy-feature-list">
+    <li><strong>家族割・おうち割 光セット（A）を使える</strong></li>
+    <li><strong>店舗で相談しながら切り替えたい</strong></li>
+    <li><strong>30GB前後を使うが、楽天ほど無制限までは要らない</strong></li>
+  </ul>
+</div>
+<p>Y!mobile は単体最安というより、<strong>割引をきれいに乗せたときに強い</strong>タイプです。家族回線や固定回線が SoftBank 系なら候補としてかなり自然です。逆に、単回線で割引なしだと、UQ mobile や楽天モバイルの方が見やすいケースがあります。</p>
+<p>料金の最新整理は <a href="https://www.ymobile.jp/sp/guide/merit-demerit/plan/" target="_blank" rel="noopener noreferrer">Y!mobile の料金ガイド</a> で確認できます。</p>
+
+<h2>UQ mobile が向いている人</h2>
+<p>UQ mobile は、「楽天は少し尖っている」「Y!mobile は割引前提すぎる」と感じる人に合います。<strong>単回線でも形が分かりやすく、5GB・30GB・35GBの中から選びやすい</strong>のが強みです。</p>
+<ul>
+  <li>速度と料金のバランスを重視したい</li>
+  <li>5GBか30GBかで迷っている</li>
+  <li>35GB + 10分通話込みを素直に選びたい</li>
+</ul>
+<p>大きく迷わず選びたい人ほど UQ mobile は扱いやすいです。公式の現在情報は <a href="https://www.uqwimax.jp/mobile/newplan2025/" target="_blank" rel="noopener noreferrer">新プラン案内</a> と <a href="https://www.uqwimax.jp/mobile/plan/tokutoku2/" target="_blank" rel="noopener noreferrer">トクトクプラン2</a> を見ると把握しやすいです。</p>
+
+<h2>3分で決めるなら、この基準で十分</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>あなたの状況</th>
+        <th>最初に見る候補</th>
+        <th>理由</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>20GB超えが多い / 通話が多い</td>
+        <td><strong>楽天モバイル</strong></td>
+        <td>データ上限と通話コストをまとめて下げやすい</td>
+      </tr>
+      <tr>
+        <td>家族回線・光セット割が使える</td>
+        <td><strong>Y!mobile</strong></td>
+        <td>割引を乗せたときの実質負担が強い</td>
+      </tr>
+      <tr>
+        <td>単回線で30GB前後、無難に選びたい</td>
+        <td><strong>UQ mobile</strong></td>
+        <td>容量設計が読みやすく、バランスを取りやすい</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>もっと安さ重視で絞るなら別ルートもある</h2>
+<p>ここまで読んで「大手3社より、とにかく月額を軽くしたい」と感じたなら、DTI SIM や BB.excite モバイルのような節約寄りの比較も見た方がいいです。つまり、<strong>定番3社で型を決めるか、最安寄りでさらに削るか</strong>の2段階で考えると止まりにくいです。</p>
+<p><a href="/posts/kakuyasu-sim-dti-bbexcite-guide">DTI SIM と BB.excite モバイルの比較記事</a>も置いています。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>20GB超えや通話が多いなら楽天モバイル</li>
+    <li>家族割や光セット割を使えるなら Y!mobile</li>
+    <li>単回線でバランス良く選ぶなら UQ mobile</li>
+    <li>最安寄りを狙うなら DTI SIM / BB.excite モバイルも別ルートで確認する</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">候補が決まったら、乗り換え前の確認事項だけ先に潰してから動く。</p>
+  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の申込前チェックを見る</a>
 </div>
 `;
 
@@ -791,7 +965,156 @@ const utilityEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">電気・ガスは、どの導線から入るかを先に絞ると迷いにくい。</p>
+  <p class="copy-cta-title">一人暮らしでプロパンガスが高いと感じるなら、まずは電気とガスをどう分けて見るかを整理する。</p>
+  <a href="/posts/propane-gas-takai-hitori-guide" class="copy-link-button">光熱費の見直し入口を見る</a>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Alt Route</p>
+  <p class="copy-cta-title">すでに候補を比較したい段階なら、ドコモでんき・アルカナエナジー・ガス屋の窓口の使い分けから入る。</p>
+  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの比較記事を見る</a>
+</div>
+`;
+
+const propaneGasHighGuideContent = `
+<div class="copy-callout">
+  <p>「プロパンガス高すぎない？」と感じたら、その感覚はだいたい正しいです。<br>
+  一人暮らしだと使用量が少ないのに請求が重く見えやすく、しかも電気と違って比較の仕方が分かりにくい。だから止まりやすい。<strong>先に結論を言うと、電気は生活導線、プロパンガスは比較窓口で分けて考えると進めやすい</strong>です。</p>
+</div>
+
+<h2>結論：一人暮らしの光熱費は「電気」と「プロパンガス」を別ルートで見る</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>見直し対象</th>
+        <th>最初に見るもの</th>
+        <th>向いている人</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>電気代</strong></td>
+        <td>ドコモでんき Basic などの生活導線型</td>
+        <td>dポイント導線やカード還元をまとめたい人</td>
+      </tr>
+      <tr>
+        <td><strong>プロパンガス代</strong></td>
+        <td>ガス屋の窓口のような比較窓口</td>
+        <td>今のガス代が高い気がするが、自力比較が重い人</td>
+      </tr>
+      <tr>
+        <td><strong>両方まとめて</strong></td>
+        <td>契約確認 → 比較 → 申込前チェック</td>
+        <td>引っ越し後や更新後で、光熱費全体を整えたい人</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>電気とガスを同じ感覚で比べようとすると止まります。<strong>電気はポイント還元や管理導線、プロパンガスは料金差と比較窓口</strong>で考えると、一気に整理しやすくなります。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Market Signal</div>
+  <p class="copy-stat-copy">2025年6月公表の調査では、電力会社を乗り換えた経験がある人は 41.8%</p>
+  <p class="copy-stat-value">41.8% <span>切替経験あり</span></p>
+  <p class="copy-stat-note">理由の最多は「料金が高いから」。光熱費は価格不満で動きやすい市場です</p>
+</div>
+
+<h2>なぜ一人暮らしのプロパンガスは高く感じやすいのか</h2>
+<p>一人暮らしのプロパンガスは、使用量そのものより<strong>基本料金と単価の見えにくさ</strong>で重く感じやすいです。しかも都市ガスと違って「比較の仕方」を知らないまま払い続ける人が多い。</p>
+<ul>
+  <li>請求書を見ても、相場が分からない</li>
+  <li>賃貸でガス会社は変えられないと思い込んでいる</li>
+  <li>値上げ通知が来ても、そのまま払ってしまう</li>
+  <li>電気代と一緒に考えて、ガス側だけ比較が止まる</li>
+</ul>
+<p>ガス屋の窓口の公式サイトでも、<strong>「高いと感じている」「安くなるなら任せたい」「値上げ通知が来て困っている」</strong>人向けと明示されています。つまり、比較に慣れていない人を前提にしたサービスです。</p>
+
+<h2>電気はドコモでんき Basic のような生活導線型が見やすい</h2>
+<p>一人暮らしの電気代は、最安を当てにいくより、<strong>ふだん使う経済圏や支払い方法に寄せた方が管理しやすい</strong>です。ドコモでんき公式でも Basic は「お一人でお住まいの方」に向くプランとして案内されています。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Electric Route</p>
+  <ul class="copy-feature-list">
+    <li><strong>dポイント還元を取りたい</strong>。光熱費もカード明細もまとめたい</li>
+    <li><strong>手続きの分かりやすさを優先したい</strong>。Web から申込みしやすい</li>
+    <li><strong>電気は先に方向性だけ決めたい</strong>。細かい最安比較より生活導線重視</li>
+  </ul>
+</div>
+<p>ドコモでんき公式では「安定の電力供給であんしん」「お客さまの作業はありません」と案内していて、比較を重くしたくない人向けの入口として相性がいいです。</p>
+<p>＞＞<a href="https://denki.docomo.ne.jp/" target="_blank" rel="noopener noreferrer">ドコモでんきの公式ページを見る</a></p>
+
+<h2>プロパンガスは「自力比較」より比較窓口の方が進みやすい</h2>
+<p>プロパンガスは、最初から1社ずつ追うより、窓口型の方が止まりにくいです。ガス屋の窓口は公式サイトで<strong>平均30%削減</strong>、<strong>150,000世帯超の乗り換え実績</strong>、<strong>料金保証とアフターサポート</strong>を打ち出しています。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Gas Route</p>
+  <ul class="copy-feature-list">
+    <li><strong>今のプロパンガス代が高い気がする</strong>。まず相場感を持ちたい</li>
+    <li><strong>料金表や検針票の見方が分からない</strong>。比較の入口を1本化したい</li>
+    <li><strong>値上げ後の不安も残したくない</strong>。料金保証やアフターサポートまで見たい</li>
+  </ul>
+</div>
+<p>特に LP ガスは値上げ後の不安が残りやすいので、単に安い会社を出すだけでなく、<strong>変更後のフォローまであるか</strong>を見た方がいいです。ガス屋の窓口は「あんしん保証」とアフターサポートを明示しているので、比較初心者には入りやすいです。</p>
+<p>＞＞<a href="https://gasuyanomadoguchi.com/" target="_blank" rel="noopener noreferrer">ガス屋の窓口の公式ページを見る</a></p>
+
+<h2>賃貸でも、まずは変えられるか確認した方がいい</h2>
+<p>ここで止まる人が多いですが、<strong>「賃貸だから無理」と最初から決めない方がいい</strong>です。物件条件や契約形態で変わるので、少なくとも現在の契約名義、検針票、管理会社との関係は確認した方がいい。</p>
+<p>国の案内でも、切り替え前には契約期間、料金算定、解約条件、事業者の登録確認などをチェックすべきとされています。つまり、<strong>安そうだからで即決するのではなく、先に条件を把握する</strong>のが基本です。</p>
+
+<h2>一人暮らしなら、この順番で見れば十分</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>順番</th>
+        <th>やること</th>
+        <th>目的</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>直近の電気・ガス請求を出す</td>
+        <td>いま払っている金額と契約名義を把握する</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>電気は生活導線で候補を決める</td>
+        <td>ドコモでんきなど、先に方向性を固める</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>プロパンガスは比較窓口で相場を見る</td>
+        <td>自力比較を減らして前に進む</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>最後に契約条件と解約条件を確認する</td>
+        <td>乗り換えで損するのを防ぐ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>一人暮らしの光熱費は、電気とプロパンガスを同じ方法で比べない方が進めやすい</li>
+    <li>電気は生活導線型、プロパンガスは比較窓口型で見ると止まりにくい</li>
+    <li>LP ガスは料金差だけでなく、保証やアフターサポートまで見た方が安心</li>
+    <li>契約前は、契約名義・料金算定・解約条件を先に確認する</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">候補が見えたら、最後は契約条件と解約条件だけ先に潰してから動く。</p>
+  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの申込前チェックを見る</a>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Comparison Route</p>
+  <p class="copy-cta-title">電気側の候補も並べて比較したいなら、ドコモでんき・アルカナエナジー・ガス屋の窓口の使い分けを見る。</p>
   <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの比較記事を見る</a>
 </div>
 `;
@@ -2384,8 +2707,8 @@ const hokenPreApplyContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Step</p>
-  <p class="copy-cta-title">保険の見直しで浮いたお金は、固定費全体の見直しに使う。まずは通信費から着手する。</p>
-  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを見る</a>
+  <p class="copy-cta-title">保険の見直しで浮いたお金は、固定費全体の見直しに使う。まずはスマホ代の定番3社から着手する。</p>
+  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
 </div>
 `;
 
@@ -2493,8 +2816,8 @@ const koteihiZenmapContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">まずは通信費から。スマホ代と自宅ネット代を見直す順番を確認する。</p>
-  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
+  <p class="copy-cta-title">まずはスマホ代から。楽天モバイル・Y!mobile・UQ mobile の違いを見て候補を絞る。</p>
+  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
 </div>
 
 <div class="copy-cta">
@@ -2697,12 +3020,38 @@ const setsuyakuChecklistContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Take Action</p>
-  <p class="copy-cta-title">まだスマホ代を見直していないなら、ここから最初の一歩を踏み出す。</p>
-  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
+  <p class="copy-cta-title">まだスマホ代を見直していないなら、定番3社の違いから先に確認する。</p>
+  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
 </div>
 `;
 
 export const posts: Post[] = [
+  {
+    slug: "kakuyasu-sim-rakuten-uq-ymobile-guide",
+    title:
+      "格安SIMのおすすめはどこ？楽天モバイル・Y!mobile・UQ mobile を2026年3月時点で比較",
+    date: "2026-03-19",
+    category: "格安SIM",
+    excerpt:
+      "格安SIM選びで最初に比較すべき3社を整理。楽天モバイル・Y!mobile・UQ mobile の違いを、料金・通話・割引・向いている人で分かりやすく比較。",
+    content: majorSimComparisonContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 21,
+  },
+  {
+    slug: "propane-gas-takai-hitori-guide",
+    title:
+      "プロパンガスが高いと感じたら？一人暮らしの電気・ガス見直し順を整理",
+    date: "2026-03-19",
+    category: "電力・ガス",
+    excerpt:
+      "一人暮らしでプロパンガスが高いと感じた人向けに、電気とガスの見直し順を整理。ドコモでんきのような生活導線型と、ガス屋の窓口のような比較窓口型の使い分けをまとめました。",
+    content: propaneGasHighGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 21,
+  },
   {
     slug: "koteihi-checklist-before-apply",
     title:
@@ -3091,6 +3440,25 @@ export const articleTypePriority: Record<Post["articleType"], number> = {
   申込前記事: 2,
 };
 
+const prioritizedJourneyActionSlugs = new Set<string>([
+  "kakuyasu-sim-rakuten-uq-ymobile-guide",
+]);
+
+const curatedJourneyFlows = [
+  [
+    "tsushinhi-minaoshi-start-guide",
+    "kakuyasu-sim-rakuten-uq-ymobile-guide",
+    "kakuyasu-sim-dti-bbexcite-guide",
+    "tsushinhi-check-before-switch",
+  ],
+  [
+    "wifi-vs-tethering-jitaku-guide",
+    "hitori-gurashi-net-hikaku",
+    "eo-hikari-fit-guide",
+    "tsushinhi-check-before-switch",
+  ],
+] as const;
+
 const articleTypeLabels: Record<Post["articleType"], string> = {
   入口記事: "Step 1",
   比較記事: "Step 2",
@@ -3101,7 +3469,25 @@ export function getArticleStepLabel(articleType: Post["articleType"]): string {
   return articleTypeLabels[articleType];
 }
 
+export function shouldPrioritizeJourneyAction(post: Pick<Post, "slug">): boolean {
+  return prioritizedJourneyActionSlugs.has(post.slug);
+}
+
+function getCuratedJourneyFlow(postSlug: string) {
+  return curatedJourneyFlows.find((flow) =>
+    flow.some((slug) => slug === postSlug),
+  );
+}
+
 export function getTopicJourney(currentPost: Post): Post[] {
+  const curatedFlow = getCuratedJourneyFlow(currentPost.slug);
+
+  if (curatedFlow) {
+    return curatedFlow
+      .map((slug) => getPostBySlug(slug))
+      .filter((post): post is Post => Boolean(post));
+  }
+
   return posts
     .filter((post) => post.moneyTopic === currentPost.moneyTopic)
     .sort((a, b) => {
@@ -3117,6 +3503,11 @@ export function getTopicJourney(currentPost: Post): Post[] {
 }
 
 export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
+  const curatedJourneyFlow = getCuratedJourneyFlow(currentPost.slug);
+  const curatedJourneySlugs = curatedJourneyFlow
+    ? new Set<string>(curatedJourneyFlow)
+    : undefined;
+
   return posts
     .filter((post) => post.slug !== currentPost.slug)
     .map((post) => {
@@ -3126,8 +3517,10 @@ export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
         posts.length - posts.findIndex((item) => item.slug === post.slug),
       );
 
-      if (post.moneyTopic === currentPost.moneyTopic) {
-        score += 100;
+      if (curatedJourneySlugs?.has(post.slug)) {
+        score += 140;
+      } else if (post.moneyTopic === currentPost.moneyTopic) {
+        score += curatedJourneySlugs ? 20 : 100;
       }
 
       if (post.category === currentPost.category) {
@@ -3200,24 +3593,38 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     description: "残した月額課金を1枚にまとめて、明細管理とポイント回収を同時に進める。",
   },
   保険: {
-    label: "通信費の見直しを始める",
-    href: "/posts/tsushinhi-minaoshi-start-guide",
-    description: "保険の見直しで浮いたお金を活かすなら、通信費から順に固定費全体を軽くする。",
+    label: "スマホ代の定番3社を見る",
+    href: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
+    description: "保険の見直しで浮いたお金を活かすなら、まずはスマホ代の候補を3社で絞る。",
   },
   節約術: {
-    label: "通信費の見直しを始める",
-    href: "/posts/tsushinhi-minaoshi-start-guide",
-    description: "全体マップを確認したら、まずは効果が出やすい通信費から始める。",
+    label: "スマホ代の定番3社を見る",
+    href: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
+    description: "全体マップを確認したら、まずは効果が出やすいスマホ代から始める。",
   },
+};
+
+const priorityPostSlugByTopic: Partial<Record<Post["moneyTopic"], string>> = {
+  通信費: "kakuyasu-sim-rakuten-uq-ymobile-guide",
 };
 
 export function getPriorityEntryPosts(limit = 4): Post[] {
   return homeTopicPriority
-    .map((topic) =>
-      posts.find(
-        (post) => post.moneyTopic === topic && post.articleType === "入口記事",
-      ),
-    )
+    .map((topic) => {
+      const preferredSlug = priorityPostSlugByTopic[topic];
+      const preferredPost = preferredSlug
+        ? posts.find(
+            (post) => post.slug === preferredSlug && post.moneyTopic === topic,
+          )
+        : undefined;
+
+      return (
+        preferredPost ??
+        posts.find(
+          (post) => post.moneyTopic === topic && post.articleType === "入口記事",
+        )
+      );
+    })
     .filter((post): post is Post => Boolean(post))
     .slice(0, limit);
 }
@@ -3320,8 +3727,11 @@ export function getPostPrimaryAction(post: Post): PostAction | undefined {
 
   const nextJourneyPost = getNextJourneyPost(post);
   const primaryOffer = getPrimaryOfferForPost(post);
+  const shouldUseJourneyAction =
+    (post.articleType === "入口記事" || shouldPrioritizeJourneyAction(post)) &&
+    nextJourneyPost;
 
-  if (post.articleType === "入口記事" && nextJourneyPost) {
+  if (shouldUseJourneyAction) {
     const actionLabel =
       nextJourneyPost.articleType === "比較記事"
         ? "比較記事へ進む"

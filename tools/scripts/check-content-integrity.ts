@@ -33,6 +33,27 @@ type FAQItem = {
   answer: string;
 };
 
+type SearchIntentRoute = {
+  label: string;
+  headline: string;
+  description: string;
+  href: string;
+  ctaLabel: string;
+  stat: string;
+  statLabel: string;
+};
+
+type MarketSignal = {
+  title: string;
+  stat: string;
+  description: string;
+  implication: string;
+  href: string;
+  ctaLabel: string;
+  sourceLabel: string;
+  sourceHref: string;
+};
+
 type AffiliateOffer = {
   id: string;
   tag: string;
@@ -346,6 +367,13 @@ async function loadData() {
     extractConstExpression(offersSource, "homeSprintOfferIds"),
     [],
   );
+  const siteContentMod = unwrapModule(
+    await import("../../src/lib/site-content"),
+  ) as unknown as {
+    searchIntentRoutes: SearchIntentRoute[];
+    marketSignals: MarketSignal[];
+    homeFaqItems: FAQItem[];
+  };
   const sitemapFactory = unwrapModule(
     await import("../../src/app/sitemap"),
   ) as unknown as () => SitemapEntry[];
@@ -385,6 +413,7 @@ async function loadData() {
     homeRankingIds,
     homeStickyOfferId,
     homeSprintOfferIds,
+    ...siteContentMod,
     robotsFactory,
     sitemapFactory,
     categoryGenerateStaticParams: categoryPageMod.generateStaticParams,
@@ -408,8 +437,10 @@ async function validate(): Promise<ValidationResult> {
     getCategoryPath,
     getCategorySlug,
     homeRankingIds,
+    homeFaqItems,
     homeSprintOfferIds,
     homeStickyOfferId,
+    marketSignals,
     offerIdsByCategoryLabel,
     offerIdsByPostSlug,
     postGenerateMetadata,
@@ -417,6 +448,7 @@ async function validate(): Promise<ValidationResult> {
     posts,
     privacyMetadata,
     robotsFactory,
+    searchIntentRoutes,
     sitemapFactory,
   } = await loadData();
 
@@ -563,6 +595,80 @@ async function validate(): Promise<ValidationResult> {
       errors.push(
         `post "${post.slug}" has primary action to missing route "${primaryAction.href}"`,
       );
+    }
+  }
+
+  for (const [index, route] of searchIntentRoutes.entries()) {
+    if (route.label.trim().length === 0) {
+      errors.push(`searchIntentRoutes[${index}] has an empty label`);
+    }
+
+    if (route.headline.trim().length === 0) {
+      errors.push(`searchIntentRoutes[${index}] has an empty headline`);
+    }
+
+    if (route.description.trim().length === 0) {
+      errors.push(`searchIntentRoutes[${index}] has an empty description`);
+    }
+
+    if (route.ctaLabel.trim().length === 0) {
+      errors.push(`searchIntentRoutes[${index}] has an empty ctaLabel`);
+    }
+
+    if (route.stat.trim().length === 0 || route.statLabel.trim().length === 0) {
+      errors.push(`searchIntentRoutes[${index}] has an empty stat block`);
+    }
+
+    if (!expectedStaticRoutes.has(toInternalHrefKey(route.href))) {
+      errors.push(
+        `searchIntentRoutes[${index}] links to missing route "${route.href}"`,
+      );
+    }
+  }
+
+  for (const [index, signal] of marketSignals.entries()) {
+    if (signal.title.trim().length === 0) {
+      errors.push(`marketSignals[${index}] has an empty title`);
+    }
+
+    if (signal.description.trim().length === 0) {
+      errors.push(`marketSignals[${index}] has an empty description`);
+    }
+
+    if (signal.implication.trim().length === 0) {
+      errors.push(`marketSignals[${index}] has an empty implication`);
+    }
+
+    if (signal.ctaLabel.trim().length === 0) {
+      errors.push(`marketSignals[${index}] has an empty ctaLabel`);
+    }
+
+    if (signal.sourceLabel.trim().length === 0) {
+      errors.push(`marketSignals[${index}] has an empty sourceLabel`);
+    }
+
+    if (!signal.sourceHref.startsWith("https://")) {
+      errors.push(
+        `marketSignals[${index}] has non-https sourceHref "${signal.sourceHref}"`,
+      );
+    }
+
+    if (!expectedStaticRoutes.has(toInternalHrefKey(signal.href))) {
+      errors.push(`marketSignals[${index}] links to missing route "${signal.href}"`);
+    }
+  }
+
+  if (homeFaqItems.length === 0) {
+    warnings.push("homeFaqItems has no items");
+  }
+
+  for (const [index, item] of homeFaqItems.entries()) {
+    if (item.question.trim().length === 0) {
+      errors.push(`homeFaqItems[${index}] has an empty question`);
+    }
+
+    if (item.answer.trim().length === 0) {
+      errors.push(`homeFaqItems[${index}] has an empty answer`);
     }
   }
 
@@ -788,6 +894,9 @@ async function validate(): Promise<ValidationResult> {
       "category slug/label uniqueness",
       "post date format",
       "FAQ mappings",
+      "home intent routes",
+      "market signals",
+      "home FAQ items",
       "post primary actions",
       "post/category static params",
       "page metadata routes",

@@ -28,10 +28,13 @@ import {
   rankingContent,
 } from "@/lib/site-content";
 
+const HOME_PAGE_TITLE = "固定費見直し・節約・乗り換えガイド";
+const HOME_PAGE_DESCRIPTION =
+  "固定費の見直しを実務寄りに整理。格安SIM、電気・ガス、サブスク、クレジットカード、自宅ネットまで、料金比較と乗り換え前チェックをまとめています。";
+
 export const metadata: Metadata = {
-  title: "固定費見直し・節約・乗り換えガイド",
-  description:
-    "固定費の見直しを実務寄りに整理。格安SIM、電気・ガス、サブスク、クレジットカード、自宅ネットまで、料金比較と乗り換え前チェックをまとめています。",
+  title: HOME_PAGE_TITLE,
+  description: HOME_PAGE_DESCRIPTION,
   keywords: [
     "固定費 見直し",
     "固定費 節約",
@@ -47,16 +50,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: BASE_URL,
-    title: `${SITE_NAME} | 固定費見直し・節約・乗り換えガイド`,
-    description:
-      "固定費の見直しを実務寄りに整理。格安SIM、電気・ガス、サブスク、クレジットカード、自宅ネットまで、料金比較と乗り換え前チェックをまとめています。",
+    title: `${SITE_NAME} | ${HOME_PAGE_TITLE}`,
+    description: HOME_PAGE_DESCRIPTION,
     locale: "ja_JP",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | 固定費見直し・節約・乗り換えガイド`,
-    description:
-      "格安SIM、電気・ガス、サブスク、クレジットカード、自宅ネットまで、固定費見直しの入口をまとめたサイトです。",
+    title: `${SITE_NAME} | ${HOME_PAGE_TITLE}`,
+    description: HOME_PAGE_DESCRIPTION,
   },
 };
 
@@ -101,8 +102,7 @@ export default function Home() {
       "@type": "WebSite",
       name: SITE_NAME,
       url: BASE_URL,
-      description:
-        "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。",
+      description: HOME_PAGE_DESCRIPTION,
       inLanguage: "ja-JP",
     },
     {

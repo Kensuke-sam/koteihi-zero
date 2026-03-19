@@ -1,5 +1,17 @@
 import { NextResponse } from "next/server";
 
+function isValidDestination(destination: string | undefined): boolean {
+  if (!destination) return false;
+  if (destination.startsWith("/")) return true;
+
+  try {
+    const url = new URL(destination);
+    return url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 type TrackClickPayload = {
   eventName?: string;
   area?: string;
@@ -39,6 +51,13 @@ export async function POST(request: Request) {
   if (!payload.area || !payload.label || !payload.destination) {
     return NextResponse.json(
       { ok: false, error: "missing_fields" },
+      { status: 400 },
+    );
+  }
+
+  if (!isValidDestination(payload.destination)) {
+    return NextResponse.json(
+      { ok: false, error: "invalid_destination" },
       { status: 400 },
     );
   }

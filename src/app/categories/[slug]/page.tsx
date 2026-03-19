@@ -178,15 +178,19 @@ export default async function CategoryPage({ params }: PageProps) {
     ],
   };
 
+  function safeJsonLd(data: object): string {
+    return JSON.stringify(data).replace(/<\//g, "<\\/");
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
 
       <div className="space-y-6 sm:space-y-8">

@@ -2,41 +2,74 @@
 
 ## 実行順 1-10
 
-1. `https://koteihi-zero.com/start` を、X流入の共通着地ページとして使う。
-2. 投稿ごとに `utm_campaign` と `utm_content` を変えて、どの文面がクリックを生んだか判別する。
-3. 最初の3日間は「電気・ガス」「自宅ネット」「スマホ代」「支払いカード」の4軸だけで回す。
-4. 1投稿1メッセージに絞る。複数の節約テーマを1本に混ぜない。
-5. 一番強い導線は `x_utilities_reset`。次に `x_internet_move`、その次に `x_card_setup` を回す。
-6. 固定ポストは `/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=pinned01` に統一する。
-7. 反応が弱い投稿は削除せず、`utm_content` だけ変えて訴求角度を差し替える。
-8. 夜は悩み共感、朝は行動訴求、昼は比較訴求に寄せる。
-9. 記事単体へ直接流すのは、反応が出たテーマだけに限定する。
-10. クリックが出たテーマから追加投稿を連投して、勝ち筋を太くする。
+1. 入口は必ず `/start` に集約する。初動は記事直リンクを混ぜない。
+2. 投稿URLは `npm run x:links` で出す。`utm_campaign` と `utm_content` を必ず分ける。
+3. 最初の48時間は `電気・ガス` `自宅ネット` `スマホ代` `支払いカード` の4軸だけ回す。
+4. 朝は行動訴求、昼は比較訴求、夜は悩み共感で分ける。同じ切り口を連投しない。
+5. 固定ポストは `x_fast_start / pinned01` に統一する。プロフィール導線をブレさせない。
+6. 単発ポストは1本1メッセージに絞る。固定費の話を1投稿に詰め込まない。
+7. CTRが出たテーマだけ、同テーマで `post02` `post03` を追加する。弱いテーマは深追いしない。
+8. クリックが出たテーマは `/start` で先頭表示されるので、投稿文と着地内容を合わせて連投する。
+9. 記事直リンクへ切り替えるのは、テーマ勝ちが見えた後だけにする。初動は `/start` 優先。
+10. 毎日最後に、クリックが出た `utm_content` を確認して翌日の文面を差し替える。
+
+## CLI
+
+全体URLを出す:
+
+```bash
+npm run x:links
+```
+
+スマホ代ポストのURLを1本だけ出す:
+
+```bash
+npm run x:links -- --preset phone --content post03
+```
+
+任意のキャンペーン名で出す:
+
+```bash
+npm run x:links -- --campaign x_phone_reset --content post05
+```
 
 ## 投下URL
 
-- 共通入口: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=pinned01`
+- 固定ポスト: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=pinned01`
 - 電気・ガス: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_utilities_reset&utm_content=post01`
 - 自宅ネット: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_internet_move&utm_content=post01`
 - スマホ代: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_phone_reset&utm_content=post01`
 - 支払いカード: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_card_setup&utm_content=post01`
 - 投資導線: `https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_invest_after_cut&utm_content=post01`
 
+## 初動48時間
+
+### Day 1
+
+- 07:30 固定ポスト公開
+- 12:15 電気・ガス `x_utilities_reset / post01`
+- 20:30 スマホ代 `x_phone_reset / post01`
+
+### Day 2
+
+- 07:30 自宅ネット `x_internet_move / post01`
+- 12:15 支払いカード `x_card_setup / post01`
+- 20:30 反応が出たテーマの `post02`
+
 ## 固定ポスト案
 
 `PR`
 
-毎月の固定費って、
-節約を頑張るより
-「どこから触るか」を決めた方が早いです。
+節約を頑張る前に、
+固定費の順番だけ決めた方が早いです。
 
 電気・ガス
 自宅ネット
 スマホ代
 支払いカード
 
-この順路を5分で整理できる入口を作りました。
-迷ってる人はここからどうぞ。
+この4本を、迷わず触れる入口にまとめました。
+最初の1本はここからどうぞ。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=pinned01
 
@@ -46,13 +79,13 @@ https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fas
 
 `PR`
 
-一人暮らしで地味に重いの、
-家賃より先に「電気とガスを放置してること」だったりします。
+一人暮らしで光熱費が重いなら、
+電気とガスを同じやり方で見直さない方が早いです。
 
-検針票があれば、
-比較の入口まではかなり早いです。
+電気は生活導線で、
+ガスは比較窓口で見る。
 
-どこから見ればいいかだけ整理しました。
+その順番だけ整理しました。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_utilities_reset&utm_content=post01
 
@@ -60,11 +93,12 @@ https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_uti
 
 `PR`
 
-引っ越しのたびにネット契約で消耗するなら、
-「光回線にするか、工事なしにするか」だけ最初に決めるとかなり楽です。
+ネット代で消耗する人って、
+料金より先に
+「光回線か、工事なしか」
+を決めてないことが多いです。
 
-固定費を下げつつ、
-回線で失敗しにくい入口をまとめました。
+最初の分岐だけまとめました。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_internet_move&utm_content=post01
 
@@ -72,14 +106,15 @@ https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_int
 
 `PR`
 
-スマホ代、
-月6,000円を超えてるのに
-そのまま払い続けてる人はかなり多いです。
+スマホ代を下げたいなら、
+最初から細かい格安SIMを見なくていいです。
 
-格安SIMって情報が多すぎるので、
-最初は候補を2社に絞るだけで十分。
+まずは
+楽天モバイル
+Y!mobile
+UQ mobile
 
-入口を整理しました。
+この3社だけで十分です。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_phone_reset&utm_content=post01
 
@@ -89,30 +124,14 @@ https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_pho
 
 固定費の見直しって、
 何を削るかより先に
-「支払い先を1枚に寄せる」と進めやすいです。
+支払い先を1枚に寄せた方が進みます。
 
 明細がまとまると、
-要らない固定費が見つけやすくなります。
-
-最初の1枚の入口はこちら。
+残す固定費と切る固定費が見えやすいです。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_card_setup&utm_content=post01
 
-### 5. 比較訴求
-
-`PR`
-
-節約系の情報って多いけど、
-結局ほしいのは
-「今の自分なら何から触るべきか」
-だけだったりします。
-
-固定費の優先順位を、
-電気・ガス / 通信費 / クレカ / 投資まで一本化しました。
-
-https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=post02
-
-### 6. 共感訴求
+### 5. 共感訴求
 
 `PR`
 
@@ -120,32 +139,27 @@ https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fas
 放置してる固定費を1個見直す方が
 長く効くことが多いです。
 
-頑張る節約じゃなく、
-一度変えたら効き続ける項目だけ集めました。
+我慢より先に、
+一度変えたら効き続ける項目から触る。
+
+https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=post02
+
+### 6. 比較訴求
+
+`PR`
+
+節約の情報は多いけど、
+結局ほしいのって
+「今の自分は何から触るべきか」
+だけだったりします。
+
+優先順位を1本にまとめました。
 
 https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_fast_start&utm_content=post03
 
-### 7. 新生活訴求
+## 見る数字
 
-`PR`
-
-新生活でお金が消える人ほど、
-家具より前にネットと固定費を決めた方が後で楽です。
-
-家の固定費を先に軽くしておくと、
-毎月の余白がかなり変わります。
-
-https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_internet_move&utm_content=post02
-
-### 8. 投資への接続
-
-`PR`
-
-固定費を削る理由って、
-ただ我慢したいからじゃなくて
-「残ったお金の置き場を作りたいから」
-でもいいと思っています。
-
-削減から投資までの入口を1本にしました。
-
-https://koteihi-zero.com/start?utm_source=x&utm_medium=social&utm_campaign=x_invest_after_cut&utm_content=post01
+- まず見るのはクリック数とCTRだけ
+- クリックが出た `utm_campaign` を翌日も回す
+- `utm_content` 単位で文面を残すか差し替えるか決める
+- 反応が弱いテーマは止めて、勝ち筋に寄せる

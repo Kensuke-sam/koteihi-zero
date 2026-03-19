@@ -4,13 +4,16 @@ import { marketSignals } from "@/lib/site-content";
 export default function MarketSignalsSection() {
   return (
     <section id="market-signals" className="space-y-6 scroll-mt-28">
-      <div className="paper-panel overflow-hidden rounded-[2rem] px-6 py-7 sm:px-8 sm:py-8">
-        <div className="absolute inset-x-0 top-0 h-24 bg-[radial-gradient(circle_at_top_left,rgba(165,75,42,0.16),transparent_42%),radial-gradient(circle_at_top_right,rgba(39,70,58,0.12),transparent_38%)]" />
+      <div className="paper-panel relative overflow-hidden rounded-[2rem] px-6 py-7 sm:px-8 sm:py-8">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-24 bg-[radial-gradient(circle_at_top_left,rgba(165,75,42,0.16),transparent_42%),radial-gradient(circle_at_top_right,rgba(39,70,58,0.12),transparent_38%)]"
+        />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="section-kicker">Market Signals</p>
             <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
-              2026年3月時点で、需要が強い切り口だけを前に出す。
+              直近調査で、需要が強い切り口だけを前に出す。
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
               固定費の見直し市場は広いですが、実際に動く理由はかなり絞られます。直近の調査では、通信・電気・ネット・決済の4領域で「料金」「比較」「乗り換え」が強いままでした。

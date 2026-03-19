@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  ATTRIBUTION_STORAGE_KEY,
-  type CampaignAttribution,
+  readPersistedAttribution,
 } from "@/lib/campaign-attribution";
 
 type TrackingPayload = {
@@ -53,26 +52,13 @@ type AnalyticsWindow = Window & {
   gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
 };
 
-function readStoredAttribution(): CampaignAttribution | undefined {
-  if (typeof window === "undefined") {
-    return undefined;
-  }
-
-  try {
-    const raw = window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as CampaignAttribution) : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 function sendTrackingEvent(payload: TrackingPayload) {
   if (typeof window === "undefined") {
     return;
   }
 
   const analyticsWindow = window as AnalyticsWindow;
-  const attribution = readStoredAttribution();
+  const attribution = readPersistedAttribution();
   const eventPayload = {
     ...payload,
     ...attribution,

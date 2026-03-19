@@ -10,7 +10,11 @@ import {
   getFeaturedOffersForPost,
   getOfferSalesContext,
 } from "@/lib/offers";
-import { getPostBySlug } from "@/lib/posts";
+import {
+  getArticleStepLabel,
+  getPostBySlug,
+  getTopicJourney,
+} from "@/lib/posts";
 
 type StartPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -42,14 +46,14 @@ const startRoutes: StartRouteDefinition[] = [
     kicker: "固定費インパクト大",
     title: "電気・ガスをまとめて見直す",
     summary:
-      "家の固定費を一気に触りたいなら、検針票ベースで比較しやすい電気・ガスから先に進めるのが速いです。",
-    signal: "一人暮らしでも同棲でも、毎月の請求が重いと感じるならここが優先。",
+      "家の固定費を一気に触りたいなら、一人暮らしの電気とプロパンガスをどう分けて見るかから整理すると速いです。",
+    signal: "電気代やガス代が高い、検針票を見るたびに重いと感じるならここが優先。",
     steps: [
-      "入口記事で比較の考え方だけ先に整理する",
-      "検針票が手元にある状態で候補を確認する",
-      "条件が合えばそのまま比較に進む",
+      "入口記事で電気とガスの見直し方を分けて整理する",
+      "検針票や請求明細が手元にある状態で候補を確認する",
+      "最後に契約条件だけ確認して進む",
     ],
-    articleSlug: "denki-gas-start-guide",
+    articleSlug: "propane-gas-takai-hitori-guide",
   },
   {
     id: "internet",
@@ -63,21 +67,21 @@ const startRoutes: StartRouteDefinition[] = [
       "住んでいる場所と使い方に合う候補を絞る",
       "提供エリアか月額条件を先に確認する",
     ],
-    articleSlug: "tsushinhi-minaoshi-start-guide",
+    articleSlug: "wifi-vs-tethering-jitaku-guide",
   },
   {
     id: "phone",
     kicker: "今月から軽くしやすい",
     title: "スマホ代を先に下げる",
     summary:
-      "毎月の支払いをすぐ軽くしたいなら、格安SIM比較が最短です。最初に候補を2社まで絞ると判断が楽になります。",
+      "毎月の支払いをすぐ軽くしたいなら、まずは楽天モバイル・Y!mobile・UQ mobile の定番3社から見るのが最短です。",
     signal: "大手キャリアのまま、月5,000円以上払っているなら優先度が高いです。",
     steps: [
-      "比較記事でプラン差だけを先に確認する",
-      "通話量とデータ量に合う候補を2社に絞る",
-      "月額だけでなく乗り換えやすさも見る",
+      "定番3社の違いを先に確認する",
+      "通話量とデータ量に合う候補を2社まで絞る",
+      "月額だけでなく割引条件も見る",
     ],
-    articleSlug: "kakuyasu-sim-dti-bbexcite-guide",
+    articleSlug: "kakuyasu-sim-rakuten-uq-ymobile-guide",
   },
   {
     id: "card",
@@ -181,10 +185,31 @@ export default async function StartPage({ searchParams }: StartPageProps) {
   const heroRoute = orderedRoutes[0];
   const heroOffer = heroRoute?.primaryOffer;
   const heroOfferContext = heroRoute?.offerContext;
+  const heroJourney = heroRoute ? getTopicJourney(heroRoute.post).slice(0, 4) : [];
+  const heroArticleHref = heroRoute ? `/posts/${heroRoute.post.slug}` : undefined;
   const socialLead =
     utmCampaign || utmContent
       ? "投稿経由で来た人向けに、遠回りしない順番だけを前に出しています。"
       : "最短で比較と申込判断まで進めたい人向けに、優先順位だけを前に出しています。";
+  const heroHighlights = [
+    {
+      label: "今の入口",
+      value: heroRoute?.title ?? "支出に近い項目から進める",
+      note: heroRoute?.summary ?? "迷ったら重い固定費から先に触る。",
+    },
+    {
+      label: "条件確認の目安",
+      value: heroOfferContext?.decisionWindow ?? "数分で確認",
+      note:
+        heroOfferContext?.pushReason ??
+        "候補を1つだけ開いて判断材料を増やす。",
+    },
+    {
+      label: "進め方",
+      value: "記事 → 条件確認",
+      note: "迷ったら1本読んで、温度感が合えばそのまま比較で十分です。",
+    },
+  ];
 
   return (
     <div className="space-y-8 pb-24 sm:space-y-12">
@@ -205,9 +230,27 @@ export default async function StartPage({ searchParams }: StartPageProps) {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#priority-route" className="action-button">
-                優先順位を決める
-              </Link>
+              {heroRoute && heroArticleHref ? (
+                <TrackedLink
+                  href={heroArticleHref}
+                  className="action-button"
+                  tracking={{
+                    area: "start_route_article",
+                    label: heroRoute.post.title,
+                    postSlug: heroRoute.post.slug,
+                    articleType: heroRoute.post.articleType,
+                    categoryLabel: heroRoute.post.category,
+                    variant: "primary",
+                    destination: heroArticleHref,
+                  }}
+                >
+                  最短ルートを見る
+                </TrackedLink>
+              ) : (
+                <Link href="#priority-route" className="action-button">
+                  優先順位を決める
+                </Link>
+              )}
               {heroOffer ? (
                 <TrackedLink
                   href={heroOffer.ctaHref}
@@ -226,6 +269,9 @@ export default async function StartPage({ searchParams }: StartPageProps) {
                   先に条件だけ確認する
                 </TrackedLink>
               ) : null}
+              <Link href="#priority-route" className="secondary-button">
+                ほかの入口も見る
+              </Link>
             </div>
           </div>
 
@@ -254,17 +300,19 @@ export default async function StartPage({ searchParams }: StartPageProps) {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {[
-                "迷ったら大きい固定費から触る",
-                "読む記事は1本だけでいい",
-                "案件確認は記事読了前でも可",
-              ].map((item) => (
+              {heroHighlights.map((item) => (
                 <div
-                  key={item}
+                  key={item.label}
                   className="paper-panel rounded-[1.4rem] px-5 py-5"
                 >
-                  <p className="text-sm font-bold leading-6 text-[var(--ink)]">
-                    {item}
+                  <p className="text-[0.72rem] font-black uppercase tracking-[0.14em] text-[var(--accent)]">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 text-sm font-bold leading-6 text-[var(--ink)]">
+                    {item.value}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
+                    {item.note}
                   </p>
                 </div>
               ))}
@@ -272,6 +320,122 @@ export default async function StartPage({ searchParams }: StartPageProps) {
           </div>
         </div>
       </section>
+
+      {heroRoute ? (
+        <section className="space-y-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="section-kicker">Fast Lane</p>
+              <h2 className="display-face mt-3 text-3xl font-semibold leading-tight text-[var(--ink)] sm:text-4xl">
+                {heroRoute.title}の最短ルートだけ追う。
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-[var(--ink-muted)]">
+              投稿から来た人は、全部読む必要はありません。今の悩みに近い流れだけ追って、温度感が合えばそのまま条件確認まで進めます。
+            </p>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
+            <div className="paper-panel rounded-[1.85rem] px-6 py-6 sm:px-8">
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                {heroJourney.map((post) => {
+                  const isCurrent = post.slug === heroRoute.post.slug;
+
+                  return (
+                    <div
+                      key={post.slug}
+                      className={`rounded-[1.4rem] border px-4 py-4 ${
+                        isCurrent
+                          ? "border-[rgba(165,75,42,0.22)] bg-[rgba(255,244,235,0.92)]"
+                          : "border-[var(--line)] bg-[rgba(255,250,242,0.72)]"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[var(--forest-soft)] px-2.5 py-1 text-[0.72rem] font-black tracking-[0.08em] text-[var(--forest)]">
+                          {getArticleStepLabel(post.articleType)}
+                        </span>
+                        {isCurrent ? (
+                          <span className="rounded-full bg-[rgba(165,75,42,0.12)] px-2.5 py-1 text-[0.72rem] font-black tracking-[0.08em] text-[var(--accent)]">
+                            今ここ
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="mt-3 text-sm font-bold leading-6 text-[var(--ink)]">
+                        {post.title}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="ink-panel rounded-[1.75rem] p-6 sm:p-7">
+              <p className="ink-kicker">Conversion Hint</p>
+              <p className="display-face mt-4 text-2xl leading-snug text-[var(--ink-inverse)]">
+                読了前でも、
+                <br />
+                条件確認していい。
+              </p>
+              <p className="ink-copy mt-4 text-sm leading-7">
+                {heroOfferContext?.bestFor ?? heroRoute.signal}
+              </p>
+              {heroOfferContext ? (
+                <div className="mt-5 rounded-[1.1rem] border border-[rgba(255,246,234,0.14)] bg-[rgba(255,246,234,0.08)] px-4 py-4">
+                  <p className="text-[0.72rem] font-black uppercase tracking-[0.14em] text-[rgba(255,246,234,0.68)]">
+                    迷いを減らすポイント
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-[var(--ink-inverse)]">
+                    {heroOfferContext.pushReason}
+                  </p>
+                  <p className="mt-2 text-xs leading-6 text-[rgba(255,246,234,0.74)]">
+                    {heroOfferContext.reassurance}
+                  </p>
+                </div>
+              ) : null}
+              <div className="mt-6 flex flex-wrap gap-3">
+                {heroArticleHref ? (
+                  <TrackedLink
+                    href={heroArticleHref}
+                    className="action-button"
+                    tracking={{
+                      area: "start_route_article",
+                      label: heroRoute.post.title,
+                      postSlug: heroRoute.post.slug,
+                      articleType: heroRoute.post.articleType,
+                      categoryLabel: heroRoute.post.category,
+                      variant: "secondary",
+                      destination: heroArticleHref,
+                    }}
+                  >
+                    入口記事を読む
+                  </TrackedLink>
+                ) : null}
+                {heroOffer ? (
+                  <TrackedLink
+                    href={heroOffer.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                    className="secondary-button"
+                    tracking={{
+                      area: "start_route_offer",
+                      label: heroOffer.ctaLabel,
+                      offerId: heroOffer.id,
+                      offerName: heroOffer.name,
+                      postSlug: heroRoute.post.slug,
+                      articleType: heroRoute.post.articleType,
+                      categoryLabel: heroRoute.post.category,
+                      variant: "secondary",
+                      destination: heroOffer.ctaHref,
+                    }}
+                  >
+                    条件だけ確認する
+                  </TrackedLink>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
