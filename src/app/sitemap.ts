@@ -2,7 +2,10 @@ import type { MetadataRoute } from "next";
 import { categories } from "@/lib/categories";
 import { BASE_URL } from "@/lib/constants";
 import { posts } from "@/lib/posts";
+import { parseSiteDate } from "@/lib/site-date";
+
 const PRIVACY_UPDATED_AT = "2026-03-06";
+const ABOUT_UPDATED_AT = "2026-04-01";
 
 function getLatestSiteUpdate() {
   const dates = posts.map((post) => post.date);
@@ -14,14 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestSiteUpdate = getLatestSiteUpdate();
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${BASE_URL}/posts/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: post.articleType === "申込前記事" ? "weekly" : "monthly",
-    priority:
-      post.articleType === "申込前記事"
-        ? 0.9
-        : post.articleType === "比較記事"
-          ? 0.85
-          : 0.8,
+    lastModified: parseSiteDate(post.date),
+    changeFrequency: "weekly",
+    priority: 0.8,
   }));
   const usedCategoryLabels = new Set(posts.map((post) => post.category));
   const categoryEntries: MetadataRoute.Sitemap = categories
@@ -30,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     )
     .map((category) => ({
       url: `${BASE_URL}/categories/${category.slug}`,
-      lastModified: new Date(latestSiteUpdate),
+      lastModified: parseSiteDate(latestSiteUpdate),
       changeFrequency: "weekly",
       priority: 0.7,
     }));
@@ -38,19 +36,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: BASE_URL,
-      lastModified: new Date(latestSiteUpdate),
+      lastModified: parseSiteDate(latestSiteUpdate),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${BASE_URL}/start`,
-      lastModified: new Date(latestSiteUpdate),
-      changeFrequency: "weekly",
-      priority: 0.9,
+      url: `${BASE_URL}/about`,
+      lastModified: parseSiteDate(ABOUT_UPDATED_AT),
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
     {
       url: `${BASE_URL}/privacy`,
-      lastModified: new Date(PRIVACY_UPDATED_AT),
+      lastModified: parseSiteDate(PRIVACY_UPDATED_AT),
       changeFrequency: "yearly",
       priority: 0.3,
     },

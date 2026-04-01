@@ -84,6 +84,12 @@ export default function Footer() {
                 記事一覧
               </Link>
               <Link
+                href="/about"
+                className="text-sm font-semibold text-[var(--ink-soft)] underline decoration-[rgba(165,75,42,0.28)] underline-offset-4 transition hover:text-[var(--accent)]"
+              >
+                運営者情報
+              </Link>
+              <Link
                 href="/privacy"
                 className="text-sm font-semibold text-[var(--ink-soft)] underline decoration-[rgba(165,75,42,0.28)] underline-offset-4 transition hover:text-[var(--accent)]"
               >
