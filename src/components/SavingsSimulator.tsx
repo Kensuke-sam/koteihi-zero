@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import TrackedLink from "@/components/TrackedLink";
 
 type SavingsCategory = {
@@ -33,10 +34,10 @@ const savingsCategories: SavingsCategory[] = [
     currentAvg: 5500,
     afterAvg: 3500,
     unit: "円/月",
-    offerLabel: "WiMAXを見る",
-    offerHref: "https://px.a8.net/svt/ejp?a8mat=4AZ8K3+C08PYQ+B4+2BD44I",
-    offerId: "biglobe-wimax",
-    offerName: "BIGLOBE WiMAX +5Gで工事なし回線を選ぶ",
+    offerLabel: "eo光の詳細を見る",
+    offerHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7SF6PE+3IIQ+5ZMCH",
+    offerId: "eo-hikari",
+    offerName: "eo光で自宅回線を固める",
   },
   {
     id: "electricity",
@@ -66,10 +67,10 @@ const savingsCategories: SavingsCategory[] = [
     currentAvg: 8000,
     afterAvg: 2000,
     unit: "円/月",
-    offerLabel: "見直し記事を見る",
-    offerHref: "/posts/hoken-minaoshi-start-guide",
-    offerId: "",
-    offerName: "",
+    offerLabel: "固定費をまとめて見直す",
+    offerHref: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM",
+    offerId: "gas-window",
+    offerName: "ガス屋の窓口でまとめて比較する",
   },
 ];
 
@@ -233,10 +234,13 @@ export default function SavingsSimulator() {
                 }
                 tracking={{
                   area: "offer_banner",
+                  slotId: `savings_simulator_${cat.id}`,
                   label: cat.offerLabel,
                   offerId: cat.offerId,
                   offerName: cat.offerName,
                   variant: "primary",
+                  funnelStep: "consider",
+                  segment: "balanced",
                   destination: cat.offerHref,
                 }}
               >
@@ -248,9 +252,9 @@ export default function SavingsSimulator() {
       </div>
 
       <p className="pr-disclosure mt-4">
-        &#x203B;
-        上記リンクにはアフィリエイト広告（PR）が含まれます。金額は一般的な目安であり、実際の節約額は契約内容により異なります。
+        ※金額は一般的な目安であり、実際の節約額は契約内容により異なります。
       </p>
+      <AffiliateComplianceNote className="mt-2" />
     </section>
   );
 }

@@ -1,0 +1,23 @@
+version: 1
+name: personal-codex-overrides-portable
+description: 特定リポジトリ配下でのみ有効化する、言語・PR運用・事前コンテキスト読込ルール
+applies_when:
+  repository_path_prefix:
+    - /Users/hanesoubukensuke/Documents/recup-scout-frontend-v3
+rules:
+  - id: commit-message-language
+    instruction: commit message は日本語で作成する
+    except_when:
+      - ユーザーが英語を明示したとき
+  - id: pr-japanese
+    instruction: PRタイトルとPR本文は日本語で作成する
+    except_when:
+      - ユーザーが英語を明示したとき
+  - id: preserve-existing-format
+    instruction: 既存ルールで接頭辞や形式が必要な場合は維持し、文面だけ日本語にする
+  - id: preload-private-context
+    instruction: コーディング作業前に .codex/private/context.md が存在すれば読んでから実装方針を決める
+    target_path: /Users/hanesoubukensuke/Documents/recup-scout-frontend-v3/.codex/private/context.md
+outside_scope_policy:
+  instruction: 対象リポジトリ以外ではこのrule packを適用しない
+

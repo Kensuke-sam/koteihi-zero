@@ -13,6 +13,7 @@ import {
   isValidCategorySlug,
 } from "@/lib/categories";
 import { BASE_URL, SITE_NAME } from "@/lib/constants";
+import { serializeJsonLd } from "@/lib/json-ld";
 import {
   posts,
   sortPostsForReadingFlow,
@@ -80,37 +81,23 @@ export async function generateMetadata({
     };
   }
 
-  const topicKeywords = Array.from(
-    new Set(categoryPosts.flatMap((post) => [post.moneyTopic, post.articleType])),
-  );
-  const categoryTitle = `${category.label}の見直し・比較ガイド`;
-  const categoryDescription = `${category.description} 最新${categoryPosts.length}本を、入口記事・比較記事・申込前記事までつなげて整理しています。`;
-
   return {
-    title: categoryTitle,
-    description: categoryDescription,
-    keywords: [
-      category.label,
-      `${category.label} 見直し`,
-      `${category.label} 比較`,
-      ...topicKeywords,
-      "固定費",
-      "節約",
-    ],
+    title: `${category.label}の記事一覧`,
+    description: category.description,
     alternates: {
       canonical: `${BASE_URL}${getCategoryPath(slug)}`,
     },
     openGraph: {
       type: "website",
       url: `${BASE_URL}${getCategoryPath(slug)}`,
-      title: `${categoryTitle} | ${SITE_NAME}`,
-      description: categoryDescription,
+      title: `${category.label}の記事一覧`,
+      description: category.description,
       locale: "ja_JP",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${categoryTitle} | ${SITE_NAME}`,
-      description: categoryDescription,
+      title: `${category.label}の記事一覧`,
+      description: category.description,
     },
   };
 }
@@ -178,19 +165,15 @@ export default async function CategoryPage({ params }: PageProps) {
     ],
   };
 
-  function safeJsonLd(data: object): string {
-    return JSON.stringify(data).replace(/<\//g, "<\\/");
-  }
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <div className="space-y-6 sm:space-y-8">

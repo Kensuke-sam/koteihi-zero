@@ -11,6 +11,10 @@ type StickyBottomCTAProps = {
   emphasis?: string;
   offerId?: string;
   offerName?: string;
+  recoveryLabel?: string;
+  recoveryHref?: string;
+  recoveryOfferId?: string;
+  recoveryOfferName?: string;
   isAffiliate: boolean;
   postSlug: string;
   articleType: string;
@@ -25,6 +29,10 @@ export default function StickyBottomCTA({
   emphasis,
   offerId,
   offerName,
+  recoveryLabel,
+  recoveryHref,
+  recoveryOfferId,
+  recoveryOfferName,
   isAffiliate,
   postSlug,
   articleType,
@@ -81,26 +89,55 @@ export default function StickyBottomCTA({
             </p>
           ) : null}
         </div>
-        <TrackedLink
-          href={ctaHref}
-          className="affiliate-cta-button affiliate-cta-button--accent w-full shrink-0 sm:w-auto"
-          target={linkProps.target}
-          rel={linkProps.rel}
-          tracking={{
-            area: "post_sticky_offer",
-            label: ctaLabel,
-            offerId,
-            offerName,
-            postSlug,
-            articleType,
-            categoryLabel,
-            variant: "sticky",
-            destination: ctaHref,
-          }}
-        >
-          {ctaLabel}
-          <span className="ml-2">&#x2192;</span>
-        </TrackedLink>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <TrackedLink
+            href={ctaHref}
+            className="affiliate-cta-button affiliate-cta-button--accent w-full shrink-0 sm:w-auto"
+            target={linkProps.target}
+            rel={linkProps.rel}
+            tracking={{
+              area: "post_sticky_offer",
+              slotId: "post_sticky_primary",
+              label: ctaLabel,
+              offerId,
+              offerName,
+              postSlug,
+              articleType,
+              categoryLabel,
+              variant: "sticky",
+              funnelStep: "recover",
+              segment: "balanced",
+              destination: ctaHref,
+            }}
+          >
+            {ctaLabel}
+            <span className="ml-2">&#x2192;</span>
+          </TrackedLink>
+          {recoveryLabel && recoveryHref ? (
+            <TrackedLink
+              href={recoveryHref}
+              className="secondary-button w-full shrink-0 px-4 py-2.5 text-sm sm:w-auto"
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              tracking={{
+                area: "post_sticky_offer",
+                slotId: "post_sticky_recovery",
+                label: recoveryLabel,
+                offerId: recoveryOfferId,
+                offerName: recoveryOfferName,
+                postSlug,
+                articleType,
+                categoryLabel,
+                variant: "secondary",
+                funnelStep: "recover",
+                segment: "balanced",
+                destination: recoveryHref,
+              }}
+            >
+              {recoveryLabel}
+            </TrackedLink>
+          ) : null}
+        </div>
       </div>
     </div>
   );

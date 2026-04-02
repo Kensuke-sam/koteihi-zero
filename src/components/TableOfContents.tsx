@@ -7,6 +7,20 @@ type TableOfContentsProps = {
   items: TocItem[];
 };
 
+function getHashIdFromLocation() {
+  const rawHash = window.location.hash.replace(/^#/, "");
+
+  if (!rawHash) {
+    return "";
+  }
+
+  try {
+    return decodeURIComponent(rawHash);
+  } catch {
+    return rawHash;
+  }
+}
+
 export default function TableOfContents({ items }: TableOfContentsProps) {
   const listId = useId();
   const [isOpen, setIsOpen] = useState(items.length <= 6);
@@ -22,7 +36,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
     const updateActiveHeading = () => {
       frameId = 0;
 
-      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      const hash = getHashIdFromLocation();
       let nextActiveId = items[0]?.id ?? "";
 
       for (const item of items) {

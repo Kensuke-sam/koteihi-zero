@@ -1,11 +1,9 @@
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
 import { getHomeRankingOffers } from "@/lib/offers";
-import { getPriorityEntryPosts } from "@/lib/posts";
 
 export default function NotFound() {
   const topOffer = getHomeRankingOffers()[0];
-  const featuredPosts = getPriorityEntryPosts(4);
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
@@ -34,20 +32,50 @@ export default function NotFound() {
         <div className="paper-panel rounded-[1.75rem] px-8 py-7">
           <p className="section-kicker">よく読まれている記事</p>
           <div className="mt-5 space-y-3">
-            {featuredPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/posts/${post.slug}`}
-                className="group flex items-start gap-3 text-left"
-              >
-                <span className="mt-0.5 text-xs font-black text-[var(--accent)]">
-                  →
-                </span>
-                <span className="text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
-                  {post.title}
-                </span>
-              </Link>
-            ))}
+            <Link
+              href="/posts/tsushinhi-minaoshi-start-guide"
+              className="group flex items-start gap-3 text-left"
+            >
+              <span className="mt-0.5 text-xs font-black text-[var(--accent)]">
+                →
+              </span>
+              <span className="text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                通信費の見直しは何から始める？
+              </span>
+            </Link>
+            <Link
+              href="/posts/denki-gas-start-guide"
+              className="group flex items-start gap-3 text-left"
+            >
+              <span className="mt-0.5 text-xs font-black text-[var(--accent)]">
+                →
+              </span>
+              <span className="text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                電気代・ガス代の見直しはいつやる？
+              </span>
+            </Link>
+            <Link
+              href="/posts/kozafurikae-yamero-koteihi-cleca"
+              className="group flex items-start gap-3 text-left"
+            >
+              <span className="mt-0.5 text-xs font-black text-[var(--accent)]">
+                →
+              </span>
+              <span className="text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                固定費をクレカ1枚にまとめるだけで年間3万円浮く
+              </span>
+            </Link>
+            <Link
+              href="/posts/daigakusei-credit-card-3sen"
+              className="group flex items-start gap-3 text-left"
+            >
+              <span className="mt-0.5 text-xs font-black text-[var(--accent)]">
+                →
+              </span>
+              <span className="text-sm font-bold leading-6 text-[var(--ink)] transition group-hover:text-[var(--accent)]">
+                大学生におすすめのクレジットカード3選
+              </span>
+            </Link>
           </div>
         </div>
 
@@ -70,11 +98,14 @@ export default function NotFound() {
               className="affiliate-cta-button affiliate-cta-button--accent mt-5"
               tracking={{
                 area: "offer_banner",
+                slotId: "not_found_primary",
                 label: topOffer.ctaLabel,
                 offerId: topOffer.id,
                 offerName: topOffer.name,
                 rank: topOffer.rank,
                 variant: "primary",
+                funnelStep: "recover",
+                segment: "balanced",
                 destination: topOffer.ctaHref,
               }}
             >

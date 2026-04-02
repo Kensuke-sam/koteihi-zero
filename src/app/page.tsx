@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EditorialVisual from "@/components/EditorialVisual";
-import FAQSection from "@/components/FAQSection";
 import { categories, getCategoryPath } from "@/lib/categories";
 import { BASE_URL, SITE_NAME } from "@/lib/constants";
+import { serializeJsonLd } from "@/lib/json-ld";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import ArticleCTABanner from "@/components/ArticleCTABanner";
+import CostTypeDiagnosis from "@/components/CostTypeDiagnosis";
 import HomeStickyOfferCTA from "@/components/HomeStickyOfferCTA";
 import HomeOfferSprintSection from "@/components/HomeOfferSprintSection";
-import HomeIntentSection from "@/components/HomeIntentSection";
-import MarketSignalsSection from "@/components/MarketSignalsSection";
 import PostCard from "@/components/PostCard";
 import RankingSection from "@/components/RankingSection";
 import SavingsSimulatorSection from "@/components/SavingsSimulator";
@@ -20,45 +19,18 @@ import {
   sortPostsForRevenueFlow,
   sortPostsForReadingFlow,
 } from "@/lib/posts";
+import { getDiagnosisOffersForHome } from "@/lib/offers";
 import {
   formatDate,
   getOverview,
-  homeFaqItems,
   homePageContent,
   rankingContent,
 } from "@/lib/site-content";
 
-const HOME_PAGE_TITLE = "固定費見直し・節約・乗り換えガイド";
-const HOME_PAGE_DESCRIPTION =
-  "固定費の見直しを実務寄りに整理。格安SIM、電気・ガス、サブスク、クレジットカード、自宅ネットまで、料金比較と乗り換え前チェックをまとめています。";
-
 export const metadata: Metadata = {
-  title: HOME_PAGE_TITLE,
-  description: HOME_PAGE_DESCRIPTION,
-  keywords: [
-    "固定費 見直し",
-    "固定費 節約",
-    "格安SIM おすすめ",
-    "電気会社 比較",
-    "一人暮らし ネット",
-    "大学生 クレジットカード",
-    "サブスク 見直し",
-  ],
-  alternates: {
-    canonical: BASE_URL,
-  },
-  openGraph: {
-    type: "website",
-    url: BASE_URL,
-    title: `${SITE_NAME} | ${HOME_PAGE_TITLE}`,
-    description: HOME_PAGE_DESCRIPTION,
-    locale: "ja_JP",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE_NAME} | ${HOME_PAGE_TITLE}`,
-    description: HOME_PAGE_DESCRIPTION,
-  },
+  title: "固定費を減らしてお金を増やす研究所",
+  description:
+    "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。",
 };
 
 export default function Home() {
@@ -67,6 +39,7 @@ export default function Home() {
   const revenuePriorityPosts = sortPostsForRevenueFlow(posts).slice(0, 4);
   const guidedArchivePosts = sortPostsForReadingFlow(posts);
   const latestPosts = posts.slice(0, 8);
+  const diagnosisOffers = getDiagnosisOffersForHome(2);
   const overview = getOverview(posts);
   const archiveStats = [
     {
@@ -102,22 +75,9 @@ export default function Home() {
       "@type": "WebSite",
       name: SITE_NAME,
       url: BASE_URL,
-      description: HOME_PAGE_DESCRIPTION,
-      inLanguage: "ja-JP",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: `${SITE_NAME} トップページ`,
-      url: BASE_URL,
       description:
-        "固定費見直しの入口、料金比較、乗り換え前チェックをまとめたトップページ。",
-      about: [
-        { "@type": "Thing", name: "格安SIM" },
-        { "@type": "Thing", name: "電気・ガス" },
-        { "@type": "Thing", name: "クレジットカード" },
-        { "@type": "Thing", name: "サブスク見直し" },
-      ],
+        "固定費を減らしてお金を増やす研究所。通信費、電気ガス、サブスク、保険、クレジットカード、投資の見直し情報を実務寄りに整理しています。",
+      inLanguage: "ja-JP",
     },
     {
       "@context": "https://schema.org",
@@ -132,116 +92,119 @@ export default function Home() {
           : item.ctaHref,
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: homeFaqItems.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    },
   ];
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <div className="space-y-8 pb-24 sm:space-y-12">
-        <section className="paper-panel reveal overflow-hidden rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
-            <div className="relative z-10">
-              <p className="section-kicker">{homePageContent.hero.kicker}</p>
-              <h1 className="display-face mt-5 max-w-4xl text-4xl leading-[1.15] font-semibold sm:text-5xl lg:text-6xl">
-                {homePageContent.hero.title.map((line, index) => (
+      <section className="paper-panel reveal overflow-hidden rounded-[2rem] px-6 py-8 sm:px-10 sm:py-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
+          <div className="relative z-10">
+            <p className="section-kicker">{homePageContent.hero.kicker}</p>
+            <h1 className="display-face mt-5 max-w-4xl text-4xl leading-[1.15] font-semibold sm:text-5xl lg:text-6xl">
+              {homePageContent.hero.title.map((line, index) => (
+                <span key={line}>
+                  {line}
+                  {index < homePageContent.hero.title.length - 1 ? (
+                    <br />
+                  ) : null}
+                </span>
+              ))}
+            </h1>
+
+            <EditorialVisual
+              category={featuredPost?.category ?? "固定費削減"}
+              articleType={featuredPost?.articleType}
+              variant="card"
+              className="mt-6 sm:hidden"
+            />
+
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--ink-muted)] sm:text-[1.05rem]">
+              {homePageContent.hero.body}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/start" className="action-button">
+                迷ったらこの順で進める
+              </Link>
+              <Link href="#money-route" className="action-button">
+                最短で条件確認する
+              </Link>
+              <Link href="#ranking" className="secondary-button">
+                おすすめ候補を見る
+              </Link>
+              <Link href="#cost-diagnosis" className="secondary-button">
+                30秒診断を試す
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <EditorialVisual
+              category={featuredPost?.category ?? "固定費削減"}
+              articleType={featuredPost?.articleType}
+              variant="hero"
+              className="hidden sm:block reveal reveal-delay"
+            />
+
+            <div className="ink-panel reveal reveal-delay rounded-[1.75rem] p-6 sm:p-7">
+              <p className="ink-kicker">{homePageContent.focus.kicker}</p>
+              <p className="display-face mt-4 text-2xl leading-snug text-[var(--ink-inverse)]">
+                {homePageContent.focus.title.map((line, index) => (
                   <span key={line}>
                     {line}
-                    {index < homePageContent.hero.title.length - 1 ? (
+                    {index < homePageContent.focus.title.length - 1 ? (
                       <br />
                     ) : null}
                   </span>
                 ))}
-              </h1>
-
-              <EditorialVisual
-                category={featuredPost?.category ?? "固定費削減"}
-                articleType={featuredPost?.articleType}
-                variant="card"
-                className="mt-6 sm:hidden"
-              />
-
-              <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--ink-muted)] sm:text-[1.05rem]">
-                {homePageContent.hero.body}
               </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#intent-map" className="action-button">
-                  悩み別に入口を探す
-                </Link>
-                <Link href="#ranking" className="secondary-button">
-                  おすすめ候補を見る
-                </Link>
-              </div>
+              <ul className="ink-copy mt-5 space-y-3 text-sm leading-7">
+                {homePageContent.focus.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
 
-            <div className="grid gap-4">
-              <EditorialVisual
-                category={featuredPost?.category ?? "固定費削減"}
-                articleType={featuredPost?.articleType}
-                variant="hero"
-                className="hidden sm:block reveal reveal-delay"
-              />
-
-              <div className="ink-panel reveal reveal-delay rounded-[1.75rem] p-6 sm:p-7">
-                <p className="ink-kicker">{homePageContent.focus.kicker}</p>
-                <p className="display-face mt-4 text-2xl leading-snug text-[var(--ink-inverse)]">
-                  {homePageContent.focus.title.map((line, index) => (
-                    <span key={line}>
-                      {line}
-                      {index < homePageContent.focus.title.length - 1 ? (
-                        <br />
-                      ) : null}
-                    </span>
-                  ))}
-                </p>
-                <ul className="ink-copy mt-5 space-y-3 text-sm leading-7">
-                  {homePageContent.focus.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                {overview.map((item) => (
-                  <div
-                    key={item.label}
-                    className="paper-panel reveal reveal-late rounded-[1.5rem] px-5 py-5"
-                  >
-                    <p className="text-2xl font-black tracking-tight text-[var(--ink)]">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-[var(--ink)]">
-                      {item.label}
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">
-                      {item.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              {overview.map((item) => (
+                <div
+                  key={item.label}
+                  className="paper-panel reveal reveal-late rounded-[1.5rem] px-5 py-5"
+                >
+                  <p className="text-2xl font-black tracking-tight text-[var(--ink)]">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-[var(--ink)]">
+                    {item.label}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">
+                    {item.note}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
       <HomeOfferSprintSection />
 
-      <HomeIntentSection />
+      <CostTypeDiagnosis
+        id="cost-diagnosis"
+        className="scroll-mt-28"
+        kicker="30秒診断"
+        title="あなたの固定費タイプを先に決める。"
+        body="3つの質問で優先ルートを判定し、今の状況に近い案件を2件だけ表示します。読み切る前に、先に条件確認まで進めたい人向けです。"
+        offersBySegment={diagnosisOffers}
+        trackingArea="home_diagnosis_offer"
+        slotPrefix="home_diagnosis"
+      />
 
       <section id="quick-start" className="space-y-5 scroll-mt-28">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -298,8 +261,6 @@ export default function Home() {
       <RankingSection />
 
       <SavingsSimulatorSection />
-
-      <MarketSignalsSection />
 
       <section className="grid gap-4 md:grid-cols-3">
         {homePageContent.principles.map((item, index) => (
@@ -544,8 +505,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <FAQSection items={homeFaqItems} />
       </div>
 
       <HomeStickyOfferCTA />

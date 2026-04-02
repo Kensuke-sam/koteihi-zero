@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
 import {
@@ -126,11 +127,14 @@ export default function TopicJourneyPanel({
               className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
               tracking={{
                 area: "post_primary_cta",
+                slotId: `topic_journey_${post.slug}_${primaryOffer.id}`,
                 label: primaryOffer.ctaLabel,
                 offerId: primaryOffer.id,
                 offerName: primaryOffer.name,
                 postSlug: post.slug,
                 variant: "primary",
+                funnelStep: "decision",
+                segment: "balanced",
                 destination: primaryOffer.ctaHref,
               }}
             >
@@ -138,6 +142,7 @@ export default function TopicJourneyPanel({
               <span className="ml-2">&#x2192;</span>
             </TrackedLink>
           </div>
+          <AffiliateComplianceNote className="mt-4" />
         </div>
       ) : null}
     </section>

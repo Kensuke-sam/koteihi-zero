@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import { getOfferSalesContext } from "@/lib/offers";
@@ -157,11 +158,14 @@ function RankingCard({ item }: { item: RankingItem }) {
         rel={linkProps.rel}
         tracking={{
           area: "home_ranking",
+          slotId: `home_ranking_${item.rank}`,
           label: item.ctaLabel,
           offerId: item.id,
           offerName: item.name,
           rank: item.rank,
           variant: item.rank === 1 ? "primary" : "secondary",
+          funnelStep: "discover",
+          segment: "balanced",
           destination: item.ctaHref,
         }}
       >
@@ -201,6 +205,10 @@ export default function RankingSection() {
           <RankingCard key={item.rank} item={item} />
         ))}
       </div>
+
+      {hasAffiliateItems ? (
+        <AffiliateComplianceNote />
+      ) : null}
     </section>
   );
 }

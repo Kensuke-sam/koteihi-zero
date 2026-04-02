@@ -1,6 +1,8 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CostTypeDiagnosis from "@/components/CostTypeDiagnosis";
 import CrossCategoryPanel from "@/components/CrossCategoryPanel";
 import EditorialVisual from "@/components/EditorialVisual";
 import FAQSection from "@/components/FAQSection";
@@ -9,13 +11,16 @@ import { getCategoryPath, getCategorySlug } from "@/lib/categories";
 import KeyPointPanel from "@/components/KeyPointPanel";
 import OfferMomentumPanel from "@/components/OfferMomentumPanel";
 import PostCard from "@/components/PostCard";
+import PostExitTracker from "@/components/PostExitTracker";
 import PostOfferPanel from "@/components/PostOfferPanel";
 import StickyBottomCTA from "@/components/StickyBottomCTA";
 import TopicJourneyPanel from "@/components/TopicJourneyPanel";
 import { getFAQForPost } from "@/lib/faq";
 import {
+  getDiagnosisOffersForPost,
   getFeaturedOffersForPost,
   getOfferSalesContext,
+  isOfferSegment,
 } from "@/lib/offers";
 import {
   getAdjacentPosts,
@@ -23,14 +28,15 @@ import {
   getPostPrimaryAction,
   getRelatedPosts,
   posts,
-  shouldPrioritizeJourneyAction,
 } from "@/lib/posts";
 import {
   formatDate,
+  getReadingTime,
   getQuickReadItems,
   homePageContent,
 } from "@/lib/site-content";
 import { BASE_URL, SITE_NAME } from "@/lib/constants";
+import { serializeJsonLd } from "@/lib/json-ld";
 import {
   extractTableOfContents,
   injectHeadingIds,
@@ -44,6 +50,9 @@ import TableOfContents from "@/components/TableOfContents";
 type PageProps = {
   params: Promise<{
     slug: string;
+  }>;
+  searchParams?: Promise<{
+    segment?: string | string[];
   }>;
 };
 
@@ -88,7 +97,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function PostPage({ params }: PageProps) {
+export default async function PostPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -96,17 +105,22 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
+  const resolvedSearchParams = (await searchParams) ?? {};
+  const requestedSegment = Array.isArray(resolvedSearchParams.segment)
+    ? resolvedSearchParams.segment[0]
+    : resolvedSearchParams.segment;
+  const activeSegment = requestedSegment && isOfferSegment(requestedSegment)
+    ? requestedSegment
+    : "balanced";
+
   const relatedPosts = getRelatedPosts(post, 2);
-  const postOffers = getFeaturedOffersForPost(post, 3);
+  const postOffers = getFeaturedOffersForPost(post, activeSegment, 2);
+  const diagnosisOffers = getDiagnosisOffersForPost(post, 2);
   const directOffer = postOffers[0];
   const categoryPath = getCategoryPath(getCategorySlug(post.category));
   const primaryAction = getPostPrimaryAction(post);
-  const prioritizeJourneyAction = shouldPrioritizeJourneyAction(post);
   const showDirectOfferAlongsidePrimary = Boolean(
-    primaryAction &&
-      !primaryAction.affiliate &&
-      directOffer &&
-      !prioritizeJourneyAction,
+    primaryAction && !primaryAction.affiliate && directOffer,
   );
   const directOfferContext = directOffer
     ? getOfferSalesContext(directOffer)
@@ -122,28 +136,19 @@ export default async function PostPage({ params }: PageProps) {
         emphasis: postOffers[0]
           ? getOfferSalesContext(postOffers[0]).decisionWindow
           : undefined,
-        isAffiliate: true,
       }
-    : primaryAction && prioritizeJourneyAction
+    : directOffer
       ? {
-          label: primaryAction.label,
-          href: primaryAction.href,
-          providerName: "次のステップ",
-          supportingCopy: primaryAction.description,
-          isAffiliate: false,
+          label: directOffer.ctaLabel,
+          href: directOffer.ctaHref,
+          providerName: directOffer.provider,
+          offerId: directOffer.id,
+          offerName: directOffer.name,
+          supportingCopy: directOffer.keyBenefit,
+          emphasis: directOfferContext?.decisionWindow,
         }
-      : directOffer
-        ? {
-            label: directOffer.ctaLabel,
-            href: directOffer.ctaHref,
-            providerName: directOffer.provider,
-            offerId: directOffer.id,
-            offerName: directOffer.name,
-            supportingCopy: directOffer.keyBenefit,
-            emphasis: directOfferContext?.decisionWindow,
-            isAffiliate: true,
-          }
-        : undefined;
+      : undefined;
+  const recoveryOffer = postOffers.find((offer) => offer.id !== stickyOffer?.offerId);
   const { prev: prevPost, next: nextPost } = getAdjacentPosts(post);
   const faqItems = getFAQForPost(post.slug);
   const toc = extractTableOfContents(post.content);
@@ -169,11 +174,7 @@ export default async function PostPage({ params }: PageProps) {
     : primaryAction?.description;
 
   const plainText = post.content.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
-  const readingMinutes = Math.max(1, Math.round(plainText.length / 400));
-
-  function safeJsonLd(data: object): string {
-    return JSON.stringify(data).replace(/<\//g, "<\\/");
-  }
+  const readingMinutes = getReadingTime(post.content);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -262,20 +263,25 @@ export default async function PostPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       {faqJsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         />
       ) : null}
 
       <ReadingProgressBar />
+      <PostExitTracker
+        postSlug={post.slug}
+        articleType={post.articleType}
+        categoryLabel={post.category}
+      />
 
       <div className="space-y-6 sm:space-y-8">
         <nav aria-label="パンくずリスト">
@@ -361,6 +367,20 @@ export default async function PostPage({ params }: PageProps) {
           />
         </section>
 
+        <CostTypeDiagnosis
+          id="post-cost-diagnosis"
+          kicker="30秒診断"
+          title="今の状況に合う進め方を選ぶ。"
+          body="通信費先行・光熱費先行・支払い集約・投資先行の4パターンで、この記事の訴求案件を切り替えます。"
+          offersBySegment={diagnosisOffers}
+          trackingArea="post_diagnosis_offer"
+          slotPrefix={`post_diagnosis_${post.slug}`}
+          postSlug={post.slug}
+          articleType={post.articleType}
+          categoryLabel={post.category}
+          className="scroll-mt-28"
+        />
+
         {primaryAction ? (
           <section className="paper-panel reveal reveal-delay rounded-[1.75rem] px-6 py-7 sm:px-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -390,6 +410,7 @@ export default async function PostPage({ params }: PageProps) {
                     rel="noopener noreferrer nofollow sponsored"
                     tracking={{
                       area: "post_primary_cta",
+                      slotId: "post_intro_primary_direct",
                       label: directOffer.ctaLabel,
                       offerId: directOffer.id,
                       offerName: directOffer.name,
@@ -397,6 +418,8 @@ export default async function PostPage({ params }: PageProps) {
                       articleType: post.articleType,
                       categoryLabel: post.category,
                       variant: "primary",
+                      funnelStep: "decision",
+                      segment: activeSegment,
                       destination: directOffer.ctaHref,
                     }}
                   >
@@ -411,11 +434,14 @@ export default async function PostPage({ params }: PageProps) {
                     rel={primaryActionLinkProps.rel}
                     tracking={{
                       area: "post_primary_cta",
+                      slotId: "post_intro_primary",
                       label: primaryAction.label,
                       postSlug: post.slug,
                       articleType: post.articleType,
                       categoryLabel: post.category,
                       variant: "primary",
+                      funnelStep: "decision",
+                      segment: activeSegment,
                       destination: primaryAction.href,
                     }}
                   >
@@ -447,9 +473,7 @@ export default async function PostPage({ params }: PageProps) {
             </div>
 
             {primaryAction.affiliate || showDirectOfferAlongsidePrimary ? (
-              <p className="mt-4 text-[0.72rem] leading-5 text-[var(--ink-subtle)]">
-                &#x203B; 上記リンクはアフィリエイト広告（PR）です。
-              </p>
+              <AffiliateComplianceNote className="mt-4" />
             ) : null}
           </section>
         ) : null}
@@ -483,6 +507,8 @@ export default async function PostPage({ params }: PageProps) {
         <PostOfferPanel
           offers={postOffers}
           postSlug={post.slug}
+          articleType={post.articleType}
+          categoryLabel={post.category}
           heading={
             post.articleType === "申込前記事"
               ? "確認が済んだら、ここから進める。"
@@ -589,7 +615,11 @@ export default async function PostPage({ params }: PageProps) {
           emphasis={stickyOffer.emphasis}
           offerId={stickyOffer.offerId}
           offerName={stickyOffer.offerName}
-          isAffiliate={stickyOffer.isAffiliate}
+          recoveryLabel={recoveryOffer ? "無料で条件確認だけ先に済ませる" : undefined}
+          recoveryHref={recoveryOffer?.ctaHref}
+          recoveryOfferId={recoveryOffer?.id}
+          recoveryOfferName={recoveryOffer?.name}
+          isAffiliate
           postSlug={post.slug}
           articleType={post.articleType}
           categoryLabel={post.category}

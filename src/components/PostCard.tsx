@@ -210,6 +210,7 @@ export default function PostCard({
               className="affiliate-cta-button affiliate-cta-button--accent w-full justify-center text-sm"
               tracking={{
                 area: "post_card_offer",
+                slotId: `post_card_${post.slug}_${primaryOffer.id}`,
                 label: primaryOffer.ctaLabel,
                 offerId: primaryOffer.id,
                 offerName: primaryOffer.name,
@@ -217,6 +218,8 @@ export default function PostCard({
                 articleType: post.articleType,
                 categoryLabel: post.category,
                 variant: "primary",
+                funnelStep: "consider",
+                segment: "balanced",
                 destination: primaryOffer.ctaHref,
               }}
             >

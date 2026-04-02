@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import TrackedLink from "@/components/TrackedLink";
 import { rankingContent, type RankingItem } from "@/lib/site-content";
 
@@ -43,11 +44,14 @@ function CompactCard({ item }: { item: RankingItem }) {
         rel={linkProps.rel}
         tracking={{
           area: "offer_banner",
+          slotId: `offer_banner_${item.rank}`,
           label: item.ctaLabel,
           offerId: item.id,
           offerName: item.name,
           rank: item.rank,
           variant: item.rank === 1 ? "primary" : "secondary",
+          funnelStep: "consider",
+          segment: "balanced",
           destination: item.ctaHref,
         }}
       >
@@ -92,9 +96,7 @@ export default function ArticleCTABanner({
       </div>
 
       {hasAffiliateItems ? (
-        <p className="pr-disclosure mt-4">
-          &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としており、内容の指示を広告主から受けることはありません。
-        </p>
+        <AffiliateComplianceNote className="mt-4" />
       ) : null}
     </div>
   );

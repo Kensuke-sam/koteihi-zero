@@ -1,6 +1,14 @@
 import type { Post } from "@/lib/posts";
 
-export type AffiliateOffer = {
+export type OfferStatus = "active" | "paused" | "ended";
+export type OfferSegment =
+  | "balanced"
+  | "communication_first"
+  | "utility_first"
+  | "card_first"
+  | "investment_first";
+
+type AffiliateOfferCore = {
   id: string;
   tag: string;
   name: string;
@@ -16,8 +24,17 @@ export type AffiliateOffer = {
   isAffiliate: true;
 };
 
+export type AffiliateOffer = AffiliateOfferCore & {
+  epc: number;
+  approvalRate: number;
+  cookieWindowDays: number;
+  lastCheckedAt: string;
+  status: OfferStatus;
+};
+
 export type RankedAffiliateOffer = AffiliateOffer & {
   rank: number;
+  score: number;
 };
 
 export type OfferSalesContext = {
@@ -27,7 +44,7 @@ export type OfferSalesContext = {
   reassurance: string;
 };
 
-export const affiliateOffers: AffiliateOffer[] = [
+const affiliateOfferCatalog: AffiliateOfferCore[] = [
   {
     id: "gas-window",
     tag: "光熱費比較",
@@ -270,59 +287,330 @@ export const affiliateOffers: AffiliateOffer[] = [
   },
 ];
 
+/* PLACEHOLDER offers (11件) は A8提携申請後に追加予定 */
+
+const DEFAULT_OFFER_PERFORMANCE = {
+  epc: 70,
+  approvalRate: 0.65,
+  cookieWindowDays: 30,
+  lastCheckedAt: "2026-04-02",
+  status: "active" as const,
+};
+
+const offerPerformanceById: Partial<
+  Record<
+    string,
+    Pick<
+      AffiliateOffer,
+      "epc" | "approvalRate" | "cookieWindowDays" | "lastCheckedAt" | "status"
+    >
+  >
+> = {
+  "gas-window": {
+    epc: 107.99,
+    approvalRate: 0.1666,
+    cookieWindowDays: 45,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "arcana-energy": {
+    epc: 70,
+    approvalRate: 0.8888,
+    cookieWindowDays: 30,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "eo-hikari": {
+    epc: 4.68,
+    approvalRate: 0.3125,
+    cookieWindowDays: 60,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "biglobe-wimax": {
+    epc: 289.22,
+    approvalRate: 0.5244,
+    cookieWindowDays: 45,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "bb-excite-mobile": {
+    epc: 11.92,
+    approvalRate: 0.5461,
+    cookieWindowDays: 30,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "dti-sim": {
+    epc: 70,
+    approvalRate: 0.65,
+    cookieWindowDays: 30,
+    lastCheckedAt: "2026-04-02",
+    status: "paused",
+  },
+  "epos-card": {
+    epc: 36.41,
+    approvalRate: 0.6848,
+    cookieWindowDays: 45,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "dmm-kabu": {
+    epc: 6.99,
+    approvalRate: 0.1428,
+    cookieWindowDays: 90,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "dmm-fx": {
+    epc: 316.13,
+    approvalRate: 0.6333,
+    cookieWindowDays: 90,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "docomo-denki": {
+    epc: 29.96,
+    approvalRate: 0.621,
+    cookieWindowDays: 30,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "fon-hikari": {
+    epc: 0.59,
+    approvalRate: 1,
+    cookieWindowDays: 45,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+  "elpio-denki": {
+    epc: 0.41,
+    approvalRate: 1,
+    cookieWindowDays: 30,
+    lastCheckedAt: "2026-04-02",
+    status: "active",
+  },
+};
+
+export const affiliateOffers: AffiliateOffer[] = affiliateOfferCatalog.map(
+  (offer) => ({
+    ...offer,
+    ...(offerPerformanceById[offer.id] ?? DEFAULT_OFFER_PERFORMANCE),
+  }),
+);
+
+export const offerSegments: Array<{
+  id: OfferSegment;
+  label: string;
+  helper: string;
+}> = [
+  {
+    id: "balanced",
+    label: "バランス重視",
+    helper: "全体最適で、まず条件確認がしやすい案件を出します。",
+  },
+  {
+    id: "communication_first",
+    label: "通信費を先に下げる",
+    helper: "スマホ代・ネット代を最短で下げる導線です。",
+  },
+  {
+    id: "utility_first",
+    label: "光熱費を先に下げる",
+    helper: "電気・ガスの切替で固定費を一気に圧縮します。",
+  },
+  {
+    id: "card_first",
+    label: "支払いを1枚に集約",
+    helper: "クレカ集約で明細管理と還元を同時に進めます。",
+  },
+  {
+    id: "investment_first",
+    label: "浮いたお金の置き場を作る",
+    helper: "固定費改善後の資金を投資へ回す前提で選びます。",
+  },
+];
+
+const segmentOfferIds: Record<OfferSegment, string[]> = {
+  balanced: ["dmm-fx", "arcana-energy", "epos-card"],
+  communication_first: ["biglobe-wimax", "bb-excite-mobile", "fon-hikari"],
+  utility_first: ["arcana-energy", "docomo-denki", "elpio-denki"],
+  card_first: ["epos-card", "arcana-energy", "docomo-denki"],
+  investment_first: ["dmm-fx", "epos-card", "arcana-energy"],
+};
+
 export const offerIdsByPostSlug: Record<string, string[]> = {
-  "denki-gas-start-guide": ["gas-window", "arcana-energy"],
-  "denki-gas-minaoshi-guide": ["gas-window", "arcana-energy"],
-  "denki-gas-check-before-switch": ["gas-window", "arcana-energy"],
-  "gas-window-fit-guide": ["gas-window", "arcana-energy"],
-  "tsushinhi-minaoshi-start-guide": ["eo-hikari", "biglobe-wimax"],
-  "kakuyasu-sim-dti-bbexcite-guide": ["bb-excite-mobile", "dti-sim"],
-  "hitori-gurashi-net-hikaku": ["eo-hikari", "biglobe-wimax", "fon-hikari"],
-  "eo-hikari-fit-guide": ["eo-hikari", "fon-hikari", "biglobe-wimax"],
-  "tsushinhi-check-before-switch": ["biglobe-wimax", "eo-hikari", "fon-hikari"],
+  "denki-gas-start-guide": ["arcana-energy", "docomo-denki"],
+  "denki-gas-minaoshi-guide": ["arcana-energy", "docomo-denki"],
+  "denki-gas-check-before-switch": ["arcana-energy", "docomo-denki"],
+  "gas-window-fit-guide": ["arcana-energy", "docomo-denki"],
+  "tsushinhi-minaoshi-start-guide": ["biglobe-wimax", "fon-hikari"],
+  "kakuyasu-sim-dti-bbexcite-guide": ["bb-excite-mobile", "biglobe-wimax"],
+  "hitori-gurashi-net-hikaku": ["biglobe-wimax", "fon-hikari", "bb-excite-mobile"],
+  "eo-hikari-fit-guide": ["fon-hikari", "biglobe-wimax", "bb-excite-mobile"],
+  "tsushinhi-check-before-switch": ["biglobe-wimax", "fon-hikari", "bb-excite-mobile"],
   "credit-card-start-guide": ["epos-card"],
   "daigakusei-credit-card-3sen": ["epos-card"],
   "epos-card-fit-guide": ["epos-card"],
   "credit-card-check-before-apply": ["epos-card"],
-  "koteihi-go-invest-start-guide": ["dmm-fx", "dmm-kabu"],
-  "dmm-fx-fit-guide": ["dmm-fx", "dmm-kabu"],
-  "dmm-fx-check-before-apply": ["dmm-fx", "dmm-kabu"],
-  "dmm-kabu-fit-guide": ["dmm-fx", "dmm-kabu"],
-  "dmm-kabu-check-before-apply": ["dmm-fx", "dmm-kabu"],
-  "kozafurikae-yamero-koteihi-cleca": ["epos-card", "eo-hikari"],
-  "wifi-vs-tethering-jitaku-guide": ["biglobe-wimax", "eo-hikari"],
-  "hoken-minaoshi-start-guide": ["epos-card"],
-  "hoken-wakate-hitsuyou-fuyo": ["epos-card"],
-  "hoken-soudan-check-before": ["epos-card"],
-  "koteihi-minaoshi-zenmap": ["gas-window", "eo-hikari", "epos-card"],
-  "koteihi-checklist-before-apply": ["gas-window", "eo-hikari", "epos-card"],
-  "kakeibo-app-kouritu-guide": ["epos-card"],
+  "koteihi-go-invest-start-guide": ["dmm-fx"],
+  "dmm-kabu-fit-guide": ["dmm-fx"],
+  "dmm-kabu-check-before-apply": ["dmm-fx"],
+  "kozafurikae-yamero-koteihi-cleca": ["epos-card", "docomo-denki"],
+  "wifi-vs-tethering-jitaku-guide": ["biglobe-wimax", "fon-hikari"],
+  "hoken-minaoshi-start-guide": ["arcana-energy", "epos-card"],
+  "hoken-wakate-hitsuyou-fuyo": ["arcana-energy", "epos-card"],
+  "hoken-soudan-check-before": ["arcana-energy", "epos-card"],
+  "koteihi-minaoshi-zenmap": ["dmm-fx", "arcana-energy", "epos-card"],
+  "koteihi-checklist-before-apply": ["dmm-fx", "arcana-energy", "epos-card"],
+  "kakeibo-app-kouritu-guide": ["epos-card", "arcana-energy"],
+  "subscription-reset-start-guide": ["epos-card", "arcana-energy"],
+  "subscription-keep-or-cut-guide": ["epos-card", "arcana-energy"],
+  "subscription-cancel-check-before": ["epos-card", "arcana-energy"],
+  "docomo-hikari-gmo-fit-guide": ["biglobe-wimax", "fon-hikari"],
+  "gmo-hikari-access-fit-guide": ["fon-hikari", "biglobe-wimax"],
+  "dmm-fx-fit-guide": ["dmm-fx"],
+  "hifumi-nisa-fit-guide": ["dmm-fx"],
+  "biglobe-wimax-fit-guide": ["biglobe-wimax", "fon-hikari"],
+  "docomo-denki-fit-guide": ["docomo-denki", "arcana-energy"],
+  "arcana-energy-fit-guide": ["arcana-energy", "docomo-denki"],
+  "skyperfect-fit-guide": ["epos-card", "arcana-energy"],
+  "shakaijin-1nenme-koteihi-minaoshi": ["arcana-energy", "biglobe-wimax", "epos-card"],
+  "hitorigurashi-wifi-yasuku": ["biglobe-wimax", "fon-hikari"],
+  "denkidai-takai-hitorigurashi": ["arcana-energy", "docomo-denki"],
 };
 
 export const offerIdsByCategoryLabel: Record<string, string[]> = {
   クレジットカード: ["epos-card"],
-  固定費削減: ["eo-hikari", "biglobe-wimax", "epos-card"],
-  格安SIM: ["bb-excite-mobile", "dti-sim"],
-  "電力・ガス": ["gas-window", "arcana-energy", "docomo-denki", "elpio-denki"],
-  投資: ["dmm-fx", "dmm-kabu"],
-  保険: ["epos-card"],
-  節約術: ["gas-window", "eo-hikari", "epos-card"],
+  固定費削減: ["arcana-energy", "biglobe-wimax", "docomo-denki"],
+  格安SIM: ["bb-excite-mobile", "biglobe-wimax"],
+  "電力・ガス": ["arcana-energy", "docomo-denki", "elpio-denki"],
+  投資: ["dmm-fx"],
+  保険: ["arcana-energy", "epos-card"],
+  サブスク: ["epos-card", "arcana-energy"],
+  節約術: ["arcana-energy", "epos-card", "docomo-denki"],
 };
 
-export const homeRankingIds = ["dmm-fx", "gas-window", "dmm-kabu"];
-export const homeStickyOfferId = "dmm-fx";
-export const homeSprintOfferIds = ["dmm-fx", "gas-window", "eo-hikari"];
+const OFFER_SCORE_WEIGHTS = {
+  epc: 0.6,
+  approvalRate: 0.25,
+  payout: 0.15,
+} as const;
+const PRIMARY_APPROVAL_THRESHOLD = 0.55;
+const SECONDARY_APPROVAL_THRESHOLD = 0.45;
+const INVESTMENT_OFFER_IDS = new Set<string>(["dmm-fx", "dmm-kabu"]);
+const INVESTMENT_CATEGORY_LABEL = "投資";
+const INVESTMENT_TOPIC_LABEL = "投資";
+
+type OfferSelectionOptions = {
+  includeInactive?: boolean;
+  allowInvestmentOffers?: boolean;
+  approvalFallbackThresholds?: [number, number];
+};
 
 function findOfferById(id: string): AffiliateOffer | undefined {
   return affiliateOffers.find((offer) => offer.id === id);
 }
 
-function getOffersFromIds(ids: string[], limit = ids.length): AffiliateOffer[] {
-  const seen = new Set<string>();
+function getActiveOffers(offers: AffiliateOffer[] = affiliateOffers) {
+  return offers.filter((offer) => offer.status === "active");
+}
 
-  return ids
+function isInvestmentOffer(offer: Pick<AffiliateOffer, "id">) {
+  return INVESTMENT_OFFER_IDS.has(offer.id);
+}
+
+function isInvestmentPostContext(post: Pick<Post, "category" | "moneyTopic">) {
+  return (
+    post.category === INVESTMENT_CATEGORY_LABEL ||
+    post.moneyTopic === INVESTMENT_TOPIC_LABEL
+  );
+}
+
+function withApprovalFallback(
+  offers: AffiliateOffer[],
+  limit: number,
+  thresholds: [number, number] = [
+    PRIMARY_APPROVAL_THRESHOLD,
+    SECONDARY_APPROVAL_THRESHOLD,
+  ],
+) {
+  const [primaryThreshold, secondaryThreshold] = thresholds;
+  const primaryCandidates = offers.filter(
+    (offer) => offer.approvalRate >= primaryThreshold,
+  );
+
+  if (primaryCandidates.length >= limit) {
+    return primaryCandidates.slice(0, limit);
+  }
+
+  const secondaryCandidates = offers.filter(
+    (offer) => offer.approvalRate >= secondaryThreshold,
+  );
+
+  if (secondaryCandidates.length >= limit) {
+    return secondaryCandidates.slice(0, limit);
+  }
+
+  return offers.slice(0, limit);
+}
+
+function selectApprovalTierPool(
+  offers: AffiliateOffer[],
+  limit: number,
+  thresholds: [number, number] = [
+    PRIMARY_APPROVAL_THRESHOLD,
+    SECONDARY_APPROVAL_THRESHOLD,
+  ],
+) {
+  const [primaryThreshold, secondaryThreshold] = thresholds;
+  const primaryCandidates = offers.filter(
+    (offer) => offer.approvalRate >= primaryThreshold,
+  );
+
+  if (primaryCandidates.length >= limit) {
+    return primaryCandidates;
+  }
+
+  const secondaryCandidates = offers.filter(
+    (offer) => offer.approvalRate >= secondaryThreshold,
+  );
+
+  if (secondaryCandidates.length >= limit) {
+    return secondaryCandidates;
+  }
+
+  return offers;
+}
+
+function getScoreCeilings(offers: AffiliateOffer[]) {
+  return offers.reduce(
+    (acc, offer) => ({
+      maxEpc: Math.max(acc.maxEpc, offer.epc),
+      maxPayout: Math.max(acc.maxPayout, getOfferAnnualValueAmount(offer.annualValue)),
+    }),
+    { maxEpc: 1, maxPayout: 1 },
+  );
+}
+
+function getOffersFromIds(
+  ids: string[],
+  limit = ids.length,
+  options?: OfferSelectionOptions,
+): AffiliateOffer[] {
+  const seen = new Set<string>();
+  const includeInactive = options?.includeInactive ?? false;
+  const allowInvestmentOffers = options?.allowInvestmentOffers ?? true;
+  const thresholds = options?.approvalFallbackThresholds ?? [
+    PRIMARY_APPROVAL_THRESHOLD,
+    SECONDARY_APPROVAL_THRESHOLD,
+  ];
+
+  const candidates = ids
     .map((id) => findOfferById(id))
     .filter((offer): offer is AffiliateOffer => Boolean(offer))
+    .filter((offer) => includeInactive || offer.status === "active")
+    .filter((offer) => allowInvestmentOffers || !isInvestmentOffer(offer))
     .filter((offer) => {
       if (seen.has(offer.id)) {
         return false;
@@ -330,48 +618,160 @@ function getOffersFromIds(ids: string[], limit = ids.length): AffiliateOffer[] {
 
       seen.add(offer.id);
       return true;
+    });
+
+  if (includeInactive) {
+    return candidates.slice(0, limit);
+  }
+
+  return withApprovalFallback(candidates, limit, thresholds);
+}
+
+export function getOfferRevenueScore(
+  offer: Pick<AffiliateOffer, "annualValue" | "epc" | "approvalRate">,
+  scoreCeilings = getScoreCeilings(getActiveOffers()),
+) {
+  const epcScore = Math.min(1, offer.epc / scoreCeilings.maxEpc);
+  const payoutScore = Math.min(
+    1,
+    getOfferAnnualValueAmount(offer.annualValue) / scoreCeilings.maxPayout,
+  );
+  const approvalScore = Math.min(1, Math.max(0, offer.approvalRate));
+  const total =
+    epcScore * OFFER_SCORE_WEIGHTS.epc +
+    approvalScore * OFFER_SCORE_WEIGHTS.approvalRate +
+    payoutScore * OFFER_SCORE_WEIGHTS.payout;
+
+  return Number((total * 100).toFixed(2));
+}
+
+function getRevenueSortedOffers(
+  limit = affiliateOffers.length,
+  options?: Pick<OfferSelectionOptions, "allowInvestmentOffers">,
+) {
+  const allowInvestmentOffers = options?.allowInvestmentOffers ?? true;
+  const activeOffers = getActiveOffers().filter(
+    (offer) => allowInvestmentOffers || !isInvestmentOffer(offer),
+  );
+  const rankedPool = selectApprovalTierPool(activeOffers, limit);
+  const scoreCeilings = getScoreCeilings(rankedPool);
+
+  return rankedPool
+    .map((offer) => ({
+      offer,
+      score: getOfferRevenueScore(offer, scoreCeilings),
+    }))
+    .sort((a, b) => {
+      if (a.score !== b.score) {
+        return b.score - a.score;
+      }
+
+      return b.offer.epc - a.offer.epc;
     })
     .slice(0, limit);
 }
 
+export function isOfferSegment(value: string): value is OfferSegment {
+  return offerSegments.some((segment) => segment.id === value);
+}
+
 export function getHomeRankingOffers(): RankedAffiliateOffer[] {
-  return getOffersFromIds(homeRankingIds).map((offer, index) => ({
-    ...offer,
-    rank: index + 1,
-  }));
+  return getRevenueSortedOffers(3, { allowInvestmentOffers: false }).map(
+    ({ offer, score }, index) => ({
+      ...offer,
+      rank: index + 1,
+      score,
+    }),
+  );
 }
 
 export function getHomeStickyOffer(): AffiliateOffer | undefined {
-  return findOfferById(homeStickyOfferId);
+  return getRevenueSortedOffers(1, { allowInvestmentOffers: false })[0]?.offer;
 }
 
 export function getHomeSprintOffers(limit = 3): AffiliateOffer[] {
-  return getOffersFromIds(homeSprintOfferIds, limit);
+  return getRevenueSortedOffers(limit, { allowInvestmentOffers: false }).map(
+    (entry) => entry.offer,
+  );
 }
 
 export function getFeaturedOffersForCategory(
   categoryLabel: string,
   limit = 3,
 ): AffiliateOffer[] {
-  return getOffersFromIds(offerIdsByCategoryLabel[categoryLabel] ?? [], limit);
+  const allowInvestmentOffers = categoryLabel === INVESTMENT_CATEGORY_LABEL;
+
+  return getOffersFromIds(
+    [...(offerIdsByCategoryLabel[categoryLabel] ?? []), ...segmentOfferIds.balanced],
+    limit,
+    {
+      allowInvestmentOffers,
+    },
+  );
 }
 
 export function getFeaturedOffersForPost(
   post: Pick<Post, "slug" | "category" | "moneyTopic">,
+  segment: OfferSegment = "balanced",
   limit = 2,
 ): AffiliateOffer[] {
+  const allowInvestmentOffers = isInvestmentPostContext(post);
   const ids = [
+    ...(segmentOfferIds[segment] ?? []),
     ...(offerIdsByPostSlug[post.slug] ?? []),
     ...(offerIdsByCategoryLabel[post.category] ?? []),
+    ...segmentOfferIds.balanced,
   ];
 
-  return getOffersFromIds(ids, limit);
+  return getOffersFromIds(ids, limit, { allowInvestmentOffers });
+}
+
+export function getDiagnosisOffersForHome(limit = 2) {
+  return offerSegments.reduce<Record<OfferSegment, AffiliateOffer[]>>(
+    (acc, segment) => {
+      acc[segment.id] = getOffersFromIds(
+        [...segmentOfferIds[segment.id], ...segmentOfferIds.balanced],
+        limit,
+        {
+          allowInvestmentOffers: false,
+        },
+      );
+      return acc;
+    },
+    {
+      balanced: [],
+      communication_first: [],
+      utility_first: [],
+      card_first: [],
+      investment_first: [],
+    },
+  );
+}
+
+export function getDiagnosisOffersForPost(
+  post: Pick<Post, "slug" | "category" | "moneyTopic">,
+  limit = 2,
+) {
+  return offerSegments.reduce<Record<OfferSegment, AffiliateOffer[]>>(
+    (acc, segment) => {
+      acc[segment.id] = getFeaturedOffersForPost(post, segment.id, limit);
+      return acc;
+    },
+    {
+      balanced: [],
+      communication_first: [],
+      utility_first: [],
+      card_first: [],
+      investment_first: [],
+    },
+  );
 }
 
 export function getPrimaryOfferForPost(
   post: Pick<Post, "slug" | "category" | "moneyTopic">,
+  segment: OfferSegment = "balanced",
 ): AffiliateOffer | undefined {
-  return getFeaturedOffersForPost(post, 1)[0];
+  return getFeaturedOffersForPost(post, segment, 1)[0];
 }
 
 export function getOfferAnnualValueAmount(annualValue: string): number {

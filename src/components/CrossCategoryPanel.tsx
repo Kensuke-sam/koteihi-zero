@@ -12,7 +12,7 @@ type CrossCategoryStep = {
   offerName?: string;
 };
 
-const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]>> = {
+const crossCategorySteps: Record<string, CrossCategoryStep[]> = {
   通信費: [
     {
       label: "次は電気・ガス",
@@ -50,8 +50,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "通信費も見直す",
       description:
         "クレカを決めたら、スマホ代もクレカ払いにして格安SIMへの切り替えも検討する。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "次は光熱費も見直す",
@@ -66,8 +66,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "まだ固定費が残っているなら",
       description:
         "投資の原資を増やすために、まだ見直していない通信費や光熱費を先に整理する。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "支払い管理を固める",
@@ -82,8 +82,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "通信費も見直す",
       description:
         "サブスクの次は、スマホ代と自宅ネット代を見直すと月数千円の追加削減が見込める。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "浮いたお金は投資へ",
@@ -98,8 +98,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "通信費を見直す",
       description:
         "支払い方法を整えたら、次はスマホ代から見直すのが最も効果的。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "電気・ガスも一緒に",
@@ -114,8 +114,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "通信費から見直す",
       description:
         "保険で浮いたお金を活かすなら、次は通信費を見直すと月数千円の追加削減が見込める。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "支払いをクレカにまとめる",
@@ -130,8 +130,8 @@ const crossCategorySteps: Partial<Record<Post["moneyTopic"], CrossCategoryStep[]
       label: "通信費から見直す",
       description:
         "固定費の全体像を把握したら、まずは効果が大きい通信費から着手する。",
-      linkHref: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-      linkLabel: "スマホ代の定番3社を見る",
+      linkHref: "/posts/tsushinhi-minaoshi-start-guide",
+      linkLabel: "通信費の見直しを始める",
     },
     {
       label: "電気・ガスも見直す",
@@ -171,7 +171,7 @@ export default function CrossCategoryPanel({
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <div
             key={step.label}
             className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,250,242,0.75)] px-5 py-5"
@@ -190,11 +190,16 @@ export default function CrossCategoryPanel({
                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)] transition hover:text-[var(--accent-deep)]"
                 tracking={{
                   area: "post_primary_cta",
+                  slotId: `cross_category_${post.slug}_${index + 1}`,
                   label: step.linkLabel,
                   offerId: step.offerId,
                   offerName: step.offerName,
                   postSlug: post.slug,
+                  articleType: post.articleType,
+                  categoryLabel: post.category,
                   variant: "secondary",
+                  funnelStep: "consider",
+                  segment: "balanced",
                   destination: step.linkHref,
                 }}
               >

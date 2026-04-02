@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import {
@@ -91,10 +92,13 @@ export default function HomeOfferSprintSection() {
                 className="affiliate-cta-button affiliate-cta-button--accent mt-6 w-full"
                 tracking={{
                   area: "home_offer_sprint",
+                  slotId: `home_offer_sprint_${index + 1}`,
                   label: offer.ctaLabel,
                   offerId: offer.id,
                   offerName: offer.name,
                   variant: index === 0 ? "primary" : "secondary",
+                  funnelStep: "discover",
+                  segment: "balanced",
                   destination: offer.ctaHref,
                 }}
               >
@@ -109,6 +113,8 @@ export default function HomeOfferSprintSection() {
           );
         })}
       </div>
+
+      <AffiliateComplianceNote />
     </section>
   );
 }

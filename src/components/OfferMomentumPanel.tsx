@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import {
@@ -55,6 +56,7 @@ export default function OfferMomentumPanel({
           className="affiliate-cta-button affiliate-cta-button--accent shrink-0"
           tracking={{
             area: "post_primary_cta",
+            slotId: `offer_momentum_${postSlug}_${offer.id}`,
             label: offer.ctaLabel,
             offerId: offer.id,
             offerName: offer.name,
@@ -62,6 +64,8 @@ export default function OfferMomentumPanel({
             articleType,
             categoryLabel,
             variant: "secondary",
+            funnelStep: "decision",
+            segment: "balanced",
             destination: offer.ctaHref,
           }}
         >
@@ -97,9 +101,7 @@ export default function OfferMomentumPanel({
         </div>
       </div>
 
-      <p className="pr-disclosure mt-5">
-        &#x203B; 上記リンクはアフィリエイト広告（PR）です。条件確認や申込時は公式ページの最新情報を確認してください。
-      </p>
+      <AffiliateComplianceNote className="mt-5" />
     </section>
   );
 }

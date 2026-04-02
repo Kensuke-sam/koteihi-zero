@@ -29,6 +29,7 @@ export default function Footer() {
               <p className="mt-1.5 text-xs leading-6 text-[var(--ink-subtle)]">
                 本サイトの記事・ランキングにはアフィリエイト広告（PR）が含まれています。
                 掲載内容は公正な情報提供を目的としており、広告主から内容の指示を受けることはありません。
+                広告配信・効果計測のため外部事業者へ情報送信される場合があります。
               </p>
             </div>
           </div>
@@ -46,11 +47,14 @@ export default function Footer() {
                 className="group flex items-center gap-2 text-sm font-bold text-[var(--ink-soft)] transition hover:text-[var(--accent)]"
                 tracking={{
                   area: "home_ranking",
+                  slotId: `footer_rank_${offer.rank}`,
                   label: offer.ctaLabel,
                   offerId: offer.id,
                   offerName: offer.name,
                   rank: offer.rank,
                   variant: "secondary",
+                  funnelStep: "consider",
+                  segment: "balanced",
                   destination: offer.ctaHref,
                 }}
               >

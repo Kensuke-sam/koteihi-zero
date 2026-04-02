@@ -33,27 +33,6 @@ type FAQItem = {
   answer: string;
 };
 
-type SearchIntentRoute = {
-  label: string;
-  headline: string;
-  description: string;
-  href: string;
-  ctaLabel: string;
-  stat: string;
-  statLabel: string;
-};
-
-type MarketSignal = {
-  title: string;
-  stat: string;
-  description: string;
-  implication: string;
-  href: string;
-  ctaLabel: string;
-  sourceLabel: string;
-  sourceHref: string;
-};
-
 type AffiliateOffer = {
   id: string;
   tag: string;
@@ -68,6 +47,7 @@ type AffiliateOffer = {
   ctaHref: string;
   isExternal: true;
   isAffiliate: true;
+  status: "active" | "paused" | "ended";
 };
 
 type SitemapEntry = {
@@ -91,6 +71,18 @@ type ValidationResult = {
   errors: string[];
   warnings: string[];
   checked: string[];
+};
+
+type HtmlAnchor = {
+  href?: string;
+  rel?: string;
+  target?: string;
+  text: string;
+};
+
+type HtmlTagAttributes = {
+  tag: string;
+  attributes: string[];
 };
 
 const articleTypes = ["入口記事", "比較記事", "申込前記事"] as const;
@@ -180,6 +172,61 @@ function toInternalHrefKey(href: string) {
   const url = new URL(href, "https://koteihi-zero.test");
   const pathname = url.pathname === "/" ? "/" : url.pathname.replace(/\/+$/, "");
   return `${pathname}${url.hash}`;
+}
+
+function stripHtml(value: string) {
+  return value.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+
+function getAttribute(attributes: string, name: string) {
+  return attributes.match(new RegExp(`${name}=(["'])(.*?)\\1`, "i"))?.[2]?.trim();
+}
+
+function extractTagNames(content: string) {
+  return [...content.matchAll(/<\/?([a-zA-Z0-9-]+)\b/g)]
+    .map((match) => match[1].toLowerCase())
+    .filter(Boolean);
+}
+
+function extractTagAttributes(content: string): HtmlTagAttributes[] {
+  return [...content.matchAll(/<([a-zA-Z0-9-]+)\b([^>]*)>/g)]
+    .map((match) => ({
+      tag: match[1].toLowerCase(),
+      attributes: [...match[2].matchAll(/\s([^\s"'<>/=]+)\s*=/g)]
+        .map((attributeMatch) => attributeMatch[1])
+        .filter(Boolean),
+    }))
+    .filter((entry) => !entry.tag.startsWith("/"));
+}
+
+function extractAnchors(content: string): HtmlAnchor[] {
+  return [...content.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((match) => ({
+    href: getAttribute(match[1], "href"),
+    rel: getAttribute(match[1], "rel"),
+    target: getAttribute(match[1], "target"),
+    text: stripHtml(match[2]),
+  }));
+}
+
+function extractH2Texts(content: string) {
+  return [...content.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+    .map((match) => stripHtml(match[1]))
+    .filter(Boolean);
+}
+
+function extractExplicitH2Ids(content: string) {
+  return [...content.matchAll(/<h2\b([^>]*)>/gi)]
+    .map((match) => getAttribute(match[1], "id"))
+    .filter((value): value is string => Boolean(value));
+}
+
+function isAffiliateHref(href: string) {
+  try {
+    const url = new URL(href, "https://koteihi-zero.com");
+    return ["px.a8.net", "rpx.a8.net"].includes(url.hostname);
+  } catch {
+    return false;
+  }
 }
 
 function validateMetadataUrl(
@@ -319,6 +366,13 @@ function evaluateLiteral<T>(expression: string | undefined, fallback: T): T {
 }
 
 async function loadData() {
+  const sanitizePostHtmlMod = unwrapModule(
+    await import("../../src/lib/sanitize-post-html"),
+  ) as unknown as {
+    allowedAnchorRelTokens: readonly string[];
+    allowedPostHtmlAttributes: Record<string, readonly string[]>;
+    allowedPostHtmlTags: readonly string[];
+  };
   const categoriesMod = unwrapModule(await import("../../src/lib/categories")) as unknown as {
     categories: CategoryDefinition[];
     getCategoryByLabel: (label: string) => CategoryDefinition | undefined;
@@ -329,6 +383,14 @@ async function loadData() {
     posts: Post[];
     getPostPrimaryAction: (post: Post) => PostAction | undefined;
   };
+  const offersMod = unwrapModule(await import("../../src/lib/offers")) as unknown as {
+    affiliateOffers: AffiliateOffer[];
+    offerIdsByPostSlug: Record<string, string[]>;
+    offerIdsByCategoryLabel: Record<string, string[]>;
+    getHomeRankingOffers: () => Array<{ id: string }>;
+    getHomeSprintOffers: (limit?: number) => Array<{ id: string }>;
+    getHomeStickyOffer: () => { id: string } | undefined;
+  };
   const faqFilePath = path.resolve(
     process.cwd(),
     "src/lib/faq.ts",
@@ -338,47 +400,27 @@ async function loadData() {
     extractConstExpression(faqSource, "faqBySlug"),
     {},
   );
-  const offersFilePath = path.resolve(
-    process.cwd(),
-    "src/lib/offers.ts",
-  );
-  const offersSource = await readFile(offersFilePath, "utf8");
-  const affiliateOffers = evaluateLiteral<AffiliateOffer[]>(
-    extractConstExpression(offersSource, "affiliateOffers"),
-    [],
-  );
-  const offerIdsByPostSlug = evaluateLiteral<Record<string, string[]>>(
-    extractConstExpression(offersSource, "offerIdsByPostSlug"),
-    {},
-  );
-  const offerIdsByCategoryLabel = evaluateLiteral<Record<string, string[]>>(
-    extractConstExpression(offersSource, "offerIdsByCategoryLabel"),
-    {},
-  );
-  const homeRankingIds = evaluateLiteral<string[]>(
-    extractConstExpression(offersSource, "homeRankingIds"),
-    [],
-  );
-  const homeStickyOfferId = evaluateLiteral<string | undefined>(
-    extractConstExpression(offersSource, "homeStickyOfferId"),
-    undefined,
-  );
-  const homeSprintOfferIds = evaluateLiteral<string[]>(
-    extractConstExpression(offersSource, "homeSprintOfferIds"),
-    [],
-  );
-  const siteContentMod = unwrapModule(
-    await import("../../src/lib/site-content"),
-  ) as unknown as {
-    searchIntentRoutes: SearchIntentRoute[];
-    marketSignals: MarketSignal[];
-    homeFaqItems: FAQItem[];
-  };
+  const affiliateOffers = offersMod.affiliateOffers;
+  const offerIdsByPostSlug = offersMod.offerIdsByPostSlug;
+  const offerIdsByCategoryLabel = offersMod.offerIdsByCategoryLabel;
+  const homeRankingIds = offersMod.getHomeRankingOffers().map((offer) => offer.id);
+  const homeSprintOfferIds = offersMod.getHomeSprintOffers(20).map((offer) => offer.id);
+  const homeStickyOfferId = offersMod.getHomeStickyOffer()?.id;
   const sitemapFactory = unwrapModule(
     await import("../../src/app/sitemap"),
   ) as unknown as () => SitemapEntry[];
+  const aboutPageMod = unwrapModule(
+    await import("../../src/app/about/page"),
+  ) as unknown as {
+    metadata: PageMetadata;
+  };
   const privacyPageMod = unwrapModule(
     await import("../../src/app/privacy/page"),
+  ) as unknown as {
+    metadata: PageMetadata;
+  };
+  const startPageMod = unwrapModule(
+    await import("../../src/app/start/page"),
   ) as unknown as {
     metadata: PageMetadata;
   };
@@ -405,15 +447,17 @@ async function loadData() {
   return {
     ...categoriesMod,
     ...postsMod,
+    ...sanitizePostHtmlMod,
     affiliateOffers,
+    aboutMetadata: aboutPageMod.metadata,
     faqBySlug,
     privacyMetadata: privacyPageMod.metadata,
+    startMetadata: startPageMod.metadata,
     offerIdsByPostSlug,
     offerIdsByCategoryLabel,
     homeRankingIds,
     homeStickyOfferId,
     homeSprintOfferIds,
-    ...siteContentMod,
     robotsFactory,
     sitemapFactory,
     categoryGenerateStaticParams: categoryPageMod.generateStaticParams,
@@ -427,7 +471,11 @@ async function validate(): Promise<ValidationResult> {
   const errors: string[] = [];
   const warnings: string[] = [];
   const {
+    allowedAnchorRelTokens,
+    allowedPostHtmlAttributes,
+    allowedPostHtmlTags,
     affiliateOffers,
+    aboutMetadata,
     categories,
     categoryGenerateMetadata,
     categoryGenerateStaticParams,
@@ -437,18 +485,16 @@ async function validate(): Promise<ValidationResult> {
     getCategoryPath,
     getCategorySlug,
     homeRankingIds,
-    homeFaqItems,
     homeSprintOfferIds,
     homeStickyOfferId,
-    marketSignals,
     offerIdsByCategoryLabel,
     offerIdsByPostSlug,
     postGenerateMetadata,
     postGenerateStaticParams,
     posts,
     privacyMetadata,
+    startMetadata,
     robotsFactory,
-    searchIntentRoutes,
     sitemapFactory,
   } = await loadData();
 
@@ -460,8 +506,15 @@ async function validate(): Promise<ValidationResult> {
   const postSlugSet = new Set(postSlugs);
   const offerIds = affiliateOffers.map((offer) => offer.id);
   const offerIdSet = new Set(offerIds);
+  const offerHrefs = affiliateOffers.map((offer) => offer.ctaHref);
+  const offerByHref = new Map(affiliateOffers.map((offer) => [offer.ctaHref, offer]));
   const usedOfferIds = new Set<string>();
   const postsByMoneyTopic = new Map<string, Post[]>();
+  const offerStatuses = new Set<AffiliateOffer["status"]>([
+    "active",
+    "paused",
+    "ended",
+  ]);
 
   const duplicateCategoryLabels = findDuplicates(categoryLabelList);
   if (duplicateCategoryLabels.length > 0) {
@@ -483,8 +536,14 @@ async function validate(): Promise<ValidationResult> {
     errors.push(`duplicate offer.id: ${duplicateOfferIds.join(", ")}`);
   }
 
+  const duplicateOfferHrefs = findDuplicates(offerHrefs);
+  if (duplicateOfferHrefs.length > 0) {
+    errors.push(`duplicate offer.ctaHref: ${duplicateOfferHrefs.join(", ")}`);
+  }
+
   const expectedStaticRoutes = new Set<string>([
     "/",
+    "/about",
     "/start",
     "/privacy",
     "/#archive",
@@ -549,6 +608,120 @@ async function validate(): Promise<ValidationResult> {
       errors.push(`post "${post.slug}" uses unknown category "${post.category}"`);
     }
 
+    const unsupportedTags = Array.from(
+      new Set(
+        extractTagNames(post.content).filter(
+          (tag) => !allowedPostHtmlTags.includes(tag),
+        ),
+      ),
+    ).sort();
+    if (unsupportedTags.length > 0) {
+      errors.push(
+        `post "${post.slug}" uses unsupported HTML tags ${unsupportedTags.join(", ")}`,
+      );
+    }
+
+    const globalAllowedAttributes = new Set(
+      allowedPostHtmlAttributes["*"] ?? [],
+    );
+    for (const tagEntry of extractTagAttributes(post.content)) {
+      if (!allowedPostHtmlTags.includes(tagEntry.tag)) {
+        continue;
+      }
+
+      const allowedAttributes = new Set([
+        ...globalAllowedAttributes,
+        ...(allowedPostHtmlAttributes[tagEntry.tag] ?? []),
+      ]);
+      const unsupportedAttributes = Array.from(
+        new Set(
+          tagEntry.attributes.filter(
+            (attribute) => !allowedAttributes.has(attribute),
+          ),
+        ),
+      ).sort();
+
+      if (unsupportedAttributes.length > 0) {
+        errors.push(
+          `post "${post.slug}" <${tagEntry.tag}> uses unsupported attributes ${unsupportedAttributes.join(", ")}`,
+        );
+      }
+    }
+
+    const duplicateH2Texts = findDuplicates(
+      extractH2Texts(post.content).map((heading) => heading.toLowerCase()),
+    );
+    if (duplicateH2Texts.length > 0) {
+      errors.push(
+        `post "${post.slug}" has duplicate h2 headings ${duplicateH2Texts.join(", ")}`,
+      );
+    }
+
+    const duplicateExplicitH2Ids = findDuplicates(extractExplicitH2Ids(post.content));
+    if (duplicateExplicitH2Ids.length > 0) {
+      errors.push(
+        `post "${post.slug}" has duplicate explicit h2 ids ${duplicateExplicitH2Ids.join(", ")}`,
+      );
+    }
+
+    for (const [index, anchor] of extractAnchors(post.content).entries()) {
+      if (!anchor.href) {
+        errors.push(`post "${post.slug}" anchor[${index}] is missing href`);
+        continue;
+      }
+
+      if (anchor.text.length === 0) {
+        errors.push(`post "${post.slug}" anchor[${index}] has empty text`);
+      }
+
+      const relTokens = new Set(
+        (anchor.rel ?? "")
+          .split(/\s+/)
+          .map((token) => token.trim().toLowerCase())
+          .filter(Boolean),
+      );
+
+      if (anchor.target === "_blank") {
+        for (const token of ["noopener", "noreferrer"]) {
+          if (!relTokens.has(token)) {
+            errors.push(
+              `post "${post.slug}" anchor[${index}] is missing rel="${token}" for target="_blank"`,
+            );
+          }
+        }
+
+        const unexpectedRelTokens = [...relTokens].filter(
+          (token) => !allowedAnchorRelTokens.includes(token),
+        );
+        if (unexpectedRelTokens.length > 0) {
+          errors.push(
+            `post "${post.slug}" anchor[${index}] has unsupported rel tokens ${unexpectedRelTokens.join(", ")}`,
+          );
+        }
+      }
+
+      if (isAffiliateHref(anchor.href)) {
+        for (const token of ["nofollow", "sponsored"]) {
+          if (!relTokens.has(token)) {
+            errors.push(
+              `post "${post.slug}" affiliate anchor[${index}] is missing rel="${token}"`,
+            );
+          }
+        }
+
+        const linkedOffer = offerByHref.get(anchor.href);
+        if (!linkedOffer) {
+          errors.push(
+            `post "${post.slug}" affiliate anchor[${index}] links unmanaged offer url "${anchor.href}"`,
+          );
+        } else if (linkedOffer.status !== "active") {
+          errors.push(
+            `post "${post.slug}" affiliate anchor[${index}] links ${linkedOffer.status} offer "${linkedOffer.id}"`,
+          );
+        }
+      }
+    }
+
     const categorySlug = getCategorySlug(post.category);
     if (!categorySlugs.has(categorySlug) || categorySlug === "all") {
       errors.push(
@@ -588,6 +761,19 @@ async function validate(): Promise<ValidationResult> {
           `post "${post.slug}" has non-https external primary action "${primaryAction.href}"`,
         );
       }
+
+      if (primaryAction.affiliate && isAffiliateHref(primaryAction.href)) {
+        const linkedOffer = offerByHref.get(primaryAction.href);
+        if (!linkedOffer) {
+          errors.push(
+            `post "${post.slug}" has affiliate primary action to unmanaged offer url "${primaryAction.href}"`,
+          );
+        } else if (linkedOffer.status !== "active") {
+          errors.push(
+            `post "${post.slug}" has affiliate primary action to ${linkedOffer.status} offer "${linkedOffer.id}"`,
+          );
+        }
+      }
       continue;
     }
 
@@ -595,80 +781,6 @@ async function validate(): Promise<ValidationResult> {
       errors.push(
         `post "${post.slug}" has primary action to missing route "${primaryAction.href}"`,
       );
-    }
-  }
-
-  for (const [index, route] of searchIntentRoutes.entries()) {
-    if (route.label.trim().length === 0) {
-      errors.push(`searchIntentRoutes[${index}] has an empty label`);
-    }
-
-    if (route.headline.trim().length === 0) {
-      errors.push(`searchIntentRoutes[${index}] has an empty headline`);
-    }
-
-    if (route.description.trim().length === 0) {
-      errors.push(`searchIntentRoutes[${index}] has an empty description`);
-    }
-
-    if (route.ctaLabel.trim().length === 0) {
-      errors.push(`searchIntentRoutes[${index}] has an empty ctaLabel`);
-    }
-
-    if (route.stat.trim().length === 0 || route.statLabel.trim().length === 0) {
-      errors.push(`searchIntentRoutes[${index}] has an empty stat block`);
-    }
-
-    if (!expectedStaticRoutes.has(toInternalHrefKey(route.href))) {
-      errors.push(
-        `searchIntentRoutes[${index}] links to missing route "${route.href}"`,
-      );
-    }
-  }
-
-  for (const [index, signal] of marketSignals.entries()) {
-    if (signal.title.trim().length === 0) {
-      errors.push(`marketSignals[${index}] has an empty title`);
-    }
-
-    if (signal.description.trim().length === 0) {
-      errors.push(`marketSignals[${index}] has an empty description`);
-    }
-
-    if (signal.implication.trim().length === 0) {
-      errors.push(`marketSignals[${index}] has an empty implication`);
-    }
-
-    if (signal.ctaLabel.trim().length === 0) {
-      errors.push(`marketSignals[${index}] has an empty ctaLabel`);
-    }
-
-    if (signal.sourceLabel.trim().length === 0) {
-      errors.push(`marketSignals[${index}] has an empty sourceLabel`);
-    }
-
-    if (!signal.sourceHref.startsWith("https://")) {
-      errors.push(
-        `marketSignals[${index}] has non-https sourceHref "${signal.sourceHref}"`,
-      );
-    }
-
-    if (!expectedStaticRoutes.has(toInternalHrefKey(signal.href))) {
-      errors.push(`marketSignals[${index}] links to missing route "${signal.href}"`);
-    }
-  }
-
-  if (homeFaqItems.length === 0) {
-    warnings.push("homeFaqItems has no items");
-  }
-
-  for (const [index, item] of homeFaqItems.entries()) {
-    if (item.question.trim().length === 0) {
-      errors.push(`homeFaqItems[${index}] has an empty question`);
-    }
-
-    if (item.answer.trim().length === 0) {
-      errors.push(`homeFaqItems[${index}] has an empty answer`);
     }
   }
 
@@ -780,6 +892,10 @@ async function validate(): Promise<ValidationResult> {
       errors.push(`offer "${offer.id}" has non-https ctaHref "${offer.ctaHref}"`);
     }
 
+    if (!offerStatuses.has(offer.status)) {
+      errors.push(`offer "${offer.id}" has invalid status "${offer.status}"`);
+    }
+
     if (offer.features.length === 0) {
       warnings.push(`offer "${offer.id}" has no features`);
     }
@@ -804,12 +920,13 @@ async function validate(): Promise<ValidationResult> {
     warnings.push(`unused categories: ${unusedCategories.join(", ")}`);
   }
 
-  const unusedOffers = affiliateOffers
+  const unusedActiveOffers = affiliateOffers
+    .filter((offer) => offer.status === "active")
     .map((offer) => offer.id)
     .filter((id) => !usedOfferIds.has(id))
     .sort();
-  if (unusedOffers.length > 0) {
-    warnings.push(`unused offers: ${unusedOffers.join(", ")}`);
+  if (unusedActiveOffers.length > 0) {
+    warnings.push(`unused active offers: ${unusedActiveOffers.join(", ")}`);
   }
 
   const categoryStaticParams = new Set(
@@ -835,6 +952,7 @@ async function validate(): Promise<ValidationResult> {
   const sitemapPaths = new Set(sitemapFactory().map((entry) => toPath(entry.url)));
   const expectedSitemapPaths = new Set<string>([
     "/",
+    "/about",
     "/start",
     "/privacy",
     ...posts.map((post) => `/posts/${post.slug}`),
@@ -855,6 +973,8 @@ async function validate(): Promise<ValidationResult> {
     errors,
   );
 
+  validateMetadataPaths("about metadata", aboutMetadata, "/about", errors);
+  validateMetadataPaths("start metadata", startMetadata, "/start", errors);
   validateMetadataPaths("privacy metadata", privacyMetadata, "/privacy", errors);
 
   for (const slug of expectedCategorySlugs) {
@@ -894,15 +1014,13 @@ async function validate(): Promise<ValidationResult> {
       "category slug/label uniqueness",
       "post date format",
       "FAQ mappings",
-      "home intent routes",
-      "market signals",
-      "home FAQ items",
       "post primary actions",
       "post/category static params",
       "page metadata routes",
       "robots sitemap",
       "sitemap coverage",
       "internal content links",
+      "post html safety",
       "offer mapping references",
       "home offer collections",
     ],

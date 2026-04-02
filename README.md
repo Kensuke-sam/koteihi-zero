@@ -14,6 +14,44 @@
 - コンセプト: 固定費を減らして人生を軽くする
 - ターゲット: 20代 / 大学生 / 若手社会人
 
+## 開発コマンド
+
+- `npm run lint`: ESLint
+- `npm run test:run`: Vitest の回帰テスト
+- `npm run check:content`: 記事データと HTML 安全性の整合チェック
+- `npm run report:freshness`: 記事の鮮度レポートを出力
+- `npm run report:offers`: 案件のEPC/確定率/停止状態を週次点検
+- `npm run generate:a8-prompts`: A8案件ごとの記事生成プロンプトを一括生成
+
+## A8案件プロンプト量産
+
+`docs/a8-approved-programs.xlsx` を単一ソースに、`tools/prompts/a8-article-generation.md` をテンプレートとして案件別の投入用プロンプトを生成する。
+
+- デフォルト出力先: `tools/generated/a8-prompts/<YYYYMMDD>/`
+- 生成物: `index.md`（全体キュー）+ 案件別Markdown
+- 主要オプション: `--source` / `--template` / `--output` / `--priorities` / `--limit`
+
+### 運用フロー
+
+1. 生成: `npm run generate:a8-prompts -- --priorities S,A --limit 5`
+2. Claude投入: 生成された案件別Markdownの `Claude投入用プロンプト` を使って下書きを作る
+3. レビュー: 固定費ゼロのトーンと法令配慮（PR注記・景表法/薬機法・料金注記）を確認する
+4. 公開: 記事公開後にSearch Consoleで表示回数とCTRをモニタリングする
+
+## 他AIツールでも使う
+
+この repo の skill 運用は、Claude / ChatGPT / Gemini 向けにも再利用できるように整理済みです。
+
+- 仕様: `skills/portable/skills.yaml`
+- 条件付きオーバーライド: `skills/portable/policies/personal-overrides.yaml`
+- 使い方: `docs/portable-skill-pack.md`
+- テンプレ: `skills/portable/templates/`
+
+## 任意の環境変数
+
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: GA4 の Measurement ID
+- `GA4_API_SECRET`: `/api/track-click` から GA4 Measurement Protocol へ送るための secret
+
 ### カテゴリ
 
 - 固定費削減
@@ -57,8 +95,6 @@ graph TD
 ## 承認済み広告（18件）
 
 AIが記事を書く際は、**この案件を優先して紹介すること**。
-
-追加でA8netから取りにいく候補は [`docs/a8net-needed-offers.md`](docs/a8net-needed-offers.md) で管理する。
 
 ---
 

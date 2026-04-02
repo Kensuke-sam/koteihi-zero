@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import {
@@ -57,11 +58,14 @@ function SecondaryOfferCard({
         className="affiliate-cta-button affiliate-cta-button--accent mt-5"
         tracking={{
           area: "category_offer",
+          slotId: `category_secondary_${offer.id}`,
           label: offer.ctaLabel,
           offerId: offer.id,
           offerName: offer.name,
           categoryLabel,
           variant: "secondary",
+          funnelStep: "decision",
+          segment: "balanced",
           destination: offer.ctaHref,
         }}
       >
@@ -179,11 +183,14 @@ export default function CategoryOfferPanel({
             className="affiliate-cta-button affiliate-cta-button--light mt-7"
             tracking={{
               area: "category_offer",
+              slotId: `category_primary_${primaryOffer.id}`,
               label: primaryOffer.ctaLabel,
               offerId: primaryOffer.id,
               offerName: primaryOffer.name,
               categoryLabel,
               variant: "primary",
+              funnelStep: "decision",
+              segment: "balanced",
               destination: primaryOffer.ctaHref,
             }}
           >
@@ -206,9 +213,7 @@ export default function CategoryOfferPanel({
             />
           ))}
 
-          <p className="pr-disclosure">
-            &#x203B; 上記リンクはアフィリエイト広告（PR）です。比較や判断材料を示したうえで、条件に合う案件を案内しています。
-          </p>
+          <AffiliateComplianceNote />
         </div>
       </div>
     </section>

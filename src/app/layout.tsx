@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP, Zen_Old_Mincho } from "next/font/google";
 import Script from "next/script";
-import { Suspense } from "react";
-import CampaignAttributionTracker from "@/components/CampaignAttributionTracker";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { BASE_URL, SITE_NAME } from "@/lib/constants";
@@ -102,12 +100,15 @@ export default function RootLayout({
       <body
         className={`${sans.variable} ${serif.variable} min-h-screen bg-[var(--canvas)] text-[var(--ink)] antialiased`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[var(--canvas)]"
+        >
+          メインコンテンツへスキップ
+        </a>
         <div className="relative min-h-screen overflow-x-hidden">
-          <Suspense fallback={null}>
-            <CampaignAttributionTracker />
-          </Suspense>
           <Header />
-          <main className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+          <main id="main-content" className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
             {children}
           </main>
           <Footer />

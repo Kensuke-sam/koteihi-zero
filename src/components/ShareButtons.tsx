@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ShareButtonsProps = {
   title: string;
@@ -9,9 +9,19 @@ type ShareButtonsProps = {
 
 export default function ShareButtons({ title, slug }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
+  const timeoutRef = useRef<number | null>(null);
   const url = `https://koteihi-zero.com/posts/${slug}`;
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   async function copyText(value: string) {
     if (navigator.clipboard?.writeText) {
@@ -26,23 +36,37 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
     textarea.style.left = "-9999px";
     document.body.append(textarea);
     textarea.select();
-    document.execCommand("copy");
+    const copiedWithExecCommand = document.execCommand("copy");
     textarea.remove();
+
+    if (!copiedWithExecCommand) {
+      throw new Error("execCommand copy failed");
+    }
   }
 
   async function handleCopy() {
     try {
       await copyText(url);
+      setCopyError("");
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = window.setTimeout(() => {
+        setCopied(false);
+        timeoutRef.current = null;
+      }, 2000);
     } catch {
       setCopied(false);
-      window.alert("URLのコピーに失敗しました。");
+      setCopyError("URLのコピーに失敗しました。");
     }
   }
 
   return (
     <div className="flex items-center gap-3">
+      <span aria-live="polite" className="sr-only">
+        {copied ? "URLをコピーしました" : copyError}
+      </span>
       <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
         Share
       </span>
@@ -94,6 +118,10 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
           </>
         )}
       </button>
+
+      {copyError ? (
+        <p className="text-xs font-bold text-[#b42318]">{copyError}</p>
+      ) : null}
     </div>
   );
 }

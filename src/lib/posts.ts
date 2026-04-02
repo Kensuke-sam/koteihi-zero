@@ -1,5 +1,5 @@
 import {
-  getOfferAnnualValueAmount,
+  getOfferRevenueScore,
   getPrimaryOfferForPost,
 } from "@/lib/offers";
 
@@ -440,182 +440,8 @@ const communicationEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">スマホ代を下げるなら、まずは楽天モバイル・Y!mobile・UQ mobile の違いから見て候補を絞る。</p>
-  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">定番3社の比較記事を見る</a>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Budget Option</p>
-  <p class="copy-cta-title">とにかく月額を軽くしたいなら、DTI SIM と BB.excite モバイルの安さ重視比較も確認する。</p>
-  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの節約比較を見る</a>
-</div>
-`;
-
-const majorSimComparisonContent = `
-<div class="copy-callout">
-  <p>「格安SIMに乗り換えたいけど、結局どこがいいか分からない」<br>
-  その迷いなら、まずは <strong>楽天モバイル</strong>、<strong>Y!mobile</strong>、<strong>UQ mobile</strong> の3社で十分です。2026年3月19日時点では、この3社が「使い放題」「割引込みの安さ」「バランス型」の代表になっています。<strong>最安値探しより先に、自分の使い方に合う型を選ぶ</strong>方が失敗しにくいです。</p>
-</div>
-
-<h2>結論：この3社は「安い順」ではなく、向いている人が違う</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>サービス</th>
-        <th>向いている人</th>
-        <th>強み</th>
-        <th>注意点</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>楽天モバイル</strong></td>
-        <td>20GB超使う / 通話が多い</td>
-        <td>使った量で料金が変わり、20GB超は月3,278円。Rakuten Linkで国内通話無料</td>
-        <td>エリア相性は事前確認が必要</td>
-      </tr>
-      <tr>
-        <td><strong>Y!mobile</strong></td>
-        <td>家族割・光セット割を使える / 店舗サポートが欲しい</td>
-        <td>シンプル3 S/M/L で 5GB・30GB・35GB。割引が入ると実質負担がかなり下がる</td>
-        <td>単回線だと割高に見えやすい</td>
-      </tr>
-      <tr>
-        <td><strong>UQ mobile</strong></td>
-        <td>速度と料金のバランスを重視する</td>
-        <td>トクトクプラン2 は 5GB/30GB、コミコミプランバリューは 35GB + 10分通話込み</td>
-        <td>無制限ではないので大容量派は要確認</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<p>つまり、<strong>データ無制限寄りなら楽天、割引前提ならY!mobile、単回線でもバランスを取りやすいのがUQ mobile</strong> という見方でかなり整理できます。</p>
-
-<div class="copy-stat-card">
-  <div class="copy-stat-label">As of 2026-03-19</div>
-  <p class="copy-stat-copy">料金や通話特典の骨格だけ先に押さえる</p>
-  <p class="copy-stat-value">3社比較 <span>で十分</span></p>
-  <p class="copy-stat-note">細かいキャンペーンは変わりやすいので、最後は公式確認が前提</p>
-</div>
-
-<h2>2026年3月時点のざっくり料金イメージ</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>サービス</th>
-        <th>データ容量</th>
-        <th>月額目安（税込）</th>
-        <th>通話の特徴</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>楽天モバイル</strong></td>
-        <td>3GBまで / 20GBまで / 20GB超</td>
-        <td>1,078円 / 2,178円 / 3,278円</td>
-        <td>Rakuten Link 利用で国内通話無料</td>
-      </tr>
-      <tr>
-        <td><strong>Y!mobile</strong></td>
-        <td>5GB / 30GB / 35GB</td>
-        <td>3,058円 / 4,158円 / 5,258円</td>
-        <td>L は 1回10分以内の国内通話込み。割引適用時の下がり幅が大きい</td>
-      </tr>
-      <tr>
-        <td><strong>UQ mobile</strong></td>
-        <td>5GBまで / 30GBまで / 35GB</td>
-        <td>1,628円 / 2,728円 / 3,828円</td>
-        <td>コミコミプランバリューは1回10分以内の国内通話込み</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<p>楽天モバイルは「使った分で変動」、Y!mobile は「割引前提で強い」、UQ mobile は「容量と料金が読みやすい」という違いがあります。ここを理解すると、比較で迷いにくくなります。</p>
-
-<h2>楽天モバイルが向いている人</h2>
-<div class="copy-box copy-box--accent">
-  <p class="copy-eyebrow">Rakuten Fit</p>
-  <ul class="copy-feature-list">
-    <li><strong>20GBを超える月が多い</strong>。無制限寄りで使いたい</li>
-    <li><strong>通話が多い</strong>。Rakuten Link を使う前提で通話代を抑えたい</li>
-    <li><strong>固定回線を持たずにスマホ中心で回したい</strong></li>
-  </ul>
-</div>
-<p>通信量の上下が大きい人でも、楽天モバイルは料金が階段式なので整理しやすいです。とくに通話料まで含めて圧縮したい人にはかなり相性がいい。ただし、<strong>自宅や通勤先の電波相性は先に見るべき</strong>です。</p>
-<p>公式情報は <a href="https://network.mobile.rakuten.co.jp/terms/pdf/rakuten_mobile_voice_sim_pricelist.pdf?20241210=" target="_blank" rel="noopener noreferrer">楽天モバイル料金表</a> と <a href="https://network.mobile.rakuten.co.jp/service/rakuten-link/" target="_blank" rel="noopener noreferrer">Rakuten Link</a> を確認しておくとズレにくいです。</p>
-
-<h2>Y!mobile が向いている人</h2>
-<div class="copy-box copy-box--forest">
-  <p class="copy-eyebrow">Y!mobile Fit</p>
-  <ul class="copy-feature-list">
-    <li><strong>家族割・おうち割 光セット（A）を使える</strong></li>
-    <li><strong>店舗で相談しながら切り替えたい</strong></li>
-    <li><strong>30GB前後を使うが、楽天ほど無制限までは要らない</strong></li>
-  </ul>
-</div>
-<p>Y!mobile は単体最安というより、<strong>割引をきれいに乗せたときに強い</strong>タイプです。家族回線や固定回線が SoftBank 系なら候補としてかなり自然です。逆に、単回線で割引なしだと、UQ mobile や楽天モバイルの方が見やすいケースがあります。</p>
-<p>料金の最新整理は <a href="https://www.ymobile.jp/sp/guide/merit-demerit/plan/" target="_blank" rel="noopener noreferrer">Y!mobile の料金ガイド</a> で確認できます。</p>
-
-<h2>UQ mobile が向いている人</h2>
-<p>UQ mobile は、「楽天は少し尖っている」「Y!mobile は割引前提すぎる」と感じる人に合います。<strong>単回線でも形が分かりやすく、5GB・30GB・35GBの中から選びやすい</strong>のが強みです。</p>
-<ul>
-  <li>速度と料金のバランスを重視したい</li>
-  <li>5GBか30GBかで迷っている</li>
-  <li>35GB + 10分通話込みを素直に選びたい</li>
-</ul>
-<p>大きく迷わず選びたい人ほど UQ mobile は扱いやすいです。公式の現在情報は <a href="https://www.uqwimax.jp/mobile/newplan2025/" target="_blank" rel="noopener noreferrer">新プラン案内</a> と <a href="https://www.uqwimax.jp/mobile/plan/tokutoku2/" target="_blank" rel="noopener noreferrer">トクトクプラン2</a> を見ると把握しやすいです。</p>
-
-<h2>3分で決めるなら、この基準で十分</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>あなたの状況</th>
-        <th>最初に見る候補</th>
-        <th>理由</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>20GB超えが多い / 通話が多い</td>
-        <td><strong>楽天モバイル</strong></td>
-        <td>データ上限と通話コストをまとめて下げやすい</td>
-      </tr>
-      <tr>
-        <td>家族回線・光セット割が使える</td>
-        <td><strong>Y!mobile</strong></td>
-        <td>割引を乗せたときの実質負担が強い</td>
-      </tr>
-      <tr>
-        <td>単回線で30GB前後、無難に選びたい</td>
-        <td><strong>UQ mobile</strong></td>
-        <td>容量設計が読みやすく、バランスを取りやすい</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h2>もっと安さ重視で絞るなら別ルートもある</h2>
-<p>ここまで読んで「大手3社より、とにかく月額を軽くしたい」と感じたなら、DTI SIM や BB.excite モバイルのような節約寄りの比較も見た方がいいです。つまり、<strong>定番3社で型を決めるか、最安寄りでさらに削るか</strong>の2段階で考えると止まりにくいです。</p>
-<p><a href="/posts/kakuyasu-sim-dti-bbexcite-guide">DTI SIM と BB.excite モバイルの比較記事</a>も置いています。</p>
-
-<h2>まとめ</h2>
-<div class="copy-box copy-box--summary">
-  <p class="copy-eyebrow">Summary</p>
-  <ul class="copy-summary-list">
-    <li>20GB超えや通話が多いなら楽天モバイル</li>
-    <li>家族割や光セット割を使えるなら Y!mobile</li>
-    <li>単回線でバランス良く選ぶなら UQ mobile</li>
-    <li>最安寄りを狙うなら DTI SIM / BB.excite モバイルも別ルートで確認する</li>
-  </ul>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">候補が決まったら、乗り換え前の確認事項だけ先に潰してから動く。</p>
-  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の申込前チェックを見る</a>
+  <p class="copy-cta-title">スマホ代を下げるなら、次はDTI SIMとBB.exciteモバイルの違いを見て候補を絞る。</p>
+  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの比較記事を見る</a>
 </div>
 `;
 
@@ -721,7 +547,7 @@ const budgetSimComparisonContent = `
   <li>サブ回線ではなくメイン回線として検討しやすい</li>
 </ul>
 <p>「動画を延々見るわけではない」「外ではSNSや検索が中心」なら、まず候補に入れていい。</p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3KLNG2+1QFI+2Z68LU" target="_blank" rel="noopener noreferrer nofollow sponsored">DTI SIMの詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ" target="_blank" rel="noopener noreferrer nofollow sponsored">現在申込可能な格安SIM候補（BB.exciteモバイル）を見る</a></p>
 
 <h2>BB.exciteモバイルが向いている人</h2>
 <p><strong>BB.exciteモバイル</strong> は、月によってデータ使用量がブレやすい人と相性がいい。自宅Wi-Fi中心で、外ではそこまで使わないならハマりやすい。</p>
@@ -804,25 +630,29 @@ const homeInternetContent = `
 <p>引っ越し予定があるなら、固定回線の工事コストや撤去の手間まで含めて考えるべきだ。だから、一人暮らしの回線選びは「速度」だけでは決まらない。</p>
 
 <div class="my-8 rounded-[1.75rem] border border-[var(--line)] bg-[var(--paper)] px-6 py-7 sm:px-8">
-  <p class="text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">ネット回線選びは、この3つで決めればいい</p>
+  <p class="text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">工事待ち・手間をなくしたい？</p>
 
-  <div class="mt-6 grid gap-4 lg:grid-cols-3">
-    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
-      <span class="w-fit rounded-full border border-[rgba(165,75,42,0.3)] bg-[rgba(165,75,42,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--accent-deep)]">早く使いたい</span>
-      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">BIGLOBE WiMAX +5G</span>
-      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">工事不要。コンセントに挿すだけで始めやすい。</p>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(165,75,42,0.2)] bg-[rgba(165,75,42,0.05)] px-5 py-5">
+      <span class="rounded-full border border-[rgba(165,75,42,0.3)] bg-[rgba(165,75,42,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--accent-deep)]">Yes（早く使いたい）</span>
+      <span class="my-3 h-6 w-[2px] bg-[rgba(165,75,42,0.2)]"></span>
+      <span class="rounded-2xl border border-[rgba(165,75,42,0.2)] bg-[var(--paper-strong)] px-5 py-3 text-center text-base font-extrabold text-[var(--ink)] sm:text-lg">BIGLOBE WiMAX +5G</span>
+      <span class="mt-2 text-sm font-bold text-[var(--ink-soft)]">コンセントに挿すだけ</span>
     </div>
 
-    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
-      <span class="w-fit rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">安定性を重視する</span>
-      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">Fon光</span>
-      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">首都圏など。長く住む予定なら候補に入れやすい。</p>
-    </div>
-
-    <div class="flex h-full flex-col rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
-      <span class="w-fit rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">関西で長く住む</span>
-      <span class="mt-4 text-xl font-extrabold text-[var(--ink)]">eo光</span>
-      <p class="mt-2 text-sm font-bold leading-6 text-[var(--ink-soft)]">関西圏。安定性を重視して自宅回線を固めたい人向け。</p>
+    <div class="flex flex-col items-center rounded-[1.4rem] border border-[rgba(39,70,58,0.2)] bg-[rgba(39,70,58,0.05)] px-5 py-5">
+      <span class="rounded-full border border-[rgba(39,70,58,0.28)] bg-[rgba(39,70,58,0.14)] px-4 py-2 text-[0.95rem] font-extrabold text-[var(--forest)]">No（安定性を重視・長く住む）</span>
+      <span class="my-3 h-6 w-[2px] bg-[rgba(39,70,58,0.2)]"></span>
+      <div class="flex w-full flex-col gap-3 sm:flex-row">
+        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">Fon光</span>
+          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">首都圏など</span>
+        </div>
+        <div class="flex flex-1 flex-col items-center rounded-2xl border border-[rgba(39,70,58,0.2)] bg-[var(--paper-strong)] px-5 py-3">
+          <span class="text-base font-extrabold text-[var(--ink)] sm:text-lg">eo光</span>
+          <span class="mt-1.5 rounded-full border border-[rgba(39,70,58,0.16)] bg-[rgba(39,70,58,0.09)] px-3 py-1.5 text-sm font-bold text-[var(--ink-soft)]">関西圏</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -961,156 +791,7 @@ const utilityEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">一人暮らしでプロパンガスが高いと感じるなら、まずは電気とガスをどう分けて見るかを整理する。</p>
-  <a href="/posts/propane-gas-takai-hitori-guide" class="copy-link-button">光熱費の見直し入口を見る</a>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Alt Route</p>
-  <p class="copy-cta-title">すでに候補を比較したい段階なら、ドコモでんき・アルカナエナジー・ガス屋の窓口の使い分けから入る。</p>
-  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの比較記事を見る</a>
-</div>
-`;
-
-const propaneGasHighGuideContent = `
-<div class="copy-callout">
-  <p>「プロパンガス高すぎない？」と感じたら、その感覚はだいたい正しいです。<br>
-  一人暮らしだと使用量が少ないのに請求が重く見えやすく、しかも電気と違って比較の仕方が分かりにくい。だから止まりやすい。<strong>先に結論を言うと、電気は生活導線、プロパンガスは比較窓口で分けて考えると進めやすい</strong>です。</p>
-</div>
-
-<h2>結論：一人暮らしの光熱費は「電気」と「プロパンガス」を別ルートで見る</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>見直し対象</th>
-        <th>最初に見るもの</th>
-        <th>向いている人</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>電気代</strong></td>
-        <td>ドコモでんき Basic などの生活導線型</td>
-        <td>dポイント導線やカード還元をまとめたい人</td>
-      </tr>
-      <tr>
-        <td><strong>プロパンガス代</strong></td>
-        <td>ガス屋の窓口のような比較窓口</td>
-        <td>今のガス代が高い気がするが、自力比較が重い人</td>
-      </tr>
-      <tr>
-        <td><strong>両方まとめて</strong></td>
-        <td>契約確認 → 比較 → 申込前チェック</td>
-        <td>引っ越し後や更新後で、光熱費全体を整えたい人</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<p>電気とガスを同じ感覚で比べようとすると止まります。<strong>電気はポイント還元や管理導線、プロパンガスは料金差と比較窓口</strong>で考えると、一気に整理しやすくなります。</p>
-
-<div class="copy-stat-card">
-  <div class="copy-stat-label">Market Signal</div>
-  <p class="copy-stat-copy">2025年6月公表の調査では、電力会社を乗り換えた経験がある人は 41.8%</p>
-  <p class="copy-stat-value">41.8% <span>切替経験あり</span></p>
-  <p class="copy-stat-note">理由の最多は「料金が高いから」。光熱費は価格不満で動きやすい市場です</p>
-</div>
-
-<h2>なぜ一人暮らしのプロパンガスは高く感じやすいのか</h2>
-<p>一人暮らしのプロパンガスは、使用量そのものより<strong>基本料金と単価の見えにくさ</strong>で重く感じやすいです。しかも都市ガスと違って「比較の仕方」を知らないまま払い続ける人が多い。</p>
-<ul>
-  <li>請求書を見ても、相場が分からない</li>
-  <li>賃貸でガス会社は変えられないと思い込んでいる</li>
-  <li>値上げ通知が来ても、そのまま払ってしまう</li>
-  <li>電気代と一緒に考えて、ガス側だけ比較が止まる</li>
-</ul>
-<p>ガス屋の窓口の公式サイトでも、<strong>「高いと感じている」「安くなるなら任せたい」「値上げ通知が来て困っている」</strong>人向けと明示されています。つまり、比較に慣れていない人を前提にしたサービスです。</p>
-
-<h2>電気はドコモでんき Basic のような生活導線型が見やすい</h2>
-<p>一人暮らしの電気代は、最安を当てにいくより、<strong>ふだん使う経済圏や支払い方法に寄せた方が管理しやすい</strong>です。ドコモでんき公式でも Basic は「お一人でお住まいの方」に向くプランとして案内されています。</p>
-<div class="copy-box copy-box--forest">
-  <p class="copy-eyebrow">Electric Route</p>
-  <ul class="copy-feature-list">
-    <li><strong>dポイント還元を取りたい</strong>。光熱費もカード明細もまとめたい</li>
-    <li><strong>手続きの分かりやすさを優先したい</strong>。Web から申込みしやすい</li>
-    <li><strong>電気は先に方向性だけ決めたい</strong>。細かい最安比較より生活導線重視</li>
-  </ul>
-</div>
-<p>ドコモでんき公式では「安定の電力供給であんしん」「お客さまの作業はありません」と案内していて、比較を重くしたくない人向けの入口として相性がいいです。</p>
-<p>＞＞<a href="https://denki.docomo.ne.jp/" target="_blank" rel="noopener noreferrer">ドコモでんきの公式ページを見る</a></p>
-
-<h2>プロパンガスは「自力比較」より比較窓口の方が進みやすい</h2>
-<p>プロパンガスは、最初から1社ずつ追うより、窓口型の方が止まりにくいです。ガス屋の窓口は公式サイトで<strong>平均30%削減</strong>、<strong>150,000世帯超の乗り換え実績</strong>、<strong>料金保証とアフターサポート</strong>を打ち出しています。</p>
-<div class="copy-box copy-box--accent">
-  <p class="copy-eyebrow">Gas Route</p>
-  <ul class="copy-feature-list">
-    <li><strong>今のプロパンガス代が高い気がする</strong>。まず相場感を持ちたい</li>
-    <li><strong>料金表や検針票の見方が分からない</strong>。比較の入口を1本化したい</li>
-    <li><strong>値上げ後の不安も残したくない</strong>。料金保証やアフターサポートまで見たい</li>
-  </ul>
-</div>
-<p>特に LP ガスは値上げ後の不安が残りやすいので、単に安い会社を出すだけでなく、<strong>変更後のフォローまであるか</strong>を見た方がいいです。ガス屋の窓口は「あんしん保証」とアフターサポートを明示しているので、比較初心者には入りやすいです。</p>
-<p>＞＞<a href="https://gasuyanomadoguchi.com/" target="_blank" rel="noopener noreferrer">ガス屋の窓口の公式ページを見る</a></p>
-
-<h2>賃貸でも、まずは変えられるか確認した方がいい</h2>
-<p>ここで止まる人が多いですが、<strong>「賃貸だから無理」と最初から決めない方がいい</strong>です。物件条件や契約形態で変わるので、少なくとも現在の契約名義、検針票、管理会社との関係は確認した方がいい。</p>
-<p>国の案内でも、切り替え前には契約期間、料金算定、解約条件、事業者の登録確認などをチェックすべきとされています。つまり、<strong>安そうだからで即決するのではなく、先に条件を把握する</strong>のが基本です。</p>
-
-<h2>一人暮らしなら、この順番で見れば十分</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>順番</th>
-        <th>やること</th>
-        <th>目的</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>1</strong></td>
-        <td>直近の電気・ガス請求を出す</td>
-        <td>いま払っている金額と契約名義を把握する</td>
-      </tr>
-      <tr>
-        <td><strong>2</strong></td>
-        <td>電気は生活導線で候補を決める</td>
-        <td>ドコモでんきなど、先に方向性を固める</td>
-      </tr>
-      <tr>
-        <td><strong>3</strong></td>
-        <td>プロパンガスは比較窓口で相場を見る</td>
-        <td>自力比較を減らして前に進む</td>
-      </tr>
-      <tr>
-        <td><strong>4</strong></td>
-        <td>最後に契約条件と解約条件を確認する</td>
-        <td>乗り換えで損するのを防ぐ</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h2>まとめ</h2>
-<div class="copy-box copy-box--summary">
-  <p class="copy-eyebrow">Summary</p>
-  <ul class="copy-summary-list">
-    <li>一人暮らしの光熱費は、電気とプロパンガスを同じ方法で比べない方が進めやすい</li>
-    <li>電気は生活導線型、プロパンガスは比較窓口型で見ると止まりにくい</li>
-    <li>LP ガスは料金差だけでなく、保証やアフターサポートまで見た方が安心</li>
-    <li>契約前は、契約名義・料金算定・解約条件を先に確認する</li>
-  </ul>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">候補が見えたら、最後は契約条件と解約条件だけ先に潰してから動く。</p>
-  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの申込前チェックを見る</a>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Comparison Route</p>
-  <p class="copy-cta-title">電気側の候補も並べて比較したいなら、ドコモでんき・アルカナエナジー・ガス屋の窓口の使い分けを見る。</p>
+  <p class="copy-cta-title">電気・ガスは、どの導線から入るかを先に絞ると迷いにくい。</p>
   <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気・ガスの比較記事を見る</a>
 </div>
 `;
@@ -1242,7 +923,7 @@ const utilitySwitchGuideContent = `
     <li><strong>引っ越し時や更新時は特にチャンス</strong></li>
   </ul>
 </div>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored">ガス屋の窓口の詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75" target="_blank" rel="noopener noreferrer nofollow sponsored">アルカナエナジーで電気代を確認する</a></p>
 
 <div class="copy-stat-card">
   <div class="copy-stat-label">Utility Review</div>
@@ -1332,8 +1013,8 @@ const utilityPreApplyContent = `
 <p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+8BH22A+4AXS+60OXD" target="_blank" rel="noopener noreferrer nofollow sponsored">エルピオでんきの詳細を見る</a></p>
 
 <h2>ガスは比較窓口から入る方が速い</h2>
-<p>ガス会社は地域条件が絡むので、自分で1社ずつ追うより、比較窓口に寄せた方が早い。特にまだ「どこから始めればいいか分からない」なら、<strong>ガス屋の窓口</strong> のような入口が使いやすい。</p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored">ガス屋の窓口の詳細を見る</a></p>
+<p>ガス会社は地域条件が絡むので、自分で1社ずつ追うより、まず電気代の見直しから始める方が効果が出やすい。特にまだ「どこから始めればいいか分からない」なら、<strong>アルカナエナジー</strong>で電気代の候補を持つところからが入りやすい。</p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75" target="_blank" rel="noopener noreferrer nofollow sponsored">アルカナエナジーで電気代を確認する</a></p>
 
 <h2>最後に迷ったら、この基準で決める</h2>
 <div class="copy-table">
@@ -1377,8 +1058,8 @@ const utilityPreApplyContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Take Action</p>
-  <p class="copy-cta-title">まだ迷うなら、まずはガスや電気の入口を1つ開いて、条件確認だけ先に進める。</p>
-  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">ガス屋の窓口を開く</a>
+  <p class="copy-cta-title">まだ迷うなら、まず電気代の候補を1つ持っておく。条件確認だけ先に進める。</p>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">アルカナエナジーを見る</a>
 </div>
 `;
 
@@ -1411,8 +1092,7 @@ const communicationPreApplyContent = `
   <li>シンプルに月額を下げたい → <strong>DTI SIM</strong></li>
   <li>使う月と使わない月の差がある → <strong>BB.exciteモバイル</strong></li>
 </ul>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3KLNG2+1QFI+2Z68LU" target="_blank" rel="noopener noreferrer nofollow sponsored">DTI SIMの詳細を見る</a></p>
-<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ" target="_blank" rel="noopener noreferrer nofollow sponsored">BB.exciteモバイルの詳細を見る</a></p>
+<p>＞＞<a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K7+3MDY9E+7JY+2BCWEQ" target="_blank" rel="noopener noreferrer nofollow sponsored">現在申込可能な格安SIM候補（BB.exciteモバイル）を見る</a></p>
 
 <h2>自宅ネットまで見直すなら、住む期間で決める</h2>
 <p>一人暮らしで自宅ネットも見直すなら、速度より先に「どれくらいこの部屋に住むか」を見る。ここを外すと、月額だけで選んで後悔しやすい。</p>
@@ -1651,8 +1331,8 @@ const investmentEntryContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">余剰資金の運用先として、まずDMM FXの条件を確認する。</p>
-  <a href="/posts/dmm-fx-fit-guide" class="copy-link-button">DMM FXの判断ガイドを見る</a>
+  <p class="copy-cta-title">DMM株が向いている人と、いま作るべきかどうかを次で判断する。</p>
+  <a href="/posts/dmm-kabu-fit-guide" class="copy-link-button">DMM株の判断ガイドを見る</a>
 </div>
 `;
 
@@ -1757,199 +1437,6 @@ const investmentPreApplyContent = `
   <p class="copy-cta-kicker">Take Action</p>
   <p class="copy-cta-title">固定費改善の次の置き場を作るなら、まずは証券口座を1つ開いて前に進める。</p>
   <a href="https://px.a8.net/svt/ejp?a8mat=4AZ8K3+AO0LYQ+1WP2+15SMO3" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">DMM株の詳細を見る</a>
-</div>
-`;
-
-const dmmFxFitGuideContent = `
-<div class="copy-callout">
-  <p>固定費を見直して余剰資金ができた。貯金に回すだけでは増えない。<br>
-  <strong>FX口座を持つことで、余剰資金の運用先を1つ増やせる。</strong>DMM FXが自分に合うかどうか、判断軸だけに絞って整理します。</p>
-</div>
-
-<h2 id="kekuron">結論：余剰資金の運用先を検討するなら、DMM FXは条件を確認しやすい候補</h2>
-<p>FX口座は選択肢が多いが、最初から全社比較しても前に進みにくい。DMM FXは取引条件が見やすく、余剰資金の運用先として条件確認しやすい。</p>
-
-<div class="copy-box copy-box--forest">
-  <p class="copy-eyebrow">Good Fit</p>
-  <ul class="copy-feature-list">
-    <li><strong>固定費を改善して余剰資金ができた人</strong></li>
-    <li><strong>貯金だけでなく、運用先の選択肢を持ちたい人</strong></li>
-    <li><strong>取引条件を確認してから判断したい人</strong></li>
-    <li><strong>まず1社で条件を見て、比較の基準を作りたい人</strong></li>
-  </ul>
-</div>
-
-<h2 id="reason">DMM FXを候補に入れる理由</h2>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>判断軸</th>
-        <th>DMM FXの特徴</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>始めやすさ</strong></td>
-        <td>口座開設の申込自体は短時間で進めやすい</td>
-      </tr>
-      <tr>
-        <td><strong>条件の見やすさ</strong></td>
-        <td>取引条件が整理されていて、公式で確認しやすい</td>
-      </tr>
-      <tr>
-        <td><strong>余剰資金との相性</strong></td>
-        <td>固定費改善後の資金を運用に回したい人に向く</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h2 id="flow">固定費改善からFX口座開設までの流れ</h2>
-<div class="copy-box copy-box--accent">
-  <p class="copy-eyebrow">Step Flow</p>
-  <ul class="copy-feature-list">
-    <li><strong>Step 1：固定費を下げる</strong>。通信費・電気ガス・サブスクを見直す</li>
-    <li><strong>Step 2：余剰資金を確認する</strong>。月いくら浮いたか把握する</li>
-    <li><strong>Step 3：生活防衛資金を分ける</strong>。運用に回していい金額を決める</li>
-    <li><strong>Step 4：FX口座を開設する</strong>。まず条件確認→口座を作る</li>
-  </ul>
-</div>
-
-<div class="copy-stat-card">
-  <div class="copy-stat-label">Fixed Cost Effect</div>
-  <p class="copy-stat-copy">固定費を月2万円削減 → 年間24万円の余剰資金</p>
-  <p class="copy-stat-value">24万円 <span>/ 年</span></p>
-  <p class="copy-stat-note">この余剰資金の運用先を持つかどうかで、5年後の差が大きい</p>
-</div>
-
-<h2 id="not-fit">向いていない人もいる</h2>
-<ul>
-  <li>固定費改善がまだ終わっていない人（先に支出を整える方がいい）</li>
-  <li>生活防衛資金が不十分な人（投資より先に貯金を確保する）</li>
-  <li>余剰資金が月1万円未満の人（もう少し固定費を削ってからの方がいい）</li>
-</ul>
-<p>FXは余剰資金の運用先であって、生活費の捻出手段ではない。順番を間違えると続きにくい。</p>
-
-<h2 id="matome">まとめ</h2>
-<div class="copy-box copy-box--summary">
-  <p class="copy-eyebrow">Summary</p>
-  <ul class="copy-summary-list">
-    <li>DMM FXは、余剰資金の運用先として条件を確認しやすい候補</li>
-    <li>固定費改善で浮いたお金の「次の置き場」として検討する流れが自然</li>
-    <li>口座開設前の最終チェックは次の記事で確認できる</li>
-  </ul>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">DMM FXの口座開設前に確認する項目を整理して、迷いを残さず進める。</p>
-  <a href="/posts/dmm-fx-check-before-apply" class="copy-link-button">DMM FXの申込前チェックを見る</a>
-</div>
-`;
-
-const dmmFxCheckBeforeApplyContent = `
-<div class="copy-callout">
-  <p>FX口座は、比較記事を読んだあとで止まりやすい。<br>
-  「いま開設して大丈夫か」「どの資金で始めるか」「そもそもFXは自分に合うのか」。<strong>ここで止まる人が多い。だから、申込前に見る項目を3つに絞る</strong>のが正解です。</p>
-</div>
-
-<h2 id="kekuron">結論：申込前は3つだけ確認すれば十分</h2>
-<div class="copy-box copy-box--accent">
-  <p class="copy-eyebrow">Before Apply</p>
-  <ul class="copy-feature-list">
-    <li><strong>余剰資金があるか</strong>。固定費改善後に残るお金で始める。生活費から出さない</li>
-    <li><strong>生活防衛資金と分離できるか</strong>。最低3ヶ月分の生活費は別口座に確保する</li>
-    <li><strong>最初の目的を1つに絞る</strong>。いきなり稼ごうとせず、口座を開いて仕組みを理解するところから</li>
-  </ul>
-</div>
-
-<div class="copy-stat-card">
-  <div class="copy-stat-label">Decision Check</div>
-  <p class="copy-stat-copy">不安を増やすより、止まる理由を減らす</p>
-  <p class="copy-stat-value">3項目 <span>だけ確認</span></p>
-  <p class="copy-stat-note">完璧に理解してから始める必要はない</p>
-</div>
-
-<h2 id="yojou">余剰資金の確認方法</h2>
-<p>固定費を見直した結果、毎月いくら浮いたかを確認する。</p>
-<div class="copy-table">
-  <table>
-    <thead>
-      <tr>
-        <th>見直し項目</th>
-        <th>月の削減額（目安）</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>格安SIMへ切り替え</td>
-        <td>約5,000円</td>
-      </tr>
-      <tr>
-        <td>電気ガスの見直し</td>
-        <td>約1,500円</td>
-      </tr>
-      <tr>
-        <td>サブスク整理</td>
-        <td>約2,000円</td>
-      </tr>
-      <tr>
-        <td>保険の見直し</td>
-        <td>約3,000円</td>
-      </tr>
-      <tr>
-        <td>クレカ集約による還元</td>
-        <td>約500円</td>
-      </tr>
-      <tr>
-        <td><strong>合計</strong></td>
-        <td><strong>約12,000円/月</strong></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<p>この余剰資金のうち、運用に回せる金額を決める。全額を投資に回す必要はない。</p>
-
-<h2 id="bunri">生活防衛資金の分離</h2>
-<ul>
-  <li>生活費の3〜6ヶ月分を、投資用とは別の口座に確保しておく</li>
-  <li>投資に回すのは「なくなっても生活に影響しない金額」だけ</li>
-  <li>この分離ができていれば、FXを始めても生活が不安定にならない</li>
-</ul>
-
-<h2 id="mokuteki">最初の目的を絞る</h2>
-<p>FX口座を開いたからといって、すぐに大きく動かす必要はない。</p>
-<ul>
-  <li>まずは口座を開設して、取引画面に慣れる</li>
-  <li>デモトレードや少額取引で仕組みを理解する</li>
-  <li>自分のペースで判断できるようになってから本格的に使う</li>
-</ul>
-
-<h2 id="dmm-fx">DMM FXを選ぶ前に意識すること</h2>
-<div class="copy-box copy-box--forest">
-  <p class="copy-eyebrow">Final Check</p>
-  <ul class="copy-feature-list">
-    <li><strong>口座開設は無料</strong>。作ること自体にリスクはない</li>
-    <li><strong>条件は公式で確認できる</strong>。申し込む前に取引条件を見れる</li>
-    <li><strong>やるかどうかは条件を見てから決めればいい</strong>。口座を持つだけで始まりではない</li>
-  </ul>
-</div>
-
-<h2 id="matome">まとめ</h2>
-<div class="copy-box copy-box--summary">
-  <p class="copy-eyebrow">Summary</p>
-  <ul class="copy-summary-list">
-    <li>FX口座の申込前は、余剰資金・生活防衛資金・最初の目的の3つだけ見ればいい</li>
-    <li>固定費改善で月1.2万円浮いたら、そのうちの一部を運用に回す選択肢が生まれる</li>
-    <li>口座開設自体は無料。条件を確認してから判断すればいい</li>
-  </ul>
-</div>
-
-<div class="copy-cta">
-  <p class="copy-cta-kicker">Take Action</p>
-  <p class="copy-cta-title">固定費改善のあとの余剰資金に、運用先の選択肢を1つ加える。</p>
-  <a href="https://px.a8.net/svt/ejp?a8mat=4AZ702+7VECQA+1WP2+6F9M9" target="_blank" rel="noopener noreferrer nofollow sponsored" class="copy-link-button">DMM FXの詳細を見る</a>
 </div>
 `;
 
@@ -2703,8 +2190,8 @@ const hokenPreApplyContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Step</p>
-  <p class="copy-cta-title">保険の見直しで浮いたお金は、固定費全体の見直しに使う。まずはスマホ代の定番3社から着手する。</p>
-  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
+  <p class="copy-cta-title">保険の見直しで浮いたお金は、固定費全体の見直しに使う。まずは通信費から着手する。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを見る</a>
 </div>
 `;
 
@@ -2812,8 +2299,8 @@ const koteihiZenmapContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
-  <p class="copy-cta-title">まずはスマホ代から。楽天モバイル・Y!mobile・UQ mobile の違いを見て候補を絞る。</p>
-  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
+  <p class="copy-cta-title">まずは通信費から。スマホ代と自宅ネット代を見直す順番を確認する。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
 </div>
 
 <div class="copy-cta">
@@ -3016,37 +2503,979 @@ const setsuyakuChecklistContent = `
 
 <div class="copy-cta">
   <p class="copy-cta-kicker">Take Action</p>
-  <p class="copy-cta-title">まだスマホ代を見直していないなら、定番3社の違いから先に確認する。</p>
-  <a href="/posts/kakuyasu-sim-rakuten-uq-ymobile-guide" class="copy-link-button">スマホ代の定番3社を見る</a>
+  <p class="copy-cta-title">まだスマホ代を見直していないなら、ここから最初の一歩を踏み出す。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しを始める</a>
 </div>
 `;
 
-export const posts: Post[] = [
+const docomoHikariGmoFitGuideContent = `
+<p><strong>「ドコモ光ってよく聞くけど、GMOとくとくBBで申し込むのが本当にいいの？」</strong></p>
+<p>結論から言うと、<strong>ドコモのスマホを使っている人が光回線を選ぶなら、ドコモ光×GMOとくとくBBはかなり有力な選択肢</strong>だ。逆にドコモユーザーでなければ、GMO光アクセスの方が合いやすい。</p>
+
+<h2>結論：ドコモユーザーならセット割で通信費を固定しやすい</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>ドコモのスマホを使っている</strong>（irumo・eximo含む）</li>
+    <li><strong>自宅に光回線を引きたい</strong>。在宅時間が長い、動画・リモートワークが多い</li>
+    <li><strong>月額をできるだけ安定させたい</strong>。セット割で通信費全体を下げたい</li>
+  </ul>
+</div>
+<p>ドコモ光は、ドコモのスマホとセットで契約すると毎月最大1,100円のセット割が効く。家族にドコモユーザーがいれば、人数分の割引が入るケースもある。つまり<strong>ドコモユーザーが光回線を選ぶときに、最初に検討すべき候補</strong>だ。</p>
+
+<h2>なぜプロバイダにGMOとくとくBBを選ぶのか</h2>
+<p>ドコモ光はプロバイダを選べる仕組みだが、GMOとくとくBBを選ぶメリットは主に3つある。</p>
+<ul>
+  <li><strong>v6プラス対応</strong>で、混雑時間帯でも速度が落ちにくい</li>
+  <li><strong>Wi-Fiルーターが無料レンタル</strong>。自分で買い足す必要がない</li>
+  <li><strong>キャッシュバックや特典</strong>が他プロバイダより充実しやすい</li>
+</ul>
+<p>特にv6プラスは、回線の混雑を避ける接続方式で、夜間に動画が止まるストレスを減らしやすい。プロバイダ選びで迷ったらGMOとくとくBBにしておけば大きく外さない。</p>
+
+<h2>ドコモ光×GMOが向いていない人</h2>
+<p>逆に、次のケースではドコモ光にこだわる必要はない。</p>
+<ul>
+  <li>ドコモのスマホを使っていない（セット割が効かない）</li>
+  <li>半年以内に引っ越す予定がある（工事費が無駄になりやすい）</li>
+  <li>縛りなしで契約したい（ドコモ光は2年契約が基本）</li>
+</ul>
+<p>ドコモユーザーでないなら、<strong>GMO光アクセス（とくとくBB光）</strong>の方がセット割なしでも月額が安く、契約期間の縛りもない。自分のスマホキャリアに合わせて選ぶのが固定費改善の基本だ。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>通信費の見直しで大事なのは、「一番安い回線」を探すことではなく、<strong>毎月の支出を安定させること</strong>だ。ドコモ光×GMOとくとくBBの組み合わせは、ここが強い。</p>
+<ul>
+  <li>セット割込みで月額を固定しやすい</li>
+  <li>v6プラスで速度が安定するから、回線不満で乗り換える手間が減る</li>
+  <li>Wi-Fiルーター無料で初期費用を抑えられる</li>
+</ul>
+<p>一度契約してしまえば毎月の通信費が読みやすくなる。固定費改善は「契約した後に放置できるか」が肝だ。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>自分のスマホがドコモ（irumo・eximo含む）かどうか</li>
+  <li>住居で光回線の工事が可能か（賃貸の場合は管理会社に確認）</li>
+  <li>今の住居に1年以上住む予定か</li>
+  <li>キャッシュバックの受取条件を確認したか</li>
+</ol>
+<p>ここを確認して問題なければ、候補として十分だ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>ドコモ光×GMOとくとくBBは、ドコモユーザーが光回線を安く安定させたいときの本命候補だ。セット割とv6プラスで、月額も速度も固定しやすい。</p>
+<p>ドコモユーザーでないなら、GMO光アクセスの方が合いやすい。まずは自分のスマホキャリアを確認するところから始めよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">ドコモユーザーでないなら、縛りなし光回線の本命を確認しておく。</p>
+  <a href="/posts/gmo-hikari-access-fit-guide" class="copy-link-button">GMO光アクセスの判断ガイドを見る</a>
+</div>
+`;
+
+const gmoHikariAccessFitGuideContent = `
+<p><strong>「光回線を契約したいけど、縛りが不安で踏み出せない」</strong></p>
+<p>結論から言うと、<strong>GMO光アクセス（とくとくBB光）は、縛りなしで月額が安い光回線を探している人にかなり合う</strong>。特に引っ越しが多い人や、スマホキャリアがドコモ以外の人に向いている。</p>
+
+<h2>結論：縛りなし＋月額の安さで選ぶならGMO光アクセス</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>契約期間の縛りなしで光回線を使いたい</strong></li>
+    <li><strong>ドコモ以外のスマホを使っている</strong>（格安SIM・au・ソフトバンクなど）</li>
+    <li><strong>引っ越しの予定がある、または転勤族</strong></li>
+  </ul>
+</div>
+<p>GMO光アクセスは、契約期間の縛りがなく違約金もゼロ。いつ解約しても追加費用がかからないので、引っ越しや乗り換えのハードルが低い。しかも月額は光回線としてはかなり安い水準だ。</p>
+
+<h2>GMO光アクセスが強いポイント</h2>
+<p>縛りなしの光回線は他にもあるが、GMO光アクセスが選ばれやすい理由はこうだ。</p>
+<ul>
+  <li><strong>月額がシンプルに安い</strong>。セット割なしでも他社と比べて安い水準</li>
+  <li><strong>v6プラス対応</strong>で、速度も安定しやすい</li>
+  <li><strong>契約期間の縛りなし・違約金ゼロ</strong></li>
+  <li><strong>Wi-Fiルーター無料レンタル</strong></li>
+</ul>
+<p>要するに「安い・速い・縛りなし」の3拍子が揃っている。光回線の選び方に迷ったら、まずGMO光アクセスを基準にして他と比較するのが効率的だ。</p>
+
+<h2>向いていない人もいる</h2>
+<p>GMO光アクセスが合わないケースもある。</p>
+<ul>
+  <li><strong>ドコモユーザー</strong>。ドコモ光のセット割（最大1,100円/月）が使えるので、ドコモ光×GMOとくとくBBの方が安くなる可能性が高い</li>
+  <li>半年以内に引っ越す予定で、そもそも光回線の工事自体が面倒なケース</li>
+  <li>自宅でネットをほぼ使わない人（テザリングやポケットWi-Fiで十分）</li>
+</ul>
+<p>ドコモユーザーなら、先にドコモ光×GMOとくとくBBを検討する方がいい。スマホとのセット割の効果は無視できない。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>通信費の固定費改善で重要なのは、<strong>毎月の支出が読みやすくなること</strong>だ。GMO光アクセスはここが強い。</p>
+<ul>
+  <li>月額がシンプルで追加オプション不要。料金が読みやすい</li>
+  <li>縛りなしだから、状況が変わったときに乗り換えやすい</li>
+  <li>速度が安定するので「遅い」ストレスで乗り換え検討する手間が減る</li>
+</ul>
+<p>一度契約すれば放置できる回線を選ぶのが、固定費改善の鉄則だ。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>自分のスマホがドコモかどうか（ドコモならドコモ光の方が得な可能性）</li>
+  <li>住居で光回線の工事が可能か</li>
+  <li>今の住居にどのくらい住む予定か（半年以下ならポケットWi-Fiも検討）</li>
+</ol>
+<p>ここを確認すれば、GMO光アクセスが自分に合うかはすぐ分かる。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>GMO光アクセスは、縛りなしで月額が安い光回線の本命だ。ドコモ以外のスマホを使っていて、光回線を検討しているなら最初に候補に入れていい。</p>
+<p>ドコモユーザーならドコモ光×GMOとくとくBBの方がセット割で安くなりやすい。まずは自分のスマホキャリアから判断しよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">回線を決める前に、切り替え前のチェックだけは済ませておく。</p>
+  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の切り替え前チェックを見る</a>
+</div>
+`;
+
+const dmmFxFitGuideContent = `
+<p><strong>「固定費を見直して浮いたお金、FXに回すのってあり？」</strong></p>
+<p>結論から言うと、<strong>DMM FXはリスク許容度が高く、投資経験がある人向け</strong>だ。固定費改善で浮いた余剰資金を活用する選択肢の一つだが、投資初心者ならまずNISAから始める方が堅実だ。</p>
+
+<h2>結論：FXは「余剰資金の中のさらに余裕分」で検討する</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>投資経験がある</strong>。NISAや株式投資をすでにやっている</li>
+    <li><strong>余剰資金に余裕がある</strong>。生活費や貯蓄を削ってまでやらない</li>
+    <li><strong>為替の値動きに興味がある</strong>。短期トレードの仕組みを理解している</li>
+  </ul>
+</div>
+<p>FXはレバレッジをかけた取引で、元本以上の損失が出る可能性がある。固定費改善で月に数万円浮いたとしても、その全額をFXに回すのはリスクが高い。あくまで<strong>余剰資金の一部で、損失を許容できる範囲</strong>で検討するものだ。</p>
+
+<h2>DMM FXの特徴</h2>
+<p>DMM FXが選ばれやすい理由はシンプルだ。</p>
+<ul>
+  <li><strong>取引手数料が無料</strong>。スプレッドも業界最狭水準</li>
+  <li><strong>スマホアプリが使いやすい</strong>。外出先でも取引しやすい</li>
+  <li><strong>取引ツールが充実</strong>。チャート分析もアプリ内で完結する</li>
+  <li><strong>24時間サポート</strong>。初めてのFXでも質問しやすい</li>
+</ul>
+<p>FXを始めるならツールの使いやすさは重要だ。DMM FXはこの点でかなり評価が高い。</p>
+
+<h2>向いていない人は明確にいる</h2>
+<p>以下に当てはまる人は、FXではなく別の投資先を検討した方がいい。</p>
+<ul>
+  <li><strong>投資経験がゼロ</strong>。いきなりFXはハードルが高い</li>
+  <li><strong>余剰資金がほぼない</strong>。固定費改善で浮いたお金が生活費の補填に回る状態</li>
+  <li><strong>「必ず儲かる」と期待している</strong>。FXは元本保証がなく、損失リスクがある</li>
+  <li><strong>長期でコツコツ増やしたい</strong>。積立投資の方が合う</li>
+</ul>
+<p>投資初心者なら、まず<strong>NISA口座で積立投資を始める方が堅実</strong>だ。DMM株やひふみ投信など、少額から始められる選択肢がある。</p>
+
+<h2>固定費改善後の資金活用の全体像</h2>
+<p>固定費を見直して月2〜3万円浮いたとして、その使い道には優先順位がある。</p>
+<ol>
+  <li><strong>生活防衛資金の確保</strong>（生活費3〜6ヶ月分）</li>
+  <li><strong>NISA口座での積立投資</strong>（まず月5,000〜10,000円から）</li>
+  <li><strong>それでも余裕があればFXなどの短期投資を検討</strong></li>
+</ol>
+<p>FXはこの3番目だ。1と2が整っていない段階でFXを始めると、生活に支障が出るリスクがある。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>生活防衛資金は確保できているか</li>
+  <li>NISA口座での積立はすでに始めているか</li>
+  <li>FXのレバレッジと損失リスクを理解しているか</li>
+  <li>損失が出ても生活に影響しない金額で始められるか</li>
+</ol>
+<p>すべてYesなら、DMM FXは選択肢として検討していい。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>DMM FXは、投資経験があり余剰資金に余裕がある人向けの選択肢だ。固定費改善で浮いたお金の活用先としてはあり得るが、初心者がいきなり手を出すものではない。</p>
+<p>まだNISAを始めていないなら、先にそちらから始めるのが固定費改善後の資金活用としては堅実だ。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">FXの前に、まずNISAでの投資を検討する。</p>
+  <a href="/posts/dmm-kabu-fit-guide" class="copy-link-button">DMM株の判断ガイドを見る</a>
+</div>
+`;
+
+const hifumiNisaFitGuideContent = `
+<p><strong>「NISAを始めたいけど、インデックス投信とアクティブ投信どっちがいい？」</strong></p>
+<p>結論から言うと、<strong>ひふみ投信は『運用方針が見える投信で、納得して積み立てたい人』に向く</strong>。インデックスとの違いを理解した上で選ぶなら、20代の最初の投資先として十分候補になる。</p>
+
+<h2>結論：運用方針に共感できるなら、アクティブ投信も選択肢</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>「何に投資しているか」を理解して積み立てたい</strong></li>
+    <li><strong>少額（月1,000円〜）から始めたい</strong></li>
+    <li><strong>インデックス一辺倒ではなく、分散の一つとしてアクティブ投信を持ちたい</strong></li>
+  </ul>
+</div>
+<p>ひふみ投信は、運用チームが「どの企業に・なぜ投資しているか」を定期的に発信している。投資初心者にとって「何を買っているか分からない不安」が減るのは大きい。</p>
+
+<h2>ひふみ投信の特徴</h2>
+<p>ひふみ投信がインデックス投信と違うポイントを整理する。</p>
+<ul>
+  <li><strong>アクティブ運用</strong>。運用チームが銘柄を選別して投資する</li>
+  <li><strong>運用方針の透明性</strong>。月次レポートや運用報告会で情報発信がある</li>
+  <li><strong>少額積立OK</strong>。月1,000円から始められる</li>
+  <li><strong>NISA口座対応</strong>。非課税枠で運用できる</li>
+</ul>
+<p>インデックス投信は「市場全体に広く投資する」のに対し、ひふみ投信は「成長が見込める企業を選んで投資する」アプローチだ。どちらが正解ということではなく、自分の投資スタイルに合う方を選ぶべきだ。</p>
+
+<h2>向いていない人</h2>
+<p>以下のケースでは、ひふみ投信より他の選択肢が合いやすい。</p>
+<ul>
+  <li><strong>とにかくコスト（信託報酬）を最小にしたい</strong>。インデックス投信の方が信託報酬は安い</li>
+  <li><strong>運用に一切関心がない</strong>。完全放置前提ならインデックスの方がシンプル</li>
+  <li><strong>短期で大きなリターンを期待している</strong>。投資信託は長期運用が前提</li>
+</ul>
+<p>信託報酬はインデックス投信より高めだが、その分、運用チームの判断で銘柄を入れ替えてくれる。コスト重視か、運用方針への共感重視かで判断しよう。</p>
+
+<h2>固定費改善後の投資の始め方</h2>
+<p>固定費を見直して浮いたお金を投資に回すなら、ステップは3つだ。</p>
+<ol>
+  <li><strong>生活防衛資金を確保する</strong>（生活費3〜6ヶ月分）</li>
+  <li><strong>NISA口座を開設する</strong>（ひふみ投信の直販口座 or 証券会社経由）</li>
+  <li><strong>少額で積立を始める</strong>（月1,000〜10,000円）</li>
+</ol>
+<p>いきなり大きな金額を入れる必要はない。まず少額で始めて、値動きに慣れることが大事だ。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>生活防衛資金は確保できているか</li>
+  <li>NISA口座をまだ開設していないか（1人1口座のため）</li>
+  <li>信託報酬の水準を理解しているか</li>
+  <li>最低でも3〜5年は続ける前提で始められるか</li>
+</ol>
+<p>すべてOKなら、ひふみ投信でNISAを始める選択肢は十分ありだ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>ひふみ投信は、運用方針に共感できるアクティブ投信で、少額からNISAを始めたい20代に向いている。インデックスとの違いを理解した上で選ぶなら、最初の投資先として検討する価値がある。</p>
+<p>投資の全体像を先に把握したいなら、まずは投資の始め方ガイドから確認しておこう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">投資全体の始め方を先に確認しておく。</p>
+  <a href="/posts/koteihi-go-invest-start-guide" class="copy-link-button">固定費改善後の投資ガイドを見る</a>
+</div>
+`;
+
+const biglobeWimaxFitGuideContent = `
+<p><strong>「工事なしでネットを使いたいけど、WiMAXって実際どうなの？」</strong></p>
+<p>結論から言うと、<strong>BIGLOBE WiMAX +5Gは、工事不要ですぐにネットを使いたい人にかなり合う</strong>。引っ越しが多い人、賃貸で工事NGの人、開通まで待てない人向けの選択肢だ。</p>
+
+<h2>結論：工事なし＋すぐ使えるネット環境ならWiMAX</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>賃貸で回線工事ができない、または面倒</strong></li>
+    <li><strong>引っ越しが多い</strong>。転勤族、短期滞在、1年以内に引っ越す可能性がある</li>
+    <li><strong>すぐにネット環境が必要</strong>。端末が届いたその日から使いたい</li>
+  </ul>
+</div>
+<p>WiMAXは端末が届けば即日開通する。光回線のように工事日程を調整する必要がない。引っ越し先でもそのまま使えるから、<strong>住む場所が変わりやすい20代にはかなり合う</strong>。</p>
+
+<h2>なぜBIGLOBE WiMAXを選ぶのか</h2>
+<p>WiMAXのプロバイダは複数あるが、BIGLOBE WiMAX +5Gが選ばれやすい理由は主に3つだ。</p>
+<ul>
+  <li><strong>口座振替に対応</strong>。クレジットカードがなくても申し込める</li>
+  <li><strong>契約期間の縛りなし</strong>。いつ解約しても違約金がかからない</li>
+  <li><strong>SIMのみ契約も可能</strong>。すでにWiMAX端末を持っている人はSIMだけで始められる</li>
+</ul>
+<p>特に口座振替対応は、大学生やクレカを持っていない人にとって地味に大きい。WiMAXプロバイダの中でも、BIGLOBE WiMAXは申し込みのハードルが低い方だ。</p>
+
+<h2>WiMAXが向いていない人</h2>
+<p>逆に、次のケースではWiMAXではなく光回線を検討した方がいい。</p>
+<ul>
+  <li><strong>速度を最優先にしたい</strong>。オンラインゲームや大容量データの送受信が日常的にある</li>
+  <li><strong>同じ住居に2年以上住む予定</strong>。長期なら光回線の方がコスパが良くなりやすい</li>
+  <li><strong>家族で同時に複数デバイスを使う</strong>。WiMAXは同時接続が多いと速度が落ちやすい</li>
+</ul>
+<p>光回線が引ける環境で、長く住む予定があるなら、<a href="/posts/hitori-gurashi-net-hikaku">一人暮らしのネット回線比較</a>を先に確認する方がいい。WiMAXは<strong>「工事できない・したくない・すぐ必要」のどれかに当てはまる人の選択肢</strong>だ。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>通信費の見直しで大事なのは、月額だけでなく<strong>契約の身軽さ</strong>も含めて考えることだ。BIGLOBE WiMAXはここが強い。</p>
+<ul>
+  <li>縛りなしだから、状況が変わったときに乗り換えやすい</li>
+  <li>工事費がかからないので、初期費用を抑えられる</li>
+  <li>引っ越しのたびに回線を解約・再契約する手間が減る</li>
+</ul>
+<p>固定費改善は「契約した後に放置できるか」が肝だ。引っ越しの可能性があるなら、縛りなしのWiMAXの方がトータルで管理しやすい。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>自宅がWiMAXのエリア内かどうか（公式サイトでエリア検索できる）</li>
+  <li>今の住居にどのくらい住む予定か（2年以上なら光回線も比較）</li>
+  <li>主な用途は何か（動画視聴やリモートワーク程度ならWiMAXで十分）</li>
+  <li>口座振替かクレジットカードか、支払い方法を確認</li>
+</ol>
+<p>ここを確認して問題なければ、候補として十分だ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>BIGLOBE WiMAX +5Gは、工事不要ですぐにネットを使いたい人の本命候補だ。引っ越しが多い人、賃貸で工事できない人、すぐネットが必要な人に合う。</p>
+<p>長期居住で速度重視なら光回線の方が向く。まずは自分の住む期間と用途から判断しよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">回線を決める前に、切り替え前のチェックだけは済ませておく。</p>
+  <a href="/posts/tsushinhi-check-before-switch" class="copy-link-button">通信費の切り替え前チェックを見る</a>
+</div>
+`;
+
+const docomoDenkiFitGuideContent = `
+<p><strong>「ドコモユーザーなら、電気もドコモにまとめた方がお得？」</strong></p>
+<p>結論から言うと、<strong>ドコモでんきは、ドコモのスマホを使っている人がdポイント還元で電気代を実質的に下げるための選択肢</strong>だ。非ドコモユーザーにはメリットが薄い。</p>
+
+<h2>結論：ドコモ経済圏でまとめるなら電気もドコモ</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>ドコモのスマホを使っている</strong>（irumo・eximo・ahamoなど）</li>
+    <li><strong>dポイントを普段から貯めている・使っている</strong></li>
+    <li><strong>電気代の支払いをスマホとまとめて管理したい</strong></li>
+  </ul>
+</div>
+<p>ドコモでんきの最大のメリットは、電気代に応じてdポイントが還元されること。料金自体は大手電力会社と同水準だが、<strong>ポイント還元分を考えると実質的に安くなる</strong>。すでにdポイントを使っているなら、切り替えるだけで固定費の一部がポイントで返ってくる。</p>
+
+<h2>dポイント還元の仕組み</h2>
+<p>ドコモでんきには「ドコモでんき Basic」と「ドコモでんき Green」の2プランがある。</p>
+<ul>
+  <li><strong>ドコモでんき Basic</strong>：電気料金の最大3%をdポイント還元</li>
+  <li><strong>ドコモでんき Green</strong>：電気料金の最大6%をdポイント還元（実質再エネ電気）</li>
+</ul>
+<p>還元率はドコモの契約プランによって変わるが、ポイントは毎月自動で付与される。電気を使うだけでポイントが貯まるので、<strong>追加の手間はゼロ</strong>だ。</p>
+
+<h2>ドコモでんきが向いていない人</h2>
+<p>逆に、次のケースではドコモでんきにこだわる必要はない。</p>
+<ul>
+  <li><strong>ドコモのスマホを使っていない</strong>。dポイント還元の恩恵が小さい</li>
+  <li><strong>電気代自体を大幅に下げたい</strong>。料金単価は大手電力と同等なので、単価で安い新電力の方が向く</li>
+  <li><strong>dポイントを使う場所がない</strong>。還元されても使わなければ意味がない</li>
+</ul>
+<p>ドコモユーザーでないなら、<strong>電気代を直接下げたい場合はアルカナエナジーなどの新電力</strong>を検討する方が合う。電気とガスをまとめて見直すなら、<a href="/posts/denki-gas-start-guide">電気・ガスの見直しガイド</a>から始めるのがいい。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>電気代の見直しで大事なのは、<strong>切り替えたあとに管理が楽になるか</strong>だ。ドコモでんきはここが強い。</p>
+<ul>
+  <li>dポイントが自動で貯まるから、ポイント管理の手間が増えない</li>
+  <li>ドコモのアプリで電気代・スマホ代をまとめて確認できる</li>
+  <li>大手電力の送配電網をそのまま使うので、停電リスクは変わらない</li>
+</ul>
+<p>ドコモ経済圏でスマホ・光回線・電気をまとめれば、<strong>毎月の支出管理が1つのアプリで完結する</strong>。固定費改善は「管理を仕組み化できるか」が肝だ。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>自分のスマホがドコモ（irumo・eximo・ahamo）かどうか</li>
+  <li>dポイントを普段どのくらい使っているか</li>
+  <li>今の電力会社と契約プランを確認（検針票や電力会社のマイページ）</li>
+  <li>住んでいるエリアがドコモでんきの提供対象か</li>
+</ol>
+<p>ここを確認して問題なければ、候補として十分だ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>ドコモでんきは、ドコモユーザーがdポイント還元で電気代を実質的に下げるための選択肢だ。料金自体は大手電力と同水準だが、ポイント還元と管理の一元化で固定費を整理しやすい。</p>
+<p>ドコモユーザーでないなら別の電力会社の方が合う。まずは自分のスマホキャリアと電気の契約状況を確認するところから始めよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">電気・ガスの切り替え前に、確認すべきことを整理しておく。</p>
+  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの切り替え前チェックを見る</a>
+</div>
+`;
+
+const arcanaEnergyFitGuideContent = `
+<p><strong>「電気代だけ先に見直したいけど、どこに切り替えればいいか分からない」</strong></p>
+<p>結論から言うと、<strong>アルカナエナジーは、ガスはそのままで電気代だけ先に下げたい人に合う選択肢</strong>だ。電気とガスをまとめて見直す余裕がない人でも、電気だけなら手軽に始められる。</p>
+
+<h2>結論：電気代だけ先に下げたいならアルカナエナジー</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>電気代だけ先に見直したい</strong>。ガスの切り替えは後回しにしたい</li>
+    <li><strong>大手電力会社から切り替えたことがない</strong>。まず1社だけ試してみたい</li>
+    <li><strong>料金単価で電気代を直接下げたい</strong>。ポイント還元より実額で安くしたい</li>
+  </ul>
+</div>
+<p>アルカナエナジーは、電気料金の単価自体が大手電力より安く設定されている。ポイント還元ではなく<strong>毎月の請求額が直接下がる</strong>のが特徴だ。「まず電気代だけ下げたい」という人にはシンプルで分かりやすい。</p>
+
+<h2>アルカナエナジーの特徴</h2>
+<p>新電力は数が多くて比較が面倒だが、アルカナエナジーが候補に入りやすい理由はこうだ。</p>
+<ul>
+  <li><strong>基本料金・従量料金が大手電力より安い</strong>。使った分だけ差が出る</li>
+  <li><strong>切り替え手続きがシンプル</strong>。Web申し込みで完結、工事不要</li>
+  <li><strong>大手電力の送配電網を使う</strong>ので、電気の質や停電リスクは変わらない</li>
+</ul>
+<p>「新電力に切り替えると電気の質が落ちるのでは？」という不安を持つ人もいるが、送電網は同じだ。変わるのは契約先と料金だけ。安心して切り替えられる。</p>
+
+<h2>アルカナエナジーが向いていない人</h2>
+<p>逆に、次のケースでは別の選択肢の方が合う。</p>
+<ul>
+  <li><strong>電気とガスをまとめて見直したい</strong>。セットで比較するなら「ガス屋の窓口」の方が効率的</li>
+  <li><strong>ドコモユーザーでポイント還元を重視する</strong>。ドコモでんきの方がdポイント経済圏で有利</li>
+  <li><strong>オール電化住宅に住んでいる</strong>。オール電化向けプランがない場合がある</li>
+</ul>
+<p>電気とガスをまとめて見直したい人は、<a href="/posts/denki-gas-start-guide">電気・ガスの見直しガイド</a>から始める方が効率的だ。電気だけ先に動きたい人がアルカナエナジーの対象だ。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>電気代の見直しは、固定費改善の中でも<strong>一度切り替えれば放置できる</strong>タイプだ。アルカナエナジーはここが強い。</p>
+<ul>
+  <li>切り替えたら毎月の電気代が自動的に下がる。追加の手間がない</li>
+  <li>工事不要で、今の生活を変えずに始められる</li>
+  <li>電気だけ先に済ませておけば、後からガスの見直しにも取りかかりやすい</li>
+</ul>
+<p>固定費は一気に全部見直す必要はない。<strong>まず電気だけ先に済ませる</strong>のも立派な一歩だ。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>今の電力会社と契約プランを確認（検針票やマイページ）</li>
+  <li>住んでいるエリアがアルカナエナジーの提供対象か</li>
+  <li>オール電化住宅でないか（該当する場合は対象外の可能性あり）</li>
+  <li>電気とガスをまとめて見直す予定があるか（あるならガス屋の窓口も検討）</li>
+</ol>
+<p>ここを確認して問題なければ、候補として十分だ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>アルカナエナジーは、電気代だけ先に下げたい人向けの選択肢だ。ガスはそのままで、電気の料金単価を直接下げたいときにシンプルで分かりやすい。</p>
+<p>電気とガスをまとめて見直したいなら「ガス屋の窓口」、ドコモユーザーなら「ドコモでんき」の方が合う。まずは今の電力会社の契約内容を確認するところから始めよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">電気・ガスの切り替え前に、確認すべきことを整理しておく。</p>
+  <a href="/posts/denki-gas-check-before-switch" class="copy-link-button">電気・ガスの切り替え前チェックを見る</a>
+</div>
+`;
+
+const skyperfectFitGuideContent = `
+<p><strong>「サブスクが多すぎて整理したいけど、本当に見たいものまで切るのはイヤ」</strong></p>
+<p>結論から言うと、<strong>スカパー!は『見たいチャンネルだけ選んで契約できる』から、サブスクの取捨選択と相性がいい</strong>。使わないサブスクを切って、本当に見たいものだけに絞りたい人向けだ。</p>
+
+<h2>結論：見たいものだけに絞るなら、チャンネル単位で選べるスカパー!</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Fit / 向いている人</p>
+  <ul class="copy-feature-list">
+    <li><strong>見たいスポーツ・映画・ドラマのチャンネルが明確にある</strong></li>
+    <li><strong>サブスクを整理して、本当に見るものだけに絞りたい</strong></li>
+    <li><strong>初月無料で試してから継続するか決めたい</strong></li>
+  </ul>
+</div>
+<p>スカパー!の最大の特徴は、<strong>チャンネル単位で契約できる</strong>こと。見たいチャンネルだけ選べるから、「全部入りパックを契約して半分も見ていない」という無駄が起きにくい。</p>
+
+<h2>スカパー!が選ばれる理由</h2>
+<p>動画配信サービスは多いが、スカパー!が合うケースは明確だ。</p>
+<ul>
+  <li><strong>スポーツの生中継が強い</strong>。サッカー、野球、格闘技などライブ配信が充実</li>
+  <li><strong>チャンネル単位で月額を管理できる</strong>。見ないチャンネルは契約しなければいい</li>
+  <li><strong>加入月は無料</strong>。試してから継続するか判断できる</li>
+  <li><strong>テレビでもネットでも視聴可能</strong>。スカパー!番組配信でスマホからも見られる</li>
+</ul>
+<p>特にスポーツファンにとっては、Netflix や Amazon Prime では見られないコンテンツがスカパー!にはある。<strong>「これだけは見たい」が明確な人ほど、スカパー!のチャンネル単位契約が合う</strong>。</p>
+
+<h2>スカパー!が向いていない人</h2>
+<p>逆に、次のケースではスカパー!よりも別のサービスが合う。</p>
+<ul>
+  <li><strong>映画やドラマを幅広く見たい</strong>。見放題ならNetflixやAmazon Primeの方がコスパがいい</li>
+  <li><strong>月額をできるだけ安くしたい</strong>。チャンネルを複数契約すると月額が上がる</li>
+  <li><strong>そもそもテレビをほとんど見ない</strong>。サブスク自体を減らした方がいい</li>
+</ul>
+<p>サブスクの見直しは、<a href="/posts/subscription-keep-or-cut-guide">サブスクの取捨選択ガイド</a>を先に確認してから判断するのがおすすめだ。使っていないサブスクを全部洗い出してから、本当に残すべきものだけを選ぶ。</p>
+
+<h2>固定費の観点で見るメリット</h2>
+<p>サブスク代の見直しで大事なのは、<strong>「使っていないのに払い続けている」状態をなくすこと</strong>だ。スカパー!はここと相性がいい。</p>
+<ul>
+  <li>チャンネル単位だから、見なくなったらそのチャンネルだけ解約できる</li>
+  <li>初月無料で試せるから、合わなければ翌月に解約すればいい</li>
+  <li>「全部入りパック」ではないから、月額を自分でコントロールしやすい</li>
+</ul>
+<p>サブスクの固定費改善は「全部切る」ではなく、<strong>「見るものだけ残す」</strong>が正解だ。スカパー!のチャンネル単位契約は、この考え方と合う。</p>
+
+<h2>申込前に確認すること</h2>
+<ol>
+  <li>見たいチャンネルが明確にあるか（公式サイトでチャンネル一覧を確認）</li>
+  <li>今契約しているサブスクと月額の合計を洗い出したか</li>
+  <li>初月無料で試して、翌月以降も継続するか判断する予定か</li>
+  <li>テレビで見るかネットで見るか、視聴環境を確認</li>
+</ol>
+<p>ここを確認して問題なければ、候補として十分だ。※2026年4月時点の情報です。</p>
+
+<h2>まとめ</h2>
+<p>スカパー!は、見たいチャンネルが明確にある人向けのサブスクだ。チャンネル単位で契約できるから、使わないサブスクに毎月払い続ける無駄を減らしやすい。</p>
+<p>サブスク代の見直しは「全部切る」ではなく「見るものだけ残す」が基本。まずは今のサブスク一覧を洗い出すところから始めよう。</p>
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Article</p>
+  <p class="copy-cta-title">サブスクを整理する前に、解約前のチェックだけは済ませておく。</p>
+  <a href="/posts/subscription-cancel-check-before" class="copy-link-button">サブスクの解約前チェックを見る</a>
+</div>
+`;
+
+const affiliateKoteihiPivotGuideContent = `
+<div class="copy-callout">
+  <p><strong>「クレカ・固定費系だけで戦うのがきつい。もうやめるべき？」</strong></p>
+  <p>結論はシンプル。やめるかどうかは自由ですが、<strong>クレカ・固定費系だけに固執せず、戦い方を変える</strong>ならまだ十分に稼ぐ余地があります。激戦ジャンルで消耗し続けるより、勝てる土俵に寄せる方が現実的です。</p>
+</div>
+
+<h2>まず押さえる現実</h2>
+<ul>
+  <li><strong>クレジットカード・金融系は高単価だが激戦</strong>。競合が強く、初心者が撤退しやすい。</li>
+  <li><strong>クレカ案件は承認条件が重い</strong>。申込だけでなく発行完了まで必要な案件が多く、審査落ちで成果が消えやすい。</li>
+  <li><strong>それでもアフィリエイト市場自体は継続可能</strong>。稼げるかどうかは、結局「継続できる設計」を作れるかで決まる。</li>
+</ul>
+<p>つまり、問題はアフィリエイトそのものではなく、<strong>自分が戦う場所と戦い方</strong>です。</p>
+
+<h2>稼ぎやすくする3つの方向性</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>方針</th>
+        <th>主な案件例</th>
+        <th>メリット</th>
+        <th>デメリット</th>
+        <th>初心者向き</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>金融ガチ継続</strong></td>
+        <td>クレカ・投資・FX</td>
+        <td>1件単価が高い</td>
+        <td>競合が非常に強く承認率も安定しにくい</td>
+        <td>△</td>
+      </tr>
+      <tr>
+        <td><strong>体験 × ニッチ特化</strong></td>
+        <td>格安SIM・レンタルサーバー・学習サービス</td>
+        <td>実体験を書けるので信頼を作りやすい</td>
+        <td>金融より単価は下がりやすい</td>
+        <td>◎</td>
+      </tr>
+      <tr>
+        <td><strong>小額案件 + 物販</strong></td>
+        <td>Amazon・楽天・アプリ登録・サブスク</td>
+        <td>成約しやすく「まず1円」を作りやすい</td>
+        <td>単価が低く件数が必要</td>
+        <td>○</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>今の状況なら、<strong>体験 × ニッチ</strong>を主軸にしつつ、<strong>小額案件で初成約を作る</strong>組み合わせが最も再現しやすいです。</p>
+
+<h2>ステップ1: 生活ベースで3ジャンルを決める</h2>
+<p>次の条件を満たすジャンルを3つ書き出します。</p>
+<ul>
+  <li>普段から自分が使っていて、知人にも勧められる</li>
+  <li>ASPに案件が存在する</li>
+  <li>学生や若手でも実体験を書ける</li>
+</ul>
+<p>例として、学割SIM、VPS・レンタルサーバー、プログラミング教材は相性が良いです。メモは「ジャンル名 + 実際に使っているサービス名」まで書くと、記事化が速くなります。</p>
+
+<h2>ステップ2: ASPで扱いやすい案件を確認する</h2>
+<p>最初は次の3つを押さえておけば十分です。</p>
+<ul>
+  <li><strong>A8.net</strong>（案件数が多く、着手しやすい）</li>
+  <li><strong>もしもアフィリエイト</strong>（Amazon・楽天系と相性が良い）</li>
+  <li><strong>アクセストレード</strong>（通信・金融・固定費領域を探しやすい）</li>
+</ul>
+<p>確認ポイントは3つだけ。<strong>報酬単価</strong>、<strong>成果条件（申込か発行か）</strong>、<strong>自分が本気で使えるか</strong>です。</p>
+
+<h2>ステップ3: 1記事だけガチ体験レビューを作る</h2>
+<p>量産より先に、1本の品質を上げた方が早く成果が出ます。構成は次の流れで十分です。</p>
+<ol>
+  <li>結論: 誰に向くか</li>
+  <li>使う前の課題</li>
+  <li>選定理由（他サービス比較）</li>
+  <li>実際の使用感（良い点 / 微妙な点）</li>
+  <li>比較表（料金・特徴・向いている人）</li>
+  <li>向いていない人</li>
+  <li>申込手順</li>
+  <li>最後の一言 + リンク</li>
+</ol>
+<p><strong>デメリットも書く</strong>ことで、読者の信頼が上がり、結果的に成約率が安定します。</p>
+
+<h2>ステップ4: SEOだけでなくSNS導線を1本作る</h2>
+<p>検索流入だけに頼ると初速が遅いので、Xなどから導線を1本作っておきます。</p>
+<ul>
+  <li>プロフィールに発信軸を明記する</li>
+  <li>固定投稿に主力記事を1本置く</li>
+  <li>日常投稿と記事切り抜きを混ぜる</li>
+</ul>
+<p>フォロワーが少なくても問題ありません。重要なのは「記事に入れる入口」を早く作ることです。</p>
+
+<h2>ステップ5: 週1でタイトルと導入だけ改善する</h2>
+<p>全部直すと続かないので、改善対象は次の2点だけに絞ります。</p>
+<ul>
+  <li>記事タイトル</li>
+  <li>導入3〜5行</li>
+</ul>
+<p>見る数字は最低限でOK。WordPressアクセス指標か、ASP側のクリック数・発生件数を週1で確認し、反応が悪い記事だけ微修正します。</p>
+
+<h2>迷いが強いときの着地</h2>
+<p>金融ガチ路線で消耗しているなら、いったんその戦場を外して問題ありません。<strong>「まず1円」→「月1,000円」</strong>を作る設計に切り替えると、継続コストを大きく下げられます。</p>
+<p>情報系スキルがあるなら、キーワード整理や構成案の自動化を組み合わせると伸ばしやすいです。実体験のあるテーマに特化して、作業を仕組み化してください。</p>
+
+<h2>まとめ</h2>
+<p>クレカ・固定費系だけに固執しなければ、アフィリエイトはまだ戦えます。今必要なのは、正解探しではなく<strong>継続しやすい戦略へ切り替えること</strong>です。</p>
+<p>まずは今日中に「3ジャンル決定」と「ASPで案件確認」まで進めれば、次の1記事が書ける状態になります。</p>
+
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">参考リンク</p>
+  <ul class="copy-feature-list">
+    <li><a href="https://note.com/asucom/n/ne36e3ce4606a" target="_blank" rel="noopener noreferrer">クレカ・固定費系で厳しいときの方向転換（note）</a></li>
+    <li><a href="https://www.xserver.ne.jp/blog/how-to-choose-affiliate-genre/" target="_blank" rel="noopener noreferrer">ジャンル選定の考え方（エックスサーバー）</a></li>
+    <li><a href="https://webhack1.com/affiliate/" target="_blank" rel="noopener noreferrer">小額案件から始める実践例（WebHack）</a></li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Action</p>
+  <p class="copy-cta-title">作業で止まる前に、実行チェックリストで進捗を1回可視化する。</p>
+  <a href="/posts/koteihi-checklist-before-apply" class="copy-link-button">実行チェックリストを見る</a>
+</div>
+`;
+
+const shakaijinKoteihi1nenmeContent = `
+<div class="copy-callout">
+  <p><strong>「社会人になったけど、毎月の出費がキツい」</strong></p>
+  <p>給料が増えても、固定費が重いと自由に使えるお金は増えない。<strong>スマホ代・電気代・サブスク・保険、まず削れるのはどこか</strong>を整理すれば、年間10万円以上浮くケースは珍しくない。</p>
+</div>
+
+<h2>結論：固定費は「通信費→電気ガス→サブスク→保険」の順で見直す</h2>
+<p>全部いっぺんにやろうとすると面倒になって止まる。効果が出やすく、手続きが軽い順にやるのが正解。</p>
+
+<div class="my-8 flex flex-col sm:flex-row p-6 rounded-[2rem] border border-[var(--line)] bg-gradient-to-br from-[var(--paper-strong)] to-[rgba(255,250,242,0.5)] gap-2">
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-lg mb-3 shadow-md shadow-[var(--accent)]/20">1</div>
+    <div class="text-sm font-bold text-[var(--ink)]">通信費</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">スマホ + Wi-Fi</div>
+  </div>
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3">2</div>
+    <div class="text-sm font-bold text-[var(--ink)]">電気・ガス</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">切り替えるだけ</div>
+  </div>
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3">3</div>
+    <div class="text-sm font-bold text-[var(--ink)]">サブスク</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">使ってないのを切る</div>
+  </div>
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3">4</div>
+    <div class="text-sm font-bold text-[var(--ink)]">保険</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">不要なら解約</div>
+  </div>
+</div>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Fixed Cost Saving</div>
+  <p class="copy-stat-copy">社会人1年目でも見直せる固定費の年間削減額</p>
+  <p class="copy-stat-value">年 10〜30 <span>万円</span></p>
+  <p class="copy-stat-note">生活レベルを下げずに、支出だけ減らせる</p>
+</div>
+
+<h2>① 通信費：スマホ代 + 自宅Wi-Fiで月5,000円は削れる</h2>
+<p>大手キャリアのまま月7,000〜8,000円払っているなら、格安SIMに乗り換えるだけで月3,000〜5,000円下がる。自宅Wi-Fiも工事不要のWiMAXなら月3,500〜4,500円で済む。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Point</p>
+  <ul class="copy-feature-list">
+    <li>スマホは格安SIMに変えるだけで即効性がある</li>
+    <li>一人暮らしの自宅Wi-FiはWiMAXが手軽でコスパ良い</li>
+    <li>光回線は2年以上住む予定がある人向け</li>
+  </ul>
+</div>
+<p>通信費の見直し方を詳しく知りたい人は、<a href="/posts/tsushinhi-minaoshi-start-guide">通信費の見直しガイド</a>を見てほしい。</p>
+
+<h2>② 電気・ガス：切り替えるだけで年1〜2万円浮く</h2>
+<p>電力自由化で、電気もガスも自分で選べる。手続きはWebで完結するし、工事も不要。切り替えるだけで年間1〜2万円浮くケースが多い。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Key</p>
+  <ul class="copy-feature-list">
+    <li>今の電気代が月5,000円以上なら見直す価値あり</li>
+    <li>電気とガスをまとめて比較すると手間が減る</li>
+    <li>エリアによって選べる会社が違うので、まず比較から</li>
+  </ul>
+</div>
+<p>電気・ガスの見直し方は<a href="/posts/denki-gas-start-guide">電気代・ガス代の見直しガイド</a>にまとめてある。</p>
+
+<h2>③ サブスク：放置している月額課金を洗い出す</h2>
+<p>Netflix、Spotify、Amazon Prime、ジム、アプリ課金。1つ1つは500〜1,500円でも、積もると月5,000円以上になる。使っていないものを1つ切るだけで年間6,000〜18,000円浮く。</p>
+<p>サブスクの整理方法は<a href="/posts/subscription-reset-start-guide">サブスク見直しガイド</a>を参照。</p>
+
+<h2>④ 保険：20代で本当に必要な保険は少ない</h2>
+<p>親に言われるまま入った保険、会社の団体保険。20代独身なら、ほとんどの保険は不要だ。公的保障（高額療養費、傷病手当金）を知ると、民間保険に月1万円払う必要性が薄いことがわかる。</p>
+<p>保険が必要かどうかの判断は<a href="/posts/hoken-wakate-hitsuyou-fuyo">20代の保険判断ガイド</a>を見てほしい。</p>
+
+<h2>⑤ 浮いたお金はどうする？</h2>
+<p>固定費を見直して月1〜3万円浮いたら、そのまま消費に回さず<strong>証券口座に移す仕組み</strong>を作るのが賢い。月1万円の積立でも、20代から始めれば複利の効果は大きい。</p>
+<p>投資の始め方は<a href="/posts/koteihi-go-invest-start-guide">固定費改善後の投資ガイド</a>にまとめてある。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>固定費は通信費→電気ガス→サブスク→保険の順で見直す</li>
+    <li>生活レベルを変えずに年10〜30万円浮く</li>
+    <li>浮いたお金は投資に回す仕組みを作る</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">まずは通信費から。スマホ代と自宅Wi-Fi代を見直すところから始める。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しガイドを見る</a>
+</div>
+`;
+
+const hitorigurishiWifiYasuContent = `
+<div class="copy-callout">
+  <p><strong>「一人暮らしのWi-Fi代、毎月5,000円以上払ってない？」</strong></p>
+  <p>自宅Wi-Fiは選び方を間違えると無駄に高い。<strong>工事なしで月3,500円台から使えるWiMAX</strong>を知れば、通信費はぐっと軽くなる。光回線が必要な人との違いも整理する。</p>
+</div>
+
+<h2>結論：一人暮らしのWi-Fi代は月3,500〜4,500円が目安</h2>
+<p>「光回線じゃないとダメ」と思い込んでいる人が多いが、一人暮らしなら<strong>工事不要のWiMAXで十分</strong>なケースがほとんどだ。動画視聴、リモートワーク、普段使いなら問題ない。</p>
+
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>回線タイプ</th>
+        <th>月額の目安</th>
+        <th>工事</th>
+        <th>向いている人</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>WiMAX（ホームルーター）</strong></td>
+        <td>3,500〜4,500円</td>
+        <td>不要</td>
+        <td>引っ越し可能性あり、すぐ使いたい人</td>
+      </tr>
+      <tr>
+        <td><strong>光回線</strong></td>
+        <td>4,000〜5,500円</td>
+        <td>必要（2〜4週間）</td>
+        <td>2年以上住む、高速回線が必須の人</td>
+      </tr>
+      <tr>
+        <td><strong>テザリング</strong></td>
+        <td>0円（スマホ代に含む）</td>
+        <td>不要</td>
+        <td>家にほぼいない人</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>一人暮らしでWi-Fi代が高くなる3つの原因</h2>
+<ul>
+  <li><strong>不動産屋に勧められた回線をそのまま契約</strong>：入居時に「この回線が入ってます」と言われて高い回線を選んでしまう</li>
+  <li><strong>光回線の不要なオプション</strong>：ひかり電話、セキュリティ、Wi-Fiルーターレンタルなど月額が積み上がる</li>
+  <li><strong>使い方に対してオーバースペック</strong>：一人暮らしに1Gbpsの回線は大半の場合不要</li>
+</ul>
+
+<h2>WiMAXが一人暮らしに向く理由</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">WiMAX Advantage</p>
+  <ul class="copy-feature-list">
+    <li><strong>工事不要</strong>：端末が届いたらコンセントに挿すだけ</li>
+    <li><strong>引っ越しに強い</strong>：そのまま持っていける</li>
+    <li><strong>月額が安い</strong>：3,500〜4,500円で収まる</li>
+    <li><strong>5G対応</strong>：最新のWiMAX +5Gなら動画もリモートワークも快適</li>
+  </ul>
+</div>
+<p>特にBIGLOBE WiMAX +5Gは、契約期間の縛りが緩く、初期費用も抑えやすい。一人暮らしで「とりあえずWi-Fiを引きたい」人に向いている。</p>
+
+<h2>光回線を選ぶべき人の条件</h2>
+<p>逆に、次に当てはまるなら光回線の方がいい。</p>
+<ul>
+  <li>今の家に2年以上住む予定がある</li>
+  <li>オンラインゲームで遅延が許されない</li>
+  <li>家族・同居人と回線を共有する</li>
+</ul>
+<p>自宅Wi-Fiが必要かどうか迷う人は、<a href="/posts/wifi-vs-tethering-jitaku-guide">テザリングで十分か判断する基準</a>を先に見るといい。</p>
+
+<h2>Wi-Fi代を安くするための3ステップ</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>ステップ</th>
+        <th>やること</th>
+        <th>所要時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>今の回線の月額と契約内容を確認する</td>
+        <td>10分</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>WiMAXか光回線か、自分の使い方に合う方を決める</td>
+        <td>5分</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>候補を2つに絞って条件を比較する</td>
+        <td>15分</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>一人暮らしのWi-Fi代は月3,500〜4,500円が適正</li>
+    <li>引っ越し可能性があるならWiMAXが合理的</li>
+    <li>光回線は2年以上住む＋高速必須の人だけ</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">一人暮らしのネット回線、WiMAX・光回線の具体的な比較を見る。</p>
+  <a href="/posts/hitori-gurashi-net-hikaku" class="copy-link-button">ネット回線の比較記事を見る</a>
+</div>
+`;
+
+const denkidaiTakaiHitorigurashiContent = `
+<div class="copy-callout">
+  <p><strong>「一人暮らしなのに電気代が月8,000円超えてる…」</strong></p>
+  <p>電気代が高い原因はだいたい3つに絞られる。<strong>契約プラン・使い方・電力会社の選択</strong>を見直せば、月1,000〜3,000円は下がるケースが多い。</p>
+</div>
+
+<h2>結論：電力会社を切り替えるのが一番ラク</h2>
+<p>節電を頑張るより、<strong>電力会社を切り替える方が手間なく効果が出る</strong>。Web申込で完結し、工事も立ち会いも不要。切り替えるだけで月500〜2,000円下がることが多い。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Electricity Saving</div>
+  <p class="copy-stat-copy">電力会社を切り替えた場合の一人暮らしの年間節約額</p>
+  <p class="copy-stat-value">年 6,000〜24,000 <span>円</span></p>
+  <p class="copy-stat-note">手続きはWeb完結、工事不要で切り替え可能</p>
+</div>
+
+<h2>一人暮らしで電気代が高い3つの原因</h2>
+<h3>原因1：従量電灯のまま放置している</h3>
+<p>引っ越し時にデフォルトで設定される「従量電灯B」は、大手電力会社の標準プラン。これが一番割高なケースが多い。そもそも電力自由化を知らない人も多い。</p>
+
+<h3>原因2：古い家電を使い続けている</h3>
+<p>エアコン、冷蔵庫、洗濯機は10年前のモデルと最新モデルで消費電力が大きく違う。特にエアコンは古いと電気代の半分以上を占めることもある。</p>
+
+<h3>原因3：待機電力を放置している</h3>
+<p>テレビ、ゲーム機、充電器。使っていなくても電源が入っていると電気を食う。ただし、これは数百円レベルなので、まず電力会社の切り替えが優先。</p>
+
+<h2>電力会社を切り替える手順</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>ステップ</th>
+        <th>やること</th>
+        <th>所要時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>今の電気代の明細を確認する（月額と契約A数）</td>
+        <td>5分</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>自分のエリアで選べる電力会社を比較する</td>
+        <td>10分</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Webで切り替え申込をする（旧電力への解約は不要）</td>
+        <td>10分</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>旧電力会社への解約手続きは新しい電力会社が代行してくれるので、自分でやることはWeb申込だけだ。</p>
+
+<h2>どの電力会社を選べばいいか</h2>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Selection Criteria</p>
+  <ul class="copy-feature-list">
+    <li><strong>一人暮らし（30A・月150〜300kWh）</strong>なら、基本料金が安い会社を選ぶ</li>
+    <li><strong>ドコモユーザー</strong>ならdポイント還元でドコモでんきが候補</li>
+    <li><strong>電気代だけ先に下げたい</strong>ならアルカナエナジーが候補</li>
+    <li><strong>電気とガスをまとめたい</strong>なら比較サイトを使う</li>
+  </ul>
+</div>
+<p>電力会社の詳しい比較は<a href="/posts/denki-gas-minaoshi-guide">電気代・ガス代の見直しガイド</a>にまとめてある。</p>
+
+<h2>節電だけで電気代を下げるのは限界がある</h2>
+<p>こまめに電気を消す、エアコンの温度を1度変える。これらも効果はあるが、<strong>月200〜500円の削減にしかならない</strong>。電力会社の切り替えで月1,000〜2,000円下げる方が手間に対して効果が大きい。</p>
+<p>もちろん両方やれば効果は重なる。ただ、面倒くさいことを全部やろうとすると続かないので、<strong>まず電力会社の切り替えを1つやる</strong>のが正解。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>電気代が高い原因は契約プラン・古い家電・待機電力の3つ</li>
+    <li>最も効果が大きいのは電力会社の切り替え（年6,000〜24,000円の節約）</li>
+    <li>Web申込で完結し、工事も立ち会いも不要</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">電力会社の切り替え先を比較する。ドコモでんき・アルカナエナジー・エルピオでんきの違いを見る。</p>
+  <a href="/posts/denki-gas-minaoshi-guide" class="copy-link-button">電気代・ガス代の見直しガイドを見る</a>
+</div>
+`;
+
+const rawPosts: Post[] = [
   {
-    slug: "kakuyasu-sim-rakuten-uq-ymobile-guide",
+    slug: "shakaijin-1nenme-koteihi-minaoshi",
     title:
-      "格安SIMのおすすめはどこ？楽天モバイル・Y!mobile・UQ mobile を2026年3月時点で比較",
-    date: "2026-03-19",
-    category: "格安SIM",
+      "社会人1年目の固定費見直しガイド。スマホ・電気・サブスク・保険の優先順位を整理",
+    date: "2026-04-03",
+    category: "固定費削減",
     excerpt:
-      "格安SIM選びで最初に比較すべき3社を整理。楽天モバイル・Y!mobile・UQ mobile の違いを、料金・通話・割引・向いている人で分かりやすく比較。",
-    content: majorSimComparisonContent,
-    articleType: "比較記事",
-    moneyTopic: "通信費",
-    refreshCycleDays: 21,
+      "社会人になったら最初にやるべき固定費の見直し。通信費・電気ガス・サブスク・保険の順番で削れば、年間10〜30万円浮く。生活レベルを変えずにお金を軽くする方法を整理。",
+    content: shakaijinKoteihi1nenmeContent,
+    articleType: "入口記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 30,
   },
   {
-    slug: "propane-gas-takai-hitori-guide",
+    slug: "hitorigurashi-wifi-yasuku",
     title:
-      "プロパンガスが高いと感じたら？一人暮らしの電気・ガス見直し順を整理",
-    date: "2026-03-19",
+      "一人暮らしのWi-Fi代を安くする方法。WiMAXと光回線の選び方を整理",
+    date: "2026-04-03",
+    category: "固定費削減",
+    excerpt:
+      "一人暮らしのWi-Fi代は月3,500〜4,500円が適正。工事不要のWiMAXが合理的な人と、光回線を選ぶべき人の違いを整理。",
+    content: hitorigurishiWifiYasuContent,
+    articleType: "入口記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "denkidai-takai-hitorigurashi",
+    title:
+      "一人暮らしの電気代が高い原因と見直し方法。電力会社の切り替えで年間最大2.4万円節約",
+    date: "2026-04-03",
     category: "電力・ガス",
     excerpt:
-      "一人暮らしでプロパンガスが高いと感じた人向けに、電気とガスの見直し順を整理。ドコモでんきのような生活導線型と、ガス屋の窓口のような比較窓口型の使い分けをまとめました。",
-    content: propaneGasHighGuideContent,
-    articleType: "比較記事",
+      "一人暮らしで電気代が高い3つの原因と、電力会社を切り替えるだけで年間6,000〜24,000円節約する方法を解説。Web申込で工事不要。",
+    content: denkidaiTakaiHitorigurashiContent,
+    articleType: "入口記事",
     moneyTopic: "電力・ガス",
-    refreshCycleDays: 21,
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "affiliate-koteihi-pivot-guide",
+    title:
+      "クレカ・固定費系だけで消耗しない。アフィリエイト戦略を切り替える5ステップ",
+    date: "2026-04-03",
+    category: "節約術",
+    excerpt:
+      "クレカ・金融の激戦ジャンルで消耗している人向けに、体験×ニッチ特化と小額案件を組み合わせた現実的な戦い方を整理。今日から動ける5ステップで実行に落とし込む。",
+    content: affiliateKoteihiPivotGuideContent,
+    articleType: "入口記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 30,
   },
   {
     slug: "koteihi-checklist-before-apply",
@@ -3218,32 +3647,6 @@ export const posts: Post[] = [
     refreshCycleDays: 30,
   },
   {
-    slug: "dmm-fx-fit-guide",
-    title:
-      "DMM FXはどんな人向け？固定費改善後の余剰資金でFX口座を検討する判断軸",
-    date: "2026-03-18",
-    category: "投資",
-    excerpt:
-      "DMM FXが最強かではなく、固定費改善後の余剰資金の運用先として検討すべきかを判断するガイド。条件確認のしやすさと、始めるタイミングを整理。",
-    content: dmmFxFitGuideContent,
-    articleType: "比較記事",
-    moneyTopic: "投資",
-    refreshCycleDays: 30,
-  },
-  {
-    slug: "dmm-fx-check-before-apply",
-    title:
-      "DMM FXの申込前に確認すること。余剰資金・生活防衛資金・最初の目的の3つだけ見る",
-    date: "2026-03-18",
-    category: "投資",
-    excerpt:
-      "FX口座は比較のあとで止まりやすい。余剰資金、生活防衛資金、最初の目的の3つだけ確認して、DMM FXの口座開設前の不安を減らす。",
-    content: dmmFxCheckBeforeApplyContent,
-    articleType: "申込前記事",
-    moneyTopic: "投資",
-    refreshCycleDays: 30,
-  },
-  {
     slug: "koteihi-go-invest-start-guide",
     title:
       "固定費を下げた後に何をする？浮いたお金で証券口座を作る順番を整理",
@@ -3285,11 +3688,11 @@ export const posts: Post[] = [
   {
     slug: "denki-gas-start-guide",
     title:
-      "電気代・ガス代の見直しはいつやる？通信費の次に着手すべき理由を整理",
-    date: "2026-03-15",
+      "電気代・ガス代の見直しはいつやる？通信費の次に月額を下げる始め方",
+    date: "2026-04-03",
     category: "電力・ガス",
     excerpt:
-      "電気代とガス代は、通信費の次に見直す価値が高い固定費。比較の入口を作るだけで、毎月の導線整理が進めやすくなる。",
+      "電気代・ガス代は、通信費の次に効く固定費。切り替えの順番と確認ポイントを先に押さえるだけで、毎月の支払いを無理なく下げやすくなります。",
     content: utilityEntryContent,
     articleType: "入口記事",
     moneyTopic: "電力・ガス",
@@ -3298,11 +3701,11 @@ export const posts: Post[] = [
   {
     slug: "tsushinhi-minaoshi-start-guide",
     title:
-      "通信費の見直しは何から始める？スマホ代と自宅ネット代を削る順番を整理",
-    date: "2026-03-15",
+      "通信費の見直しは何から始める？スマホ代を先に下げる3ステップ",
+    date: "2026-04-03",
     category: "固定費削減",
     excerpt:
-      "通信費は固定費の中でも最初に手をつけやすい領域。スマホ代から見直して、そのあと自宅ネット代を見る順番にすると失敗しにくい。",
+      "通信費は固定費の中で最初に成果が出やすい領域です。スマホ代→自宅ネット代の順で進めると、手間を増やさずに毎月の支出を下げやすくなります。",
     content: communicationEntryContent,
     articleType: "入口記事",
     moneyTopic: "通信費",
@@ -3376,11 +3779,11 @@ export const posts: Post[] = [
   {
     slug: "credit-card-start-guide",
     title:
-      "固定費をクレカ払いにするなら何を基準に選ぶ？最初の1枚の決め方を整理",
-    date: "2026-03-15",
+      "固定費用クレジットカードの選び方。最初の1枚で失敗しない基準を整理",
+    date: "2026-04-03",
     category: "クレジットカード",
     excerpt:
-      "固定費用のクレジットカードは、還元率だけでなく年会費無料と管理のしやすさで選ぶのが正解。最初の1枚を決める軸を整理。",
+      "固定費をまとめる1枚は、還元率より先に年会費と管理のしやすさで選ぶのが安全です。初めてのクレカ集約で失敗しない判断軸を整理します。",
     content: creditCardEntryContent,
     articleType: "入口記事",
     moneyTopic: "クレジットカード",
@@ -3424,6 +3827,110 @@ export const posts: Post[] = [
     moneyTopic: "支払い導線",
     refreshCycleDays: 45,
   },
+  {
+    slug: "docomo-hikari-gmo-fit-guide",
+    title:
+      "ドコモ光×GMOはどんな人向け？一人暮らしで光回線を選ぶ判断軸",
+    date: "2026-04-02",
+    category: "固定費削減",
+    excerpt:
+      "ドコモ光×GMOとくとくBBが万人向けかではなく、ドコモユーザーで光回線を安く安定させたい人の判断軸を整理。GMO光アクセスとの比較も。",
+    content: docomoHikariGmoFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "gmo-hikari-access-fit-guide",
+    title:
+      "GMO光アクセスはどんな人向け？縛りなし光回線の本命を整理する",
+    date: "2026-04-02",
+    category: "固定費削減",
+    excerpt:
+      "GMO光アクセス（とくとくBB光）は縛りなしで月額が安い光回線。ドコモ光との違い、向いている人・向かない人を整理。",
+    content: gmoHikariAccessFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "dmm-fx-fit-guide",
+    title:
+      "DMM FXはどんな人向け？固定費改善後の余剰資金を活かす判断軸",
+    date: "2026-04-02",
+    category: "投資",
+    excerpt:
+      "DMM FXが向く人・向かない人を整理。固定費改善で浮いたお金の運用先として、投資初心者がFXを検討するときの判断軸をまとめた。",
+    content: dmmFxFitGuideContent,
+    articleType: "入口記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "hifumi-nisa-fit-guide",
+    title:
+      "ひふみNISAはどんな人向け？20代がアクティブ投信で始める判断軸",
+    date: "2026-04-02",
+    category: "投資",
+    excerpt:
+      "ひふみ投信でNISA口座を開設するのが向く人・向かない人を整理。インデックスとの違い、少額積立の始め方まで。",
+    content: hifumiNisaFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "投資",
+    refreshCycleDays: 45,
+  },
+  {
+    slug: "biglobe-wimax-fit-guide",
+    title:
+      "BIGLOBE WiMAXはどんな人向け？工事なしでネットを決める判断軸",
+    date: "2026-04-02",
+    category: "固定費削減",
+    excerpt:
+      "BIGLOBE WiMAX +5Gが向く人・向かない人を整理。工事不要でネットを始めたい人の判断軸と、光回線との使い分けをまとめた。",
+    content: biglobeWimaxFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "docomo-denki-fit-guide",
+    title:
+      "ドコモでんきはどんな人向け？ドコモユーザーが電気代を下げる判断軸",
+    date: "2026-04-02",
+    category: "電力・ガス",
+    excerpt:
+      "ドコモでんきが向く人・向かない人を整理。dポイント還元の仕組み、他の電力会社との比較、ドコモ経済圏でまとめるメリットをまとめた。",
+    content: docomoDenkiFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "arcana-energy-fit-guide",
+    title:
+      "アルカナエナジーはどんな人向け？電気代だけ先に下げたい人の判断軸",
+    date: "2026-04-02",
+    category: "電力・ガス",
+    excerpt:
+      "アルカナエナジーが向く人・向かない人を整理。電気代を直接見直したい人の判断軸と、ガスとのまとめ見直しとの使い分けをまとめた。",
+    content: arcanaEnergyFitGuideContent,
+    articleType: "入口記事",
+    moneyTopic: "電力・ガス",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "skyperfect-fit-guide",
+    title:
+      "スカパー!はどんな人向け？サブスク代を整理する判断軸",
+    date: "2026-04-02",
+    category: "サブスク",
+    excerpt:
+      "スカパー!が向く人・向かない人を整理。見たいチャンネルだけ契約する使い方と、サブスク代の管理方法をまとめた。",
+    content: skyperfectFitGuideContent,
+    articleType: "比較記事",
+    moneyTopic: "サブスク",
+    refreshCycleDays: 30,
+  },
 ];
 
 export function getPostBySlug(slug: string): Post | undefined {
@@ -3436,24 +3943,22 @@ export const articleTypePriority: Record<Post["articleType"], number> = {
   申込前記事: 2,
 };
 
-const prioritizedJourneyActionSlugs = new Set<string>([
-  "kakuyasu-sim-rakuten-uq-ymobile-guide",
-]);
+export const posts: Post[] = [...rawPosts].sort((a, b) => {
+  const dateDiff = b.date.localeCompare(a.date);
 
-const curatedJourneyFlows = [
-  [
-    "tsushinhi-minaoshi-start-guide",
-    "kakuyasu-sim-rakuten-uq-ymobile-guide",
-    "kakuyasu-sim-dti-bbexcite-guide",
-    "tsushinhi-check-before-switch",
-  ],
-  [
-    "wifi-vs-tethering-jitaku-guide",
-    "hitori-gurashi-net-hikaku",
-    "eo-hikari-fit-guide",
-    "tsushinhi-check-before-switch",
-  ],
-] as const;
+  if (dateDiff !== 0) {
+    return dateDiff;
+  }
+
+  const typeDiff =
+    articleTypePriority[a.articleType] - articleTypePriority[b.articleType];
+
+  if (typeDiff !== 0) {
+    return typeDiff;
+  }
+
+  return a.slug.localeCompare(b.slug);
+});
 
 const articleTypeLabels: Record<Post["articleType"], string> = {
   入口記事: "Step 1",
@@ -3465,25 +3970,7 @@ export function getArticleStepLabel(articleType: Post["articleType"]): string {
   return articleTypeLabels[articleType];
 }
 
-export function shouldPrioritizeJourneyAction(post: Pick<Post, "slug">): boolean {
-  return prioritizedJourneyActionSlugs.has(post.slug);
-}
-
-function getCuratedJourneyFlow(postSlug: string) {
-  return curatedJourneyFlows.find((flow) =>
-    flow.some((slug) => slug === postSlug),
-  );
-}
-
 export function getTopicJourney(currentPost: Post): Post[] {
-  const curatedFlow = getCuratedJourneyFlow(currentPost.slug);
-
-  if (curatedFlow) {
-    return curatedFlow
-      .map((slug) => getPostBySlug(slug))
-      .filter((post): post is Post => Boolean(post));
-  }
-
   return posts
     .filter((post) => post.moneyTopic === currentPost.moneyTopic)
     .sort((a, b) => {
@@ -3499,11 +3986,6 @@ export function getTopicJourney(currentPost: Post): Post[] {
 }
 
 export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
-  const curatedJourneyFlow = getCuratedJourneyFlow(currentPost.slug);
-  const curatedJourneySlugs = curatedJourneyFlow
-    ? new Set<string>(curatedJourneyFlow)
-    : undefined;
-
   return posts
     .filter((post) => post.slug !== currentPost.slug)
     .map((post) => {
@@ -3513,10 +3995,8 @@ export function getRelatedPosts(currentPost: Post, limit = 2): Post[] {
         posts.length - posts.findIndex((item) => item.slug === post.slug),
       );
 
-      if (curatedJourneySlugs?.has(post.slug)) {
-        score += 140;
-      } else if (post.moneyTopic === currentPost.moneyTopic) {
-        score += curatedJourneySlugs ? 20 : 100;
+      if (post.moneyTopic === currentPost.moneyTopic) {
+        score += 100;
       }
 
       if (post.category === currentPost.category) {
@@ -3560,10 +4040,10 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     affiliate: true,
   },
   "電力・ガス": {
-    label: "ガス屋の窓口を開く",
-    href: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7TM1WY+3SDQ+5YJRM",
-    description: "まだ迷うなら、比較窓口を1つだけ開いて条件確認から進める。",
-    providerName: "ガス屋の窓口",
+    label: "アルカナエナジーを見る",
+    href: "https://px.a8.net/svt/ejp?a8mat=4AZ702+7ZKDYQ+5HNU+5YZ75",
+    description: "電気代だけ先に見直すなら、料金シミュレーションから始めやすい。",
+    providerName: "アルカナエナジー",
     external: true,
     affiliate: true,
   },
@@ -3589,38 +4069,24 @@ const takeActionByMoneyTopic: Partial<Record<Post["moneyTopic"], PostAction>> = 
     description: "残した月額課金を1枚にまとめて、明細管理とポイント回収を同時に進める。",
   },
   保険: {
-    label: "スマホ代の定番3社を見る",
-    href: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-    description: "保険の見直しで浮いたお金を活かすなら、まずはスマホ代の候補を3社で絞る。",
+    label: "通信費の見直しを始める",
+    href: "/posts/tsushinhi-minaoshi-start-guide",
+    description: "保険の見直しで浮いたお金を活かすなら、通信費から順に固定費全体を軽くする。",
   },
   節約術: {
-    label: "スマホ代の定番3社を見る",
-    href: "/posts/kakuyasu-sim-rakuten-uq-ymobile-guide",
-    description: "全体マップを確認したら、まずは効果が出やすいスマホ代から始める。",
+    label: "通信費の見直しを始める",
+    href: "/posts/tsushinhi-minaoshi-start-guide",
+    description: "全体マップを確認したら、まずは効果が出やすい通信費から始める。",
   },
-};
-
-const priorityPostSlugByTopic: Partial<Record<Post["moneyTopic"], string>> = {
-  通信費: "kakuyasu-sim-rakuten-uq-ymobile-guide",
 };
 
 export function getPriorityEntryPosts(limit = 4): Post[] {
   return homeTopicPriority
-    .map((topic) => {
-      const preferredSlug = priorityPostSlugByTopic[topic];
-      const preferredPost = preferredSlug
-        ? posts.find(
-            (post) => post.slug === preferredSlug && post.moneyTopic === topic,
-          )
-        : undefined;
-
-      return (
-        preferredPost ??
-        posts.find(
-          (post) => post.moneyTopic === topic && post.articleType === "入口記事",
-        )
-      );
-    })
+    .map((topic) =>
+      posts.find(
+        (post) => post.moneyTopic === topic && post.articleType === "入口記事",
+      ),
+    )
     .filter((post): post is Post => Boolean(post))
     .slice(0, limit);
 }
@@ -3662,12 +4128,8 @@ export function sortPostsForRevenueFlow(postsToSort: Post[]): Post[] {
       a.articleType === "申込前記事" ? 120 : a.articleType === "比較記事" ? 80 : 30;
     const stageScoreB =
       b.articleType === "申込前記事" ? 120 : b.articleType === "比較記事" ? 80 : 30;
-    const scoreA =
-      stageScoreA +
-      getOfferAnnualValueAmount(offerA?.annualValue ?? "0円") / 1000;
-    const scoreB =
-      stageScoreB +
-      getOfferAnnualValueAmount(offerB?.annualValue ?? "0円") / 1000;
+    const scoreA = stageScoreA + (offerA ? getOfferRevenueScore(offerA) : 0);
+    const scoreB = stageScoreB + (offerB ? getOfferRevenueScore(offerB) : 0);
 
     if (scoreA !== scoreB) {
       return scoreB - scoreA;
@@ -3723,11 +4185,8 @@ export function getPostPrimaryAction(post: Post): PostAction | undefined {
 
   const nextJourneyPost = getNextJourneyPost(post);
   const primaryOffer = getPrimaryOfferForPost(post);
-  const shouldUseJourneyAction =
-    (post.articleType === "入口記事" || shouldPrioritizeJourneyAction(post)) &&
-    nextJourneyPost;
 
-  if (shouldUseJourneyAction) {
+  if (post.articleType === "入口記事" && nextJourneyPost) {
     const actionLabel =
       nextJourneyPost.articleType === "比較記事"
         ? "比較記事へ進む"

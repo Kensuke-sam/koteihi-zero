@@ -30,16 +30,13 @@ export default function Header() {
 
         <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Link href="/start" className="nav-pill">
-            5分で始める
-          </Link>
-          <Link href="/#intent-map" className="nav-pill">
-            悩み別に探す
-          </Link>
-          <Link href="/#market-signals" className="nav-pill">
-            市場動向
+            はじめ方
           </Link>
           <Link href="/#ranking" className="nav-pill ranking-nav-pill">
-            ★ 比較候補
+            ★ おすすめ案件
+          </Link>
+          <Link href="/#quick-start" className="nav-pill">
+            最初に読む
           </Link>
           <Link href="/#archive" className="nav-pill">
             記事一覧
@@ -51,7 +48,7 @@ export default function Header() {
         <div className="header-category-fade header-category-fade--left sm:hidden" />
         <div className="header-category-fade header-category-fade--right sm:hidden" />
         <div className="header-category-scroller mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-          <div
+          <nav
             className="header-category-row flex min-w-max items-center gap-1"
             aria-label="カテゴリナビゲーション"
           >
@@ -64,7 +61,7 @@ export default function Header() {
                 {cat.label}
               </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
     </header>

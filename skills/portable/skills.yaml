@@ -1,0 +1,142 @@
+version: 1
+project: koteihi-zero
+language: ja
+global_rules:
+  - 記事は単発で終わらせず、原則として 入口記事 -> 比較記事 -> 申込前記事 の導線で設計する
+  - 案件は README.md の承認済み広告を優先する
+  - セルフバック案件は外部向けコンテンツに出さない
+  - 20代 / 大学生 / 若手社会人が理解しやすい文体を維持する
+  - 記事末尾には次導線リンクか案件CTAを必ず配置する
+skills:
+  - id: koteihi-article-planning
+    title: 記事企画
+    description: 新規記事テーマを収益導線つきで企画する
+    triggers:
+      - 記事企画
+      - 3本導線を作る
+      - テーマを決める
+      - 狙う案件を決める
+      - 勝ち筋を出す
+    read_first:
+      - README.md
+      - src/lib/editorial-policy.ts
+      - src/lib/categories.ts
+      - src/lib/site-content.ts
+    workflow:
+      - テーマ、読者、固定費課題を1つに絞る
+      - 案件を承認済み広告から選ぶ
+      - 入口記事 / 比較記事 / 申込前記事 の役割を分離する
+      - 各記事に keyword, pain, angle, offer, next_link, cta を定義する
+    output:
+      required_fields:
+        - reader
+        - search_intent
+        - article_role
+        - target_offer
+        - winning_angle
+        - next_internal_link
+        - cta
+      format_note: 3本企画時は最後に内部リンクの接続順を明示する
+  - id: koteihi-article-writing
+    title: 記事本文作成
+    description: 指定テーマで公開可能な記事本文を作る
+    triggers:
+      - 記事を書いて
+      - 本文作成
+      - 下書きして
+      - タイトル案も出して
+      - HTMLで出して
+    read_first:
+      - README.md
+      - src/lib/editorial-policy.ts
+      - src/lib/posts.ts
+      - src/lib/site-content.ts
+    workflow:
+      - 記事役割を入口/比較/申込前から特定する
+      - 主CTAを1つだけ決める
+      - 結論 / 固定費の問題 / 解決方法 / おすすめサービス / まとめ の流れで構成する
+      - 仕様比較だけで終わらず適合読者と意思決定の理由を書く
+    output:
+      required_fields:
+        - title_ideas_3
+        - selected_title
+        - article_role
+        - target_keyword
+        - body
+        - cta_block
+        - next_internal_link
+  - id: koteihi-article-rewrite
+    title: 記事リライト
+    description: 既存記事の検索意図と導線を崩さず改善する
+    triggers:
+      - リライト
+      - 既存記事を改善
+      - 検索意図を直す
+      - CTAを強くする
+    read_first:
+      - README.md
+      - src/lib/editorial-policy.ts
+      - src/lib/posts.ts
+    workflow:
+      - 現在の記事役割を判定する
+      - 検索意図、導入、CTA、次導線の弱点を抽出する
+      - 有効なセクションは残し、弱点セクションのみ差し替える
+      - 記事段階に合うCTAと次リンクへ整理する
+    output:
+      required_fields:
+        - current_problems
+        - rewrite_strategy
+        - revised_headings_if_needed
+        - replacement_copy
+        - updated_cta
+        - next_internal_link
+  - id: koteihi-funnel-review
+    title: 導線レビュー
+    description: 記事群全体の導線欠損と優先修正を洗い出す
+    triggers:
+      - 導線レビュー
+      - 内部リンクを見直す
+      - 孤立記事を探す
+      - カテゴリを整理する
+    read_first:
+      - README.md
+      - src/lib/editorial-policy.ts
+      - src/lib/posts.ts
+      - src/lib/site-content.ts
+      - src/lib/categories.ts
+    workflow:
+      - moneyTopicごとに記事を棚卸しする
+      - 入口/比較/申込前の欠損と重複を洗う
+      - CTAの向き先と内部リンクの断絶を確認する
+      - 通信費 -> 電力・ガス -> クレジットカード -> 投資 の順で優先度を付ける
+    output:
+      required_fields:
+        - lane_status_by_topic
+        - top_gaps_priority_order
+        - missing_article_or_link
+        - cta_or_internal_link_fix
+        - first_change_to_execute_now
+  - id: koteihi-change-review
+    title: 変更レビュー
+    description: コミット/プッシュ前の差分を技術面と運用面で確認する
+    triggers:
+      - 差分レビュー
+      - コミット前確認
+      - push前確認
+      - この変更大丈夫か見て
+    read_first:
+      - README.md
+      - src/lib/editorial-policy.ts
+      - src/lib/posts.ts
+      - src/lib/site-content.ts
+    workflow:
+      - git status --short と git diff --stat でスコープ確認
+      - レンダリング、型、ルーティング、CTA、内部リンクの回帰リスク確認
+      - 運用ルール違反の有無を確認
+      - 必要に応じ lint/build を実行して確認
+    output:
+      required_fields:
+        - findings_severity_order
+        - file_line_reference
+        - residual_risk_or_unrun_checks
+

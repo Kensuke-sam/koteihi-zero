@@ -67,10 +67,13 @@ export default function HomeStickyOfferCTA() {
           className="affiliate-cta-button affiliate-cta-button--accent w-full shrink-0 sm:w-auto"
           tracking={{
             area: "home_sticky_offer",
+            slotId: "home_sticky_primary",
             label: offer.ctaLabel,
             offerId: offer.id,
             offerName: offer.name,
             variant: "sticky",
+            funnelStep: "recover",
+            segment: "balanced",
             destination: offer.ctaHref,
           }}
         >

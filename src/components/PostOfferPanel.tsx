@@ -1,3 +1,4 @@
+import AffiliateComplianceNote from "@/components/AffiliateComplianceNote";
 import OfferVisual from "@/components/OfferVisual";
 import TrackedLink from "@/components/TrackedLink";
 import type { AffiliateOffer } from "@/lib/offers";
@@ -5,6 +6,8 @@ import type { AffiliateOffer } from "@/lib/offers";
 type PostOfferPanelProps = {
   offers: AffiliateOffer[];
   postSlug: string;
+  articleType?: string;
+  categoryLabel?: string;
   heading?: string;
   subheading?: string;
 };
@@ -12,6 +15,8 @@ type PostOfferPanelProps = {
 export default function PostOfferPanel({
   offers,
   postSlug,
+  articleType,
+  categoryLabel,
   heading = "この記事で紹介した案件",
   subheading = "比較・検討が済んだら、ここから条件を確認できます。",
 }: PostOfferPanelProps) {
@@ -35,7 +40,7 @@ export default function PostOfferPanel({
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {offers.map((offer) => (
+        {offers.map((offer, index) => (
           <div
             key={offer.id}
             className="flex flex-col rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,250,242,0.85)] px-5 py-5"
@@ -83,11 +88,16 @@ export default function PostOfferPanel({
               className="affiliate-cta-button affiliate-cta-button--accent mt-5"
               tracking={{
                 area: "post_primary_cta",
+                slotId: `post_offer_panel_${index + 1}_${offer.id}`,
                 label: offer.ctaLabel,
                 offerId: offer.id,
                 offerName: offer.name,
                 postSlug,
-                variant: "secondary",
+                articleType,
+                categoryLabel,
+                variant: index === 0 ? "primary" : "secondary",
+                funnelStep: "decision",
+                segment: "balanced",
                 destination: offer.ctaHref,
               }}
             >
@@ -98,9 +108,7 @@ export default function PostOfferPanel({
         ))}
       </div>
 
-      <p className="pr-disclosure mt-5">
-        &#x203B; 上記リンクはアフィリエイト広告（PR）です。掲載情報は公正な情報提供を目的としています。
-      </p>
+      <AffiliateComplianceNote className="mt-5" />
     </section>
   );
 }

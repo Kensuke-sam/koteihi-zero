@@ -1,11 +1,42 @@
 import sanitizeHtml from "sanitize-html";
 
-const allowedRelTokens = new Set([
+export const allowedAnchorRelTokens = [
   "noopener",
   "noreferrer",
   "nofollow",
   "sponsored",
-]);
+] as const;
+
+export const allowedPostHtmlTags = [
+  "a",
+  "br",
+  "div",
+  "h2",
+  "h3",
+  "li",
+  "ol",
+  "p",
+  "path",
+  "span",
+  "strong",
+  "svg",
+  "table",
+  "tbody",
+  "td",
+  "th",
+  "thead",
+  "tr",
+  "ul",
+] as const;
+
+export const allowedPostHtmlAttributes: Record<string, string[]> = {
+  "*": ["class", "id"],
+  a: ["href", "target", "rel"],
+  svg: ["class", "fill", "viewBox", "stroke"],
+  path: ["d", "fill", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width"],
+};
+
+const allowedRelTokens = new Set<string>(allowedAnchorRelTokens);
 
 function normalizeAnchorRel(rel?: string) {
   const tokens = (rel ?? "")
@@ -102,33 +133,8 @@ export function injectHeadingIds(html: string, toc: TocItem[]): string {
 
 export function sanitizePostHtml(content: string) {
   return sanitizeHtml(content, {
-    allowedTags: [
-      "a",
-      "br",
-      "div",
-      "h2",
-      "h3",
-      "li",
-      "ol",
-      "p",
-      "path",
-      "span",
-      "strong",
-      "svg",
-      "table",
-      "tbody",
-      "td",
-      "th",
-      "thead",
-      "tr",
-      "ul",
-    ],
-    allowedAttributes: {
-      "*": ["class", "id"],
-      a: ["href", "target", "rel"],
-      svg: ["class", "fill", "viewBox"],
-      path: ["d", "fill", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width"],
-    },
+    allowedTags: [...allowedPostHtmlTags],
+    allowedAttributes: allowedPostHtmlAttributes,
     allowedSchemes: ["http", "https", "mailto"],
     allowProtocolRelative: false,
     parser: {

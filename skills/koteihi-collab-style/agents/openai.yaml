@@ -1,7 +1,0 @@
-interface:
-  display_name: "会話運用スタイル"
-  short_description: "音声入力前提の短い往復と5モード切替で、このユーザー向けに応答を整える"
-  default_prompt: "Use $koteihi-collab-style and answer this request concisely, choosing the best mode automatically."
-
-policy:
-  allow_implicit_invocation: true

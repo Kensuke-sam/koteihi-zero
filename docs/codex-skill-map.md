@@ -43,6 +43,16 @@ flowchart TD
 - [skills/koteihi-funnel-review/SKILL.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/koteihi-funnel-review/SKILL.md)
 - [skills/koteihi-change-review/SKILL.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/koteihi-change-review/SKILL.md)
 
+## 他ツール向け共通定義
+
+- [skills/portable/skills.yaml](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/skills.yaml)
+- [skills/portable/policies/personal-overrides.yaml](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/policies/personal-overrides.yaml)
+- [docs/portable-skill-pack.md](/Users/hanesoubukensuke/Documents/koteihi-zero/docs/portable-skill-pack.md)
+- [skills/portable/templates/claude-skill-template.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/templates/claude-skill-template.md)
+- [skills/portable/templates/chatgpt-skill-template.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/templates/chatgpt-skill-template.md)
+- [skills/portable/templates/gemini-skill-template.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/templates/gemini-skill-template.md)
+- [skills/portable/templates/repo-override-template.md](/Users/hanesoubukensuke/Documents/koteihi-zero/skills/portable/templates/repo-override-template.md)
+
 ## すぐ使える呼び方
 
 ### 記事企画

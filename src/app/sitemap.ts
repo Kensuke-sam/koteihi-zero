@@ -6,10 +6,13 @@ import { parseSiteDate } from "@/lib/site-date";
 
 const PRIVACY_UPDATED_AT = "2026-03-06";
 const ABOUT_UPDATED_AT = "2026-04-01";
+const START_UPDATED_AT = "2026-04-03";
 
 function getLatestSiteUpdate() {
   const dates = posts.map((post) => post.date);
+  dates.push(ABOUT_UPDATED_AT);
   dates.push(PRIVACY_UPDATED_AT);
+  dates.push(START_UPDATED_AT);
   return dates.sort().at(-1) ?? PRIVACY_UPDATED_AT;
 }
 
@@ -45,6 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: parseSiteDate(ABOUT_UPDATED_AT),
       changeFrequency: "yearly",
       priority: 0.5,
+    },
+    {
+      url: `${BASE_URL}/start`,
+      lastModified: parseSiteDate(START_UPDATED_AT),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${BASE_URL}/privacy`,
