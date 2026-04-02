@@ -1052,7 +1052,7 @@ const utilityPreApplyContent = `
   <ul class="copy-summary-list">
     <li>申し込み前は、今の契約・エリア条件・自分に合う導線の3つだけ見ればいい</li>
     <li>ドコモ経済圏ならドコモでんき、電気比較ならアルカナエナジーかエルピオでんき</li>
-    <li>ガスで止まるなら、ガス屋の窓口を入口にすると進めやすい</li>
+    <li>まだ比較が済んでいない場合は<a href="/posts/denki-gas-minaoshi-guide">電気・ガスの比較記事</a>を先に見る</li>
   </ul>
 </div>
 
@@ -1144,7 +1144,7 @@ const communicationPreApplyContent = `
   <ul class="copy-summary-list">
     <li>通信費の切り替え前は、今の契約・使い方・住む期間の3つだけ見ればいい</li>
     <li>スマホ代だけなら格安SIM、自宅ネットまで含むなら住む期間で判断する</li>
-    <li>迷ったら候補を1つだけ開いて、条件確認から先に進めれば止まりにくい</li>
+    <li>まだ比較が済んでいない場合は<a href="/posts/hitori-gurashi-net-hikaku">ネット回線の比較記事</a>を先に見る</li>
   </ul>
 </div>
 
@@ -1272,7 +1272,7 @@ const creditCardPreApplyContent = `
   <ul class="copy-summary-list">
     <li>申し込み前は、年会費・支払い方法・枚数・切替対象の4つだけ確認すればいい</li>
     <li>一番避けるべきなのは、リボ払い設定の見落とし</li>
-    <li>迷ったら年会費無料で管理しやすいカードを選べば大きく外しにくい</li>
+    <li>まだカードを比較中なら<a href="/posts/daigakusei-credit-card-3sen">おすすめクレカ3選</a>を先に見る</li>
   </ul>
 </div>
 
@@ -1428,7 +1428,7 @@ const investmentPreApplyContent = `
   <p class="copy-eyebrow">Summary</p>
   <ul class="copy-summary-list">
     <li>申込前は、余剰資金・生活防衛資金・最初の目的の3つだけ見ればいい</li>
-    <li>固定費改善がまだなら、投資より先に支出導線を整える</li>
+    <li>固定費改善がまだなら、<a href="/posts/koteihi-minaoshi-zenmap">固定費見直しの全体マップ</a>を先に見る</li>
     <li>準備ができているなら、口座開設を最初のゴールにすれば十分</li>
   </ul>
 </div>
@@ -1692,7 +1692,7 @@ const eoHikariFitGuideContent = `
   <li>賃貸の都合で工事が面倒、あるいは難しい</li>
   <li>自宅回線は最低限でよく、まず早く使い始めたい</li>
 </ul>
-<p>こういう人は BIGLOBE WiMAX +5G のような工事不要回線の方が合いやすい。つまり eo光 は「誰にでも最強」ではなく、<strong>住む期間とエリアがハマる人に強い回線</strong>だ。</p>
+<p>こういう人は BIGLOBE WiMAX +5G のような工事不要回線の方が合いやすい。WiMAXと光回線の比較は<a href="/posts/hitori-gurashi-net-hikaku">一人暮らしのネット回線比較</a>にまとめてある。つまり eo光 は「誰にでも最強」ではなく、<strong>住む期間とエリアがハマる人に強い回線</strong>だ。</p>
 
 <h2>固定費の観点で eo光 を選ぶメリット</h2>
 <p>固定費の見直しで重要なのは、ただ一番安いものを探すことではない。毎月の通信費を、<strong>再契約や再設定の手間が少ない状態に固定する</strong>ことだ。</p>
@@ -2685,7 +2685,7 @@ const dmmFxFitGuideContent = `
 
 <h2>まとめ</h2>
 <p>DMM FXは、投資経験があり余剰資金に余裕がある人向けの選択肢だ。固定費改善で浮いたお金の活用先としてはあり得るが、初心者がいきなり手を出すものではない。</p>
-<p>まだNISAを始めていないなら、先にそちらから始めるのが固定費改善後の資金活用としては堅実だ。</p>
+<p>まだNISAを始めていないなら、先にそちらから始めるのが固定費改善後の資金活用としては堅実だ。投資全体の始め方は<a href="/posts/koteihi-go-invest-start-guide">固定費改善後の投資ガイド</a>にまとめてある。</p>
 <div class="copy-cta">
   <p class="copy-cta-kicker">Next Article</p>
   <p class="copy-cta-title">FXの前に、まずNISAでの投資を検討する。</p>
@@ -3424,7 +3424,398 @@ const denkidaiTakaiHitorigurashiContent = `
 </div>
 `;
 
+const nidai20chokinContent = `
+<div class="copy-callout">
+  <p><strong>「毎月ギリギリで貯金ができない…」</strong></p>
+  <p>20代で貯金ができない原因の大半は、<strong>収入が少ないことではなく固定費が重いこと</strong>だ。スマホ代・サブスク・保険を見直すだけで、月1〜3万円の余裕が生まれる。その余裕を貯金や投資に回せば、状況は変わる。</p>
+</div>
+
+<h2>結論：収入を増やす前に、固定費を減らす方が早い</h2>
+<p>副業やスキルアップで収入を増やすのは時間がかかる。でも固定費の見直しは<strong>今日中に始められて、来月から効果が出る</strong>。しかも一度やれば毎月自動で節約が続く。</p>
+
+<div class="copy-stat-card">
+  <div class="copy-stat-label">Savings Potential</div>
+  <p class="copy-stat-copy">20代が固定費を見直した場合の年間節約額</p>
+  <p class="copy-stat-value">年 12〜36 <span>万円</span></p>
+  <p class="copy-stat-note">月1〜3万円 × 12ヶ月。生活レベルは変えずに実現可能</p>
+</div>
+
+<h2>20代で貯金ができない3つの原因</h2>
+
+<h3>原因1：スマホ代が高すぎる</h3>
+<p>大手キャリアのまま月7,000〜8,000円払っている人が多い。格安SIMに変えれば月1,000〜3,000円で済む。<strong>年間で5〜8万円の差</strong>になる。</p>
+
+<h3>原因2：使っていないサブスクが溜まっている</h3>
+<p>Netflix、Spotify、Amazon Prime、ジム、アプリ課金。1つ500〜1,500円でも、5個あれば月5,000円。<strong>年間6万円が「なんとなく」で消えている。</strong></p>
+
+<h3>原因3：保険に入りすぎている</h3>
+<p>親や職場に勧められて入った保険。20代独身なら、公的保障（高額療養費・傷病手当金）でカバーできる範囲が広い。月1万円の保険料は<strong>年間12万円</strong>だ。</p>
+
+<h2>固定費を減らす優先順位</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>優先度</th>
+        <th>項目</th>
+        <th>月の削減額</th>
+        <th>難易度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>スマホ代（格安SIM）</td>
+        <td>3,000〜5,000円</td>
+        <td>簡単</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>サブスク整理</td>
+        <td>1,000〜5,000円</td>
+        <td>簡単</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>電気・ガス切替</td>
+        <td>500〜2,000円</td>
+        <td>簡単</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>保険の見直し</td>
+        <td>5,000〜10,000円</td>
+        <td>やや面倒</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>浮いたお金はどうする？</h2>
+<p>固定費で月1〜3万円浮いたら、<strong>そのまま消費に回さない</strong>のがコツ。浮いた分を自動で証券口座に移す仕組みを作れば、20代から投資を始められる。月1万円の積立でも、30年続ければ複利で大きく育つ。</p>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">Investment Start</p>
+  <ul class="copy-feature-list">
+    <li><strong>まず証券口座を1つ開く</strong>（口座開設は無料）</li>
+    <li><strong>浮いたお金を自動積立に設定</strong>（月5,000円からでもOK）</li>
+    <li><strong>NISAを使えば利益が非課税</strong></li>
+  </ul>
+</div>
+<p>投資の始め方は<a href="/posts/koteihi-go-invest-start-guide">固定費改善後の投資ガイド</a>にまとめてある。</p>
+
+<h2>今日やること</h2>
+<ol>
+  <li><a href="/posts/tsushinhi-minaoshi-start-guide">通信費の見直しガイド</a>を読んで、格安SIMの候補を2つ決める</li>
+  <li><a href="/posts/subscription-reset-start-guide">サブスク見直しガイド</a>を読んで、使っていない課金を洗い出す</li>
+  <li><a href="/posts/denki-gas-start-guide">電気・ガスの見直しガイド</a>を読んで、切替候補を確認する</li>
+</ol>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>20代で貯金できない原因は固定費の重さ</li>
+    <li>スマホ→サブスク→電気ガス→保険の順で見直せば年12〜36万円浮く</li>
+    <li>浮いたお金は投資に回す仕組みを作る</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">First Step</p>
+  <p class="copy-cta-title">まずはスマホ代から。格安SIMへの乗り換えで月3,000〜5,000円浮かせる。</p>
+  <a href="/posts/tsushinhi-minaoshi-start-guide" class="copy-link-button">通信費の見直しガイドを見る</a>
+</div>
+`;
+
+const kakuyasuSimNorikaeContent = `
+<div class="copy-callout">
+  <p><strong>「格安SIMに乗り換えたいけど、手順がわからない」</strong></p>
+  <p>実は格安SIMへの乗り換えは<strong>30分あればオンラインで完結する</strong>。MNP予約番号の取得→格安SIM申込→SIM到着後に切替の3ステップだけ。この記事で手順を全部整理する。</p>
+</div>
+
+<h2>結論：乗り換えは3ステップで完了する</h2>
+
+<div class="my-8 flex flex-col sm:flex-row p-6 rounded-[2rem] border border-[var(--line)] bg-gradient-to-br from-[var(--paper-strong)] to-[rgba(255,250,242,0.5)] gap-2">
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-lg mb-3 shadow-md shadow-[var(--accent)]/20">1</div>
+    <div class="text-sm font-bold text-[var(--ink)]">MNP予約番号</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">今のキャリアから取得<br/>（5分）</div>
+  </div>
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3">2</div>
+    <div class="text-sm font-bold text-[var(--ink)]">格安SIM申込</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">Webで完結<br/>（15分）</div>
+  </div>
+  <div class="flex-1 flex flex-col items-center text-center">
+    <div class="w-12 h-12 rounded-full bg-[var(--paper)] border-2 border-[var(--line)] text-[var(--ink-muted)] flex items-center justify-center font-bold text-lg mb-3">3</div>
+    <div class="text-sm font-bold text-[var(--ink)]">SIM切替</div>
+    <div class="text-xs text-[var(--ink-muted)] mt-1">届いたSIMを挿す<br/>（10分）</div>
+  </div>
+</div>
+
+<h2>ステップ1：MNP予約番号を取得する</h2>
+<p>今の電話番号をそのまま使うために、現在のキャリアから「MNP予約番号」を取得する。</p>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>キャリア</th>
+        <th>取得方法</th>
+        <th>所要時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ドコモ</td>
+        <td>My docomo → 契約内容確認 → MNP</td>
+        <td>5分</td>
+      </tr>
+      <tr>
+        <td>au</td>
+        <td>My au → スマートフォン・携帯電話 → MNP</td>
+        <td>5分</td>
+      </tr>
+      <tr>
+        <td>ソフトバンク</td>
+        <td>My SoftBank → 契約・オプション管理 → MNP</td>
+        <td>5分</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>注意：</strong>MNP予約番号の有効期限は15日間。取得したらすぐに格安SIMの申込に進むのがベスト。</p>
+
+<h2>ステップ2：格安SIMを申し込む</h2>
+<p>MNP予約番号を手に入れたら、乗り換え先の格安SIMをWebで申し込む。必要なものは3つだけ。</p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">必要なもの</p>
+  <ul class="copy-feature-list">
+    <li><strong>本人確認書類</strong>（運転免許証、マイナンバーカードなど）</li>
+    <li><strong>クレジットカード</strong>（支払い用）</li>
+    <li><strong>MNP予約番号</strong>（ステップ1で取得済み）</li>
+  </ul>
+</div>
+<p>まだクレジットカードを持っていない人は、先に<a href="/posts/credit-card-start-guide">固定費用クレカの選び方</a>を確認してほしい。</p>
+
+<h2>ステップ3：SIMが届いたら切り替える</h2>
+<p>申込から2〜3日でSIMカードが届く。届いたら以下の手順で切り替える。</p>
+<ol>
+  <li>格安SIM会社のマイページで「回線切替」ボタンを押す</li>
+  <li>スマホの電源を切り、届いたSIMカードを挿入する</li>
+  <li>電源を入れて、APN設定を行う（説明書に従えばOK）</li>
+  <li>電話・データ通信が使えることを確認して完了</li>
+</ol>
+<p>切替の瞬間だけ30分〜1時間ほど通信が使えなくなるが、Wi-Fi環境で作業すれば問題ない。</p>
+
+<h2>格安SIMはどれを選べばいい？</h2>
+<p>格安SIMの選び方で迷うなら、使い方別に2択に絞れる。</p>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>使い方</th>
+        <th>おすすめ</th>
+        <th>月額の目安</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>自宅Wi-Fiメインで外出時はほぼ使わない</td>
+        <td>小容量プラン（1〜3GB）</td>
+        <td>500〜1,000円</td>
+      </tr>
+      <tr>
+        <td>外出先でも動画やSNSを使う</td>
+        <td>中容量プラン（10〜20GB）</td>
+        <td>1,500〜2,500円</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>具体的な格安SIMの比較は<a href="/posts/kakuyasu-sim-dti-bbexcite-guide">DTI SIMとBB.exciteモバイルの比較記事</a>を参照。</p>
+
+<h2>乗り換え時のよくある不安</h2>
+<div class="copy-box copy-box--forest">
+  <p class="copy-eyebrow">FAQ</p>
+  <ul class="copy-feature-list">
+    <li><strong>「電話番号は変わる？」</strong> → MNPを使えば変わりません</li>
+    <li><strong>「今のスマホはそのまま使える？」</strong> → SIMロック解除済みなら基本OK</li>
+    <li><strong>「速度が遅くなる？」</strong> → 昼休みに多少遅くなるが、日常使いには問題なし</li>
+    <li><strong>「違約金はかかる？」</strong> → 2022年以降の契約なら基本的にかかりません</li>
+  </ul>
+</div>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>格安SIMへの乗り換えは3ステップ・30分で完了</li>
+    <li>MNP予約番号→申込→SIM切替の順番で進める</li>
+    <li>年間5〜8万円の節約が見込める</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">乗り換え先を決めるなら、DTI SIMとBB.exciteモバイルを比較して候補を絞る。</p>
+  <a href="/posts/kakuyasu-sim-dti-bbexcite-guide" class="copy-link-button">格安SIMの比較記事を見る</a>
+</div>
+`;
+
+const subskuOosugiMinaoshiContent = `
+<div class="copy-callout">
+  <p><strong>「気づいたらサブスク月1万円超えてた…」</strong></p>
+  <p>動画、音楽、クラウド、ジム、アプリ課金。1つ1つは安いが、積もると<strong>年間12万円以上</strong>になる。全部切る必要はない。<strong>使っているものと惰性で払っているものを分けるだけ</strong>でいい。</p>
+</div>
+
+<h2>結論：サブスクは「使用頻度」で3つに分ける</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>分類</th>
+        <th>基準</th>
+        <th>アクション</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>毎日使う</strong></td>
+        <td>週4回以上起動している</td>
+        <td>残す</td>
+      </tr>
+      <tr>
+        <td><strong>たまに使う</strong></td>
+        <td>月に数回使う程度</td>
+        <td>代替手段を検討</td>
+      </tr>
+      <tr>
+        <td><strong>存在を忘れていた</strong></td>
+        <td>先月1回も使っていない</td>
+        <td>即解約</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>まず確認：自分が何に月いくら払っているか</h2>
+<p>クレジットカードの明細を開いて、月額課金を全部書き出す。スマホの「サブスクリプション管理」画面も確認。<strong>ここで「え、まだ払ってたの？」と驚くものが1〜2個は出てくる。</strong></p>
+<div class="copy-box copy-box--accent">
+  <p class="copy-eyebrow">Check List</p>
+  <ul class="copy-feature-list">
+    <li><strong>動画</strong>：Netflix、Amazon Prime、Disney+、U-NEXT、Hulu</li>
+    <li><strong>音楽</strong>：Spotify、Apple Music、Amazon Music</li>
+    <li><strong>クラウド</strong>：iCloud、Google One、Dropbox</li>
+    <li><strong>ツール</strong>：Adobe、Notion、ChatGPT Plus</li>
+    <li><strong>その他</strong>：ジム、雑誌読み放題、ゲーム課金</li>
+  </ul>
+</div>
+
+<h2>よくある「切っても困らないサブスク」</h2>
+
+<h3>動画サービスの重複</h3>
+<p>Netflix + Amazon Prime + Disney+で月3,000円以上。実際に毎週見ているのは1つだけというケースが多い。<strong>メインを1つ決めて、残りは解約→見たいコンテンツが来たら再契約</strong>でいい。</p>
+
+<h3>使っていないクラウドストレージ</h3>
+<p>iCloud 200GBに課金しているが、実際は50GBしか使っていない。写真をGoogleフォトに移せば無料枠で足りることもある。</p>
+
+<h3>惰性で続けているジム</h3>
+<p>月8,000〜10,000円のジムに月2回しか行っていないなら、1回あたり4,000〜5,000円。市営ジム（1回300〜500円）や自宅トレーニングに切り替えた方が合理的。</p>
+
+<h2>サブスク整理の3ステップ</h2>
+<div class="copy-table">
+  <table>
+    <thead>
+      <tr>
+        <th>ステップ</th>
+        <th>やること</th>
+        <th>所要時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>クレカ明細とスマホ設定から月額課金を全部書き出す</td>
+        <td>15分</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>3分類（毎日/たまに/忘れてた）に分ける</td>
+        <td>5分</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>「忘れてた」を即解約、「たまに」は1つずつ検討</td>
+        <td>10分</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>解約前に確認すること</h2>
+<p>勢いで解約すると損するケースもある。<strong>年払いの残期間、データの保存期間、解約後の再契約条件</strong>だけは先に確認する。</p>
+<p>詳しくは<a href="/posts/subscription-cancel-check-before">サブスク解約前チェックリスト</a>を参照。</p>
+
+<h2>サブスクの支払いはクレカにまとめる</h2>
+<p>残すサブスクは1枚のクレジットカードにまとめておく。明細で一覧管理できるし、ポイントも貯まる。固定費用のクレカについては<a href="/posts/credit-card-start-guide">固定費用クレカの選び方</a>を参照。</p>
+
+<h2>まとめ</h2>
+<div class="copy-box copy-box--summary">
+  <p class="copy-eyebrow">Summary</p>
+  <ul class="copy-summary-list">
+    <li>サブスクは使用頻度で3分類して、「忘れてた」ものを即解約</li>
+    <li>動画の重複、使っていないクラウド、惰性のジムが典型的な無駄</li>
+    <li>残すサブスクはクレカ1枚にまとめて管理する</li>
+  </ul>
+</div>
+
+<div class="copy-cta">
+  <p class="copy-cta-kicker">Next Step</p>
+  <p class="copy-cta-title">残すサブスクと切るサブスクの判断軸を、カテゴリ別にもう少し詳しく見る。</p>
+  <a href="/posts/subscription-keep-or-cut-guide" class="copy-link-button">残すサブスクと切るサブスクを見る</a>
+</div>
+`;
+
 const rawPosts: Post[] = [
+  {
+    slug: "nidai20-chokin-dekinai-koteihi",
+    title:
+      "20代で貯金ができない人へ。固定費を見直すだけで年12〜36万円浮く理由",
+    date: "2026-04-03",
+    category: "固定費削減",
+    excerpt:
+      "20代で貯金ができない原因は収入ではなく固定費の重さ。スマホ代・サブスク・電気ガス・保険を見直すだけで、生活レベルを変えずに年12〜36万円の余裕が生まれる。",
+    content: nidai20chokinContent,
+    articleType: "入口記事",
+    moneyTopic: "節約術",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "kakuyasu-sim-norikae-tejun",
+    title:
+      "格安SIMへの乗り換え手順を完全解説。MNP予約番号の取得から切替まで30分で完了",
+    date: "2026-04-03",
+    category: "格安SIM",
+    excerpt:
+      "格安SIMへの乗り換えはMNP予約番号取得→申込→SIM切替の3ステップで30分で完了。キャリア別の手順、必要なもの、よくある不安への回答をまとめた。",
+    content: kakuyasuSimNorikaeContent,
+    articleType: "入口記事",
+    moneyTopic: "通信費",
+    refreshCycleDays: 30,
+  },
+  {
+    slug: "subsuku-oosugi-minaoshi",
+    title:
+      "サブスク多すぎ？月額課金を洗い出して年間12万円の無駄を削る方法",
+    date: "2026-04-03",
+    category: "サブスク",
+    excerpt:
+      "気づいたらサブスク月1万円超え。使用頻度で3分類して「忘れてた」ものを即解約するだけで、年間数万円の節約になる。動画、音楽、クラウド、ジムの見直し方を整理。",
+    content: subskuOosugiMinaoshiContent,
+    articleType: "入口記事",
+    moneyTopic: "サブスク",
+    refreshCycleDays: 30,
+  },
   {
     slug: "shakaijin-1nenme-koteihi-minaoshi",
     title:

@@ -478,6 +478,9 @@ export const offerIdsByPostSlug: Record<string, string[]> = {
   "shakaijin-1nenme-koteihi-minaoshi": ["arcana-energy", "biglobe-wimax", "epos-card"],
   "hitorigurashi-wifi-yasuku": ["biglobe-wimax", "fon-hikari"],
   "denkidai-takai-hitorigurashi": ["arcana-energy", "docomo-denki"],
+  "nidai20-chokin-dekinai-koteihi": ["dmm-fx", "arcana-energy", "epos-card"],
+  "kakuyasu-sim-norikae-tejun": ["bb-excite-mobile", "biglobe-wimax"],
+  "subsuku-oosugi-minaoshi": ["epos-card", "arcana-energy"],
 };
 
 export const offerIdsByCategoryLabel: Record<string, string[]> = {
